@@ -1,15 +1,16 @@
 import React, { useState, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import rawMockArticles from "@/data/mockArticles.json";
+import { articlesData } from "@/data";
 import { translations } from "@/data/translations";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import type { IArticleItem, IArticlesSectionProps } from "@/interfaces";
 
 const ITEMS_PER_PAGE = 3;
 const MAX_CAROUSEL_ITEMS = 9;
-const CAROUSEL_ARTICLES: IArticleItem[] = (
-  rawMockArticles as IArticleItem[]
-).slice(0, MAX_CAROUSEL_ITEMS);
+const CAROUSEL_ARTICLES: IArticleItem[] = articlesData.items.slice(
+  0,
+  MAX_CAROUSEL_ITEMS,
+);
 
 export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
   lang,
@@ -18,6 +19,10 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const t = translations[lang].articles;
+
+  const dateIcon = articlesData.dateIcon || "Calendar";
+  const readIcon = articlesData.readIcon || "ArrowRight";
+  const viewAllIcon = articlesData.viewAllIcon || "ArrowRight";
 
   const totalPages = Math.ceil(CAROUSEL_ARTICLES.length / ITEMS_PER_PAGE);
 
@@ -126,7 +131,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
                         <div className="flex items-center justify-between text-xs text-slate-400 mb-4">
                           <div className="flex items-center gap-1.5">
                             <DynamicIcon
-                              name="Calendar"
+                              name={dateIcon}
                               className="w-3.5 h-3.5 text-brand-500"
                             />
                             <span>{article.date}</span>
@@ -156,7 +161,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
                           className="inline-flex items-center gap-1.5 text-brand-400 font-medium text-sm group-hover:translate-x-1 transition-transform"
                         >
                           <span>{t.read}</span>
-                          <DynamicIcon name="ArrowRight" className="w-4 h-4" />
+                          <DynamicIcon name={readIcon} className="w-4 h-4" />
                         </a>
                       </div>
                     </article>
@@ -214,7 +219,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
           >
             <span>{t.readMore}</span>
             <DynamicIcon
-              name="ArrowRight"
+              name={viewAllIcon}
               className="w-4 h-4 text-brand-400 group-hover:translate-x-1 transition-transform"
             />
           </a>

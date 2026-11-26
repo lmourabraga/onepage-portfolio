@@ -1,6 +1,6 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData, resolveLocalizedText } from "@/data/profile";
+import { generalData, footerData, resolveLocalizedText } from "@/data";
 import { translations } from "@/data/translations";
 import type { IFooterProps } from "@/interfaces";
 
@@ -10,11 +10,10 @@ const isExternalHref = (url: string): boolean => /^https?:\/\//i.test(url);
 export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
   const t = translations[lang].footer;
 
-  const brandHref = profileData.brand?.href || "#";
-  const brandName = profileData.brand?.name || profileData.name;
-  const brandIcon =
-    profileData.footer?.brandIcon || profileData.brand?.icon || "Code2";
-  const cloneLink = profileData.footer?.cloneLink;
+  const brandHref = footerData.brand?.href || "#";
+  const brandName = footerData.brand?.name || generalData.name;
+  const brandIcon = footerData.brand?.icon || "Code2";
+  const cloneLink = footerData.cloneLink;
 
   const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isExternalHref(brandHref)) return;

@@ -17,6 +17,29 @@ export interface ISectionsConfig {
   contact: boolean;
 }
 
+export interface ISocialProfile {
+  id: string;
+  name: string;
+  url: string;
+  icon: string;
+  enabled?: boolean;
+  showInHeader?: boolean;
+  showInContact?: boolean;
+}
+
+export interface IGeneralData {
+  name: string;
+  title: string;
+  email: string;
+  location: string;
+  website: string;
+  defaultLanguage?: Language;
+  languages: ILanguagesConfig;
+  sections: ISectionsConfig;
+  sectionOrder: SectionId[] | string;
+  socialProfiles: ISocialProfile[];
+}
+
 export interface IBrandConfig {
   name: string;
   icon: string;
@@ -25,10 +48,26 @@ export interface IBrandConfig {
   showBadge?: boolean;
 }
 
-export interface INavbarConfig {
+export interface IHeaderData {
+  brand: IBrandConfig;
   languageIcon?: string;
   menuOpenIcon?: string;
   menuCloseIcon?: string;
+  showSocialProfiles?: boolean;
+  socialProfiles?: ISocialProfile[];
+}
+
+export interface IFooterCloneLink {
+  enabled: boolean;
+  url: string;
+  icon: string;
+  externalIcon?: string;
+  label?: ILocalizedText;
+}
+
+export interface IFooterData {
+  brand: IBrandConfig;
+  cloneLink: IFooterCloneLink;
 }
 
 export type IAboutButtonType = "solid" | "transparent" | "secondary";
@@ -47,6 +86,12 @@ export interface IAboutButton {
   download?: boolean;
 }
 
+export interface IAboutData {
+  avatarUrl: string;
+  summary: string;
+  buttons: IAboutButton[];
+}
+
 export interface IExperienceItem {
   id: string;
   role: string;
@@ -55,11 +100,6 @@ export interface IExperienceItem {
   location: string;
   description: string;
   skills: string[];
-}
-
-export interface IExperienceConfig {
-  periodIcon?: string;
-  locationIcon?: string;
 }
 
 export interface IEducationItem {
@@ -78,12 +118,24 @@ export interface ICertificationItem {
   credentialUrl?: string;
 }
 
+export interface IExperienceData {
+  periodIcon?: string;
+  locationIcon?: string;
+  items: IExperienceItem[];
+  education: IEducationItem[];
+  certifications: ICertificationItem[];
+}
+
 export interface ISkillCategory {
   id?: string;
   category: string;
   icon: string;
   itemIcon?: string;
   items: string[];
+}
+
+export interface ISkillsData {
+  categories: ISkillCategory[];
 }
 
 export interface IProjectItem {
@@ -97,75 +149,15 @@ export interface IProjectItem {
   icon?: string;
 }
 
-export interface IContactConfig {
+export interface IProjectsData {
+  items: IProjectItem[];
+}
+
+export interface IContactData {
   emailIcon?: string;
   locationIcon?: string;
   submitIcon?: string;
   successIcon?: string;
-}
-
-export interface ISocialProfile {
-  id: string;
-  name: string;
-  url: string;
-  icon: string;
-  enabled?: boolean;
-  showInNavbar?: boolean;
-  showInContact?: boolean;
-}
-
-export interface ISharePlatform {
-  id: string;
-  name: string;
-  icon: string;
-  urlTemplate: string;
-  hoverClass: string;
-  title?: string;
-  enabled?: boolean;
-}
-
-export interface IFooterCloneLink {
-  enabled: boolean;
-  url: string;
-  icon: string;
-  externalIcon?: string;
-  label?: ILocalizedText;
-}
-
-export interface IFooterConfig {
-  brandIcon?: string;
-  cloneLink: IFooterCloneLink;
-}
-
-export interface IProfileData {
-  name: string;
-  title: string;
-  email: string;
-  location: string;
-  website: string;
-  avatarUrl: string;
-  summary: string;
-  defaultLanguage?: Language;
-  languages: ILanguagesConfig;
-  sections: ISectionsConfig;
-  sectionOrder: SectionId[] | string;
-  brand: IBrandConfig;
-  navbar?: INavbarConfig;
-  aboutButtons: IAboutButton[];
-  experiences: IExperienceItem[];
-  experienceConfig?: IExperienceConfig;
-  education: IEducationItem[];
-  certifications: ICertificationItem[];
-  skills: ISkillCategory[];
-  projects: IProjectItem[];
-  contactConfig?: IContactConfig;
-  socialProfiles: ISocialProfile[];
-  sharePlatforms?: ISharePlatform[];
-  footer: IFooterConfig;
-  sectionStatus?: string;
-  experienceSectionStatus?: string;
-  skillsSectionStatus?: string;
-  projectsSectionStatus?: string;
-  articlesSectionStatus?: string;
-  contactSectionStatus?: string;
+  showSocialProfiles?: boolean;
+  socialProfiles?: ISocialProfile[];
 }

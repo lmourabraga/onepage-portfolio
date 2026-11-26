@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData } from "@/data/profile";
+import { generalData, contactData, getContactSocialProfiles } from "@/data";
 import { translations } from "@/data/translations";
 import type { IContactSectionProps, IContactFormData } from "@/interfaces";
 
@@ -15,18 +15,12 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
   });
   const t = translations[lang].contact;
 
-  const contactSocials = useMemo(
-    () =>
-      (profileData.socialProfiles || []).filter(
-        (s) => s.enabled !== false && s.showInContact !== false,
-      ),
-    [],
-  );
+  const contactSocials = useMemo(() => getContactSocialProfiles(), []);
 
-  const emailIcon = profileData.contactConfig?.emailIcon || "Mail";
-  const locationIcon = profileData.contactConfig?.locationIcon || "MapPin";
-  const submitIcon = profileData.contactConfig?.submitIcon || "Send";
-  const successIcon = profileData.contactConfig?.successIcon || "CheckCircle2";
+  const emailIcon = contactData.emailIcon || "Mail";
+  const locationIcon = contactData.locationIcon || "MapPin";
+  const submitIcon = contactData.submitIcon || "Send";
+  const successIcon = contactData.successIcon || "CheckCircle2";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,10 +54,10 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                     {t.emailMe}
                   </p>
                   <a
-                    href={`mailto:${profileData.email}`}
+                    href={`mailto:${generalData.email}`}
                     className="text-white font-semibold hover:text-brand-400 transition-colors"
                   >
-                    {profileData.email}
+                    {generalData.email}
                   </a>
                 </div>
               </div>
@@ -77,7 +71,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                     {t.location}
                   </p>
                   <p className="text-white font-semibold">
-                    {profileData.location}
+                    {generalData.location}
                   </p>
                 </div>
               </div>

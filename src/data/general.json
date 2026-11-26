@@ -1,0 +1,85 @@
+{
+  "name": "Luã Braga",
+  "title": "Software Engineer",
+  "email": "contato@lmourabraga.com",
+  "location": "Porto - Portugal",
+  "website": "https://lmourabraga.com",
+  "defaultLanguage": "en",
+  "languages": {
+    "en": true,
+    "pt": true,
+    "fr": true
+  },
+  "sections": {
+    "about": true,
+    "experience": true,
+    "skills": true,
+    "projects": true,
+    "articles": true,
+    "contact": true
+  },
+  "sectionOrder": [
+    "about",
+    "experience",
+    "skills",
+    "projects",
+    "articles",
+    "contact"
+  ],
+  "socialProfiles": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/lmourabraga",
+      "icon": "Github",
+      "enabled": true,
+      "showInHeader": true,
+      "showInContact": true
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/lmourabraga/",
+      "icon": "Linkedin",
+      "enabled": true,
+      "showInHeader": true,
+      "showInContact": true
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "url": "mailto:contato@lmourabraga.com",
+      "icon": "Mail",
+      "enabled": true,
+      "showInHeader": true,
+      "showInContact": false
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://instagram.com/",
+      "icon": "Instagram",
+      "enabled": false,
+      "showInHeader": false,
+      "showInContact": true
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "https://facebook.com/",
+      "icon": "Facebook",
+      "enabled": false,
+      "showInHeader": false,
+      "showInContact": true
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "url": "https://wa.me/",
+      "icon": "WhatsApp",
+      "enabled": false,
+      "showInHeader": false,
+      "showInContact": true
+    }
+  ]
+}

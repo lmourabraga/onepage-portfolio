@@ -1,0 +1,13 @@
+{
+  "brand": {
+    "name": "Luã Braga",
+    "icon": "Code2",
+    "href": "#",
+    "badgeText": "Porto, PT",
+    "showBadge": true
+  },
+  "languageIcon": "Globe",
+  "menuOpenIcon": "Menu",
+  "menuCloseIcon": "X",
+  "showSocialProfiles": true
+}

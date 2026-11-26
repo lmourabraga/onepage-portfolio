@@ -1,6 +1,6 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData } from "@/data/profile";
+import { experienceData } from "@/data";
 import { translations } from "@/data/translations";
 import type { IExperienceTimelineProps } from "@/interfaces";
 
@@ -8,8 +8,8 @@ export const ExperienceTimeline: React.FC<IExperienceTimelineProps> = ({
   lang,
 }) => {
   const t = translations[lang].experience;
-  const periodIcon = profileData.experienceConfig?.periodIcon || "Calendar";
-  const locationIcon = profileData.experienceConfig?.locationIcon || "MapPin";
+  const periodIcon = experienceData.periodIcon || "Calendar";
+  const locationIcon = experienceData.locationIcon || "MapPin";
 
   return (
     <section
@@ -28,7 +28,7 @@ export const ExperienceTimeline: React.FC<IExperienceTimelineProps> = ({
           <div className="absolute left-[40px] top-4 bottom-0 w-px bg-slate-800" />
 
           <div className="space-y-12">
-            {profileData.experiences.map((exp, index) => {
+            {experienceData.items.map((exp, index) => {
               const startYear = exp.period.match(/\d{4}/)?.[0] || exp.period;
               return (
                 <div key={exp.id} className="relative group">

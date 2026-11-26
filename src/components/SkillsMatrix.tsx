@@ -1,6 +1,6 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData } from "@/data/profile";
+import { skillsData } from "@/data";
 import { translations } from "@/data/translations";
 import type { ISkillsMatrixProps } from "@/interfaces";
 
@@ -21,7 +21,7 @@ export const SkillsMatrix: React.FC<ISkillsMatrixProps> = ({ lang }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {profileData.skills.map((cat) => (
+          {skillsData.categories.map((cat) => (
             <div
               key={cat.id || cat.category}
               className="bg-slate-900/60 border border-slate-800 rounded-2xl p-8 shadow-lg backdrop-blur-sm hover:border-slate-700 transition-all"

@@ -10,29 +10,20 @@ import {
   SearchResultsPage,
   ErrorPage,
 } from "@/pages";
-import rawMockArticles from "@/data/mockArticles.json";
 import {
-  profileData,
+  generalData,
+  aboutData,
+  articlesData,
+  DEFAULT_SECTION_ORDER,
   getEnabledLanguages,
   getInitialLanguage,
   isSectionEnabled,
-} from "@/data/profile";
+} from "@/data";
 import { updateSeoMeta } from "@/utils/seo";
 import type { IArticleItem, Language, SectionId, ViewType } from "@/interfaces";
 
-const ARTICLES_LIST: IArticleItem[] = rawMockArticles as IArticleItem[];
-
-const VALID_SECTION_IDS: SectionId[] = [
-  "about",
-  "experience",
-  "skills",
-  "projects",
-  "articles",
-  "contact",
-];
-
 const findArticle = (slug: string): IArticleItem | undefined =>
-  ARTICLES_LIST.find((article) => article.slug === slug);
+  articlesData.items.find((article) => article.slug === slug);
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
@@ -46,7 +37,7 @@ export const App: React.FC = () => {
     ? lang
     : enabledLanguages[0];
   const articlesEnabled = isSectionEnabled("articles");
-  const siteBaseUrl = (profileData.website || "https://lmourabraga.com").replace(
+  const siteBaseUrl = (generalData.website || "https://lmourabraga.com").replace(
     /\/$/,
     "",
   );
@@ -109,7 +100,7 @@ export const App: React.FC = () => {
                 canonicalUrl: `${siteBaseUrl}/#/post/${slug}`,
               }
             : {
-                title: `Article Not Found — ${profileData.name}`,
+                title: `Article Not Found — ${generalData.name}`,
                 description: "The requested article could not be found.",
                 canonicalUrl: `${siteBaseUrl}/#all-articles`,
               },
@@ -126,7 +117,7 @@ export const App: React.FC = () => {
         setSearchTag(t);
         setView("search");
         updateSeoMeta({
-          title: `Search Results — ${profileData.name}`,
+          title: `Search Results — ${generalData.name}`,
           description: q
             ? `Results for "${q}"`
             : t
@@ -137,7 +128,7 @@ export const App: React.FC = () => {
       } else if (hash === "#error") {
         setView("error");
         updateSeoMeta({
-          title: `Error — ${profileData.name}`,
+          title: `Error — ${generalData.name}`,
           description: "An error occurred",
           canonicalUrl: `${siteBaseUrl}/#error`,
         });
@@ -148,7 +139,7 @@ export const App: React.FC = () => {
         setView("all-articles");
         window.scrollTo({ top: 0, behavior: "smooth" });
         updateSeoMeta({
-          title: `All Articles & Insights — ${profileData.name}`,
+          title: `All Articles & Insights — ${generalData.name}`,
           description:
             "Explore technical writings on software engineering, front-end architecture, and scalable systems.",
           canonicalUrl: `${siteBaseUrl}/#all-articles`,
@@ -156,15 +147,15 @@ export const App: React.FC = () => {
       } else {
         setView("home");
         updateSeoMeta({
-          title: `${profileData.name} — ${profileData.title}`,
-          description: profileData.summary,
+          title: `${generalData.name} — ${generalData.title}`,
+          description: aboutData.summary,
           canonicalUrl: siteBaseUrl,
         });
 
         const sectionId = hash.replace(/^#/, "") as SectionId;
         if (
           sectionId &&
-          VALID_SECTION_IDS.includes(sectionId) &&
+          DEFAULT_SECTION_ORDER.includes(sectionId) &&
           isSectionEnabled(sectionId)
         ) {
           setTimeout(() => {

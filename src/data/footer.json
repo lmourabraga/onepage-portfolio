@@ -1,0 +1,13 @@
+{
+  "brand": {
+    "name": "Luã Braga",
+    "icon": "Code2",
+    "href": "#"
+  },
+  "cloneLink": {
+    "enabled": true,
+    "url": "https://github.com/lmourabraga/portfolio",
+    "icon": "Github",
+    "externalIcon": "ExternalLink"
+  }
+}

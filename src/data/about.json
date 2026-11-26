@@ -1,0 +1,26 @@
+{
+  "avatarUrl": "https://avatars.githubusercontent.com/u/6719938?v=4",
+  "summary": "Versatile Software Engineer with 15 years of end-to-end development experience, including 11 years in Brazil and currently 4 years in Europe. Specialised in front-end engineering, with a strong passion for complex problem-solving, modern web architectures, and building intuitive, scalable user interfaces.",
+  "buttons": [
+    {
+      "id": "explore-career",
+      "labelKey": "exploreCareer",
+      "href": "#experience",
+      "icon": "Download",
+      "alignIcon": "left",
+      "highlightedIcon": true,
+      "buttonType": "transparent",
+      "enabled": true
+    },
+    {
+      "id": "get-in-touch",
+      "labelKey": "getInTouch",
+      "href": "#contact",
+      "icon": "ArrowRight",
+      "alignIcon": "right",
+      "highlightedIcon": false,
+      "buttonType": "solid",
+      "enabled": true
+    }
+  ]
+}

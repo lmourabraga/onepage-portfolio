@@ -1,15 +1,15 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
+import { articlesData } from "@/data";
 import { translations } from "@/data/translations";
-import rawMockArticles from "@/data/mockArticles.json";
 import { getCompactTags } from "@/utils/tags";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import { ArticlesSidebar } from "@/components/ArticlesSidebar";
-import type { IArticleItem, ISearchResultsPageProps } from "@/interfaces";
+import type { ISearchResultsPageProps } from "@/interfaces";
 
 const POSTS_PER_PAGE = 5;
-const ARTICLES_LIST: IArticleItem[] = rawMockArticles as IArticleItem[];
+const ARTICLES_LIST = articlesData.items;
 
 export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   lang,
@@ -211,7 +211,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 mb-4">
                             <div className="flex items-center gap-1.5">
                               <DynamicIcon
-                                name="Calendar"
+                                name={articlesData.dateIcon || "Calendar"}
                                 className="w-3.5 h-3.5 text-brand-500 shrink-0"
                               />
                               <span>{article.date}</span>
@@ -279,7 +279,10 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                             className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 cursor-pointer"
                           >
                             <span>{tAll.read}</span>
-                            <DynamicIcon name="ArrowRight" className="w-4 h-4" />
+                            <DynamicIcon
+                              name={articlesData.readIcon || "ArrowRight"}
+                              className="w-4 h-4"
+                            />
                           </a>
                         </div>
                       </div>

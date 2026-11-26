@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData } from "@/data/profile";
+import { generalData, articlesData } from "@/data";
 import { translations } from "@/data/translations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
@@ -112,7 +112,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
     );
   }
 
-  const siteBaseUrl = (profileData.website || "https://lmourabraga.com").replace(
+  const siteBaseUrl = (generalData.website || "https://lmourabraga.com").replace(
     /\/$/,
     "",
   );
@@ -193,7 +193,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
   const encodedUrl = encodeURIComponent(currentUrl);
   const encodedTitle = encodeURIComponent(article.title);
 
-  const shareLinks: IShareLink[] = (profileData.sharePlatforms || [])
+  const shareLinks: IShareLink[] = (articlesData.sharePlatforms || [])
     .filter((platform) => platform.enabled !== false)
     .map((platform) => ({
       name: platform.name,
@@ -245,7 +245,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-400 pt-1 pb-4 border-b border-slate-800">
                 <div className="flex items-center gap-1.5">
                   <DynamicIcon
-                    name="Calendar"
+                    name={articlesData.dateIcon || "Calendar"}
                     className="w-4 h-4 text-brand-500 shrink-0"
                   />
                   <span>{article.date}</span>

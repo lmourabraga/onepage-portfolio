@@ -1,6 +1,6 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { profileData } from "@/data/profile";
+import { projectsData } from "@/data";
 import { translations } from "@/data/translations";
 import type { IProjectsGridProps } from "@/interfaces";
 
@@ -23,7 +23,7 @@ export const ProjectsGrid: React.FC<IProjectsGridProps> = ({ lang }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {profileData.projects.map((project) => {
+          {projectsData.items.map((project) => {
             const targetUrl = project.link || project.github || "";
             const external = isExternalHref(targetUrl);
             const exploreContent = (

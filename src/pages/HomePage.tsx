@@ -5,7 +5,7 @@ import { SkillsMatrix } from "@/components/SkillsMatrix";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { ArticlesSection } from "@/components/ArticlesSection";
 import { ContactSection } from "@/components/ContactSection";
-import { getActiveSections } from "@/data/profile";
+import { getActiveSections } from "@/data";
 import type { IHomePageProps, SectionId } from "@/interfaces";
 
 export const HomePage: React.FC<IHomePageProps> = ({

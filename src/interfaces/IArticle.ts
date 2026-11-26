@@ -24,6 +24,24 @@ export interface IArticleItem {
   category?: string;
 }
 
+export interface ISharePlatform {
+  id: string;
+  name: string;
+  icon: string;
+  urlTemplate: string;
+  hoverClass: string;
+  title?: string;
+  enabled?: boolean;
+}
+
+export interface IArticlesData {
+  dateIcon?: string;
+  readIcon?: string;
+  viewAllIcon?: string;
+  sharePlatforms: ISharePlatform[];
+  items: IArticleItem[];
+}
+
 export interface ICompactTagsResult {
   visibleTags: string[];
   remaining: number;

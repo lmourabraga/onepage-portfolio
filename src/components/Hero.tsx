@@ -1,11 +1,12 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import {
-  profileData,
+  generalData,
+  aboutData,
   isSectionEnabled,
   resolveLocalizedText,
   DEFAULT_SECTION_ORDER,
-} from "@/data/profile";
+} from "@/data";
 import { translations } from "@/data/translations";
 import type { IAboutButton, IHeroProps, SectionId } from "@/interfaces";
 
@@ -35,7 +36,7 @@ const isButtonTargetVisible = (btn: IAboutButton): boolean => {
 
 export const Hero: React.FC<IHeroProps> = ({ lang }) => {
   const t = translations[lang].hero;
-  const visibleButtons = (profileData.aboutButtons || []).filter(
+  const visibleButtons = (aboutData.buttons || []).filter(
     isButtonTargetVisible,
   );
 
@@ -53,8 +54,8 @@ export const Hero: React.FC<IHeroProps> = ({ lang }) => {
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-250 animate-pulse" />
               <img
-                src={profileData.avatarUrl}
-                alt={profileData.name}
+                src={aboutData.avatarUrl}
+                alt={generalData.name}
                 className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-2 border-slate-800 shadow-2xl"
               />
             </div>
@@ -63,12 +64,12 @@ export const Hero: React.FC<IHeroProps> = ({ lang }) => {
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6 mt-4">
             {t.greeting}{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-brand-400 to-white">
-              {profileData.name}
+              {generalData.name}
             </span>
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
-            {profileData.summary}
+            {aboutData.summary}
           </p>
 
           {visibleButtons.length > 0 && (

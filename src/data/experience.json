@@ -1,0 +1,111 @@
+{
+  "periodIcon": "Calendar",
+  "locationIcon": "MapPin",
+  "items": [
+    {
+      "id": "growin",
+      "role": "Software Engineer Full-Stack",
+      "company": "Growin (Hitachi Vantara)",
+      "period": "05/2023 – Present",
+      "location": "Lisbon - Portugal",
+      "description": "Consultant at Hitachi Vantara focused on enterprise full-stack applications. Collaborating on AI-assisted code generation strategies to replatform legacy PHP systems into modern React.js and .NET architecture.",
+      "skills": [
+        "React.js",
+        ".NET",
+        "PHP",
+        "AI-assisted Development",
+        "Full-Stack"
+      ]
+    },
+    {
+      "id": "multivision",
+      "role": "Software Engineer Front-end",
+      "company": "Multivision (HelloPrint)",
+      "period": "06/2022 – 04/2023",
+      "location": "Lisbon - Portugal",
+      "description": "Worked as a remote consultant for HelloPrint (Netherlands), developing e-commerce marketplace features on PrestaShop, optimizing performance and the entire user buying journey from product selection to checkout.",
+      "skills": [
+        "Front-end",
+        "PrestaShop",
+        "E-commerce",
+        "Performance Optimization"
+      ]
+    },
+    {
+      "id": "americanas",
+      "role": "Software Engineer Front-end",
+      "company": "Americanas S.A.",
+      "period": "10/2020 – 06/2022",
+      "location": "São Paulo - Brazil",
+      "description": "Engineered key front-end features for the high-volume Fulfillment logistics platform and optimized the 'Click & Collect' application. Built scalable components using React.js and modern web standards.",
+      "skills": [
+        "React.js",
+        "Logistics",
+        "High-Volume",
+        "TypeScript",
+        "Web Standards"
+      ]
+    },
+    {
+      "id": "grupo-lider",
+      "role": "Group Leader of Web Development",
+      "company": "Grupo Líder",
+      "period": "06/2018 – 10/2020",
+      "location": "Belém - Brazil",
+      "description": "Led a team of developers building full-stack applications with PHP, Node.js, and React.js for E-Commerce, Logistics, and Financial operations.",
+      "skills": ["Leadership", "Node.js", "PHP", "React.js", "Full-Stack"]
+    },
+    {
+      "id": "uepa",
+      "role": "Data Processing Coordinator",
+      "company": "State University of Pará - UEPA",
+      "period": "04/2017 – 05/2018",
+      "location": "Belém - Brazil",
+      "description": "Sole developer for institutional web platforms, building custom full-stack solutions using PHP, WordPress, and Bootstrap.",
+      "skills": ["PHP", "WordPress", "Bootstrap", "Full-Stack"]
+    },
+    {
+      "id": "ovelha-negra",
+      "role": "Web Developer",
+      "company": "Ovelha Negra",
+      "period": "03/2013 – 09/2015",
+      "location": "Belém - Brazil",
+      "description": "Sole developer building custom WordPress sites, web solutions, and marketing applications for social media.",
+      "skills": ["WordPress", "Web Development", "PHP", "JavaScript"]
+    },
+    {
+      "id": "jungle-interativa",
+      "role": "Web Developer",
+      "company": "Jungle Interativa",
+      "period": "04/2011 – 02/2013",
+      "location": "Belém - Brazil",
+      "description": "Developed tailored e-commerce, web application, and social media integration solutions for corporate clients.",
+      "skills": ["E-commerce", "Web Applications", "JavaScript", "PHP"]
+    }
+  ],
+  "education": [
+    {
+      "id": "estacio",
+      "degree": "Post graduate (Technology) — Software Engineering",
+      "institution": "Faculdade Estácio de Belém",
+      "period": "2016 – 2018",
+      "location": "Belém - Brazil"
+    },
+    {
+      "id": "iesa",
+      "degree": "Bachelor (Communication) — Multimedia",
+      "institution": "Instituto de Estudos Superiores da Amazônia",
+      "period": "2009 – 2013",
+      "location": "Belém - Brazil"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "rocketseat",
+      "name": "GoStack 13 Bootcamp",
+      "issuer": "Rocketseat",
+      "date": "11/2020",
+      "credentialUrl": "https://app.rocketseat.com.br/certificates/7a5e4285-2925-4499-809d-d6765147199d"
+    }
+  ]
+}

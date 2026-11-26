@@ -1,0 +1,62 @@
+{
+  "categories": [
+    {
+      "id": "frontend",
+      "category": "Front-end",
+      "icon": "Layout",
+      "itemIcon": "CheckCircle2",
+      "items": [
+        "React.js",
+        "Next.js",
+        "React Native",
+        "TypeScript",
+        "JavaScript",
+        "CSS3",
+        "Redux/Saga",
+        "Storybook",
+        "Jest",
+        "HTML5",
+        "Bootstrap",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": "backend",
+      "category": "Back-end & Architecture",
+      "icon": "Server",
+      "itemIcon": "CheckCircle2",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "Python",
+        "FastAPI",
+        "PHP",
+        "WordPress",
+        "REST APIs",
+        "SQL",
+        "Magento"
+      ]
+    },
+    {
+      "id": "infra",
+      "category": "Infra",
+      "icon": "Cloud",
+      "itemIcon": "CheckCircle2",
+      "items": [
+        "AWS: EC2",
+        "AWS: Route 53",
+        "AWS: Lightsail",
+        "AWS: S3 & CloudFront",
+        "AWS: RDS",
+        "GCP: App Engine",
+        "GCP: Cloud Run",
+        "GCP: BigQuery",
+        "GCP: Cloud SQL",
+        "Apache",
+        "Docker",
+        "Nginx",
+        "CI/CD (GitHub Actions)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "fulfillment-platform",
+      "title": "Fulfillment & Click & Collect Platform",
+      "subtitle": "Americanas S.A.",
+      "description": "High-volume logistics and inventory management interfaces processing millions of daily transactions, built with React and TypeScript.",
+      "tags": ["React", "TypeScript", "Logistics", "High-Performance"],
+      "link": "",
+      "icon": "ExternalLink"
+    },
+    {
+      "id": "enterprise-replatforming",
+      "title": "Legacy to Modern Replatforming",
+      "subtitle": "Growin / Hitachi Vantara",
+      "description": "Replatforming legacy PHP enterprise systems into modern React and .NET microservices, leveraging AI-assisted code generation workflows.",
+      "tags": ["React", ".NET", "PHP", "AI Integration", "Architecture"],
+      "link": "",
+      "icon": "ExternalLink"
+    },
+    {
+      "id": "ecommerce-marketplace",
+      "title": "E-Commerce Checkout & Marketplace Optimization",
+      "subtitle": "Multivision / HelloPrint",
+      "description": "Optimized the entire user buying journey from product selection to checkout on high-traffic European e-commerce platforms.",
+      "tags": ["PrestaShop", "E-commerce", "Performance", "UX"],
+      "link": "",
+      "icon": "ExternalLink"
+    }
+  ]
+}

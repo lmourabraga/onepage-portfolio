@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import {
-  profileData,
+  generalData,
+  headerData,
   getActiveSections,
   getEnabledLanguages,
+  getHeaderSocialProfiles,
   LANGUAGE_LABELS,
-} from "@/data/profile";
+} from "@/data";
 import { translations } from "@/data/translations";
 import type { INavbarProps, INavLink, Language } from "@/interfaces";
 
@@ -20,13 +22,7 @@ export const Navbar: React.FC<INavbarProps> = ({
 }) => {
   const activeSections = useMemo(() => getActiveSections(), []);
   const enabledLanguages = useMemo(() => getEnabledLanguages(), []);
-  const navbarSocials = useMemo(
-    () =>
-      (profileData.socialProfiles || []).filter(
-        (s) => s.enabled !== false && s.showInNavbar !== false,
-      ),
-    [],
-  );
+  const navbarSocials = useMemo(() => getHeaderSocialProfiles(), []);
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(
@@ -72,11 +68,12 @@ export const Navbar: React.FC<INavbarProps> = ({
     };
   }, [currentLang, currentView, navLinks]);
 
-  const brandHref = profileData.brand?.href || "#";
-  const brandName = profileData.brand?.name || profileData.name;
-  const brandIcon = profileData.brand?.icon || "Code2";
+  const brandHref = headerData.brand?.href || "#";
+  const brandName = headerData.brand?.name || generalData.name;
+  const brandIcon = headerData.brand?.icon || "Code2";
   const showBrandBadge =
-    profileData.brand?.showBadge !== false && Boolean(profileData.brand?.badgeText);
+    headerData.brand?.showBadge !== false &&
+    Boolean(headerData.brand?.badgeText);
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isExternalHref(brandHref)) return;
@@ -136,9 +133,9 @@ export const Navbar: React.FC<INavbarProps> = ({
     currentView === "search";
 
   const showLanguageSelector = enabledLanguages.length > 1;
-  const languageIcon = profileData.navbar?.languageIcon || "Globe";
-  const menuOpenIcon = profileData.navbar?.menuOpenIcon || "Menu";
-  const menuCloseIcon = profileData.navbar?.menuCloseIcon || "X";
+  const languageIcon = headerData.languageIcon || "Globe";
+  const menuOpenIcon = headerData.menuOpenIcon || "Menu";
+  const menuCloseIcon = headerData.menuCloseIcon || "X";
   const hasMobileMenuContent = navLinks.length > 0 || navbarSocials.length > 0;
 
   return (
@@ -162,7 +159,7 @@ export const Navbar: React.FC<INavbarProps> = ({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>{profileData.brand.badgeText}</span>
+              <span>{headerData.brand.badgeText}</span>
             </div>
           )}
         </a>

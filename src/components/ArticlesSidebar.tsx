@@ -1,11 +1,11 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
+import { articlesData } from "@/data";
 import { translations } from "@/data/translations";
-import rawMockArticles from "@/data/mockArticles.json";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
-import type { IArticleItem, IArticlesSidebarProps } from "@/interfaces";
+import type { IArticlesSidebarProps } from "@/interfaces";
 
-const ARTICLES_LIST: IArticleItem[] = rawMockArticles as IArticleItem[];
+const ARTICLES_LIST = articlesData.items;
 const TOP_OFFSET = 96; // 6rem (top-24) below sticky navbar
 
 export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
@@ -219,7 +219,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                   </h4>
                   <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-1.5">
                     <DynamicIcon
-                      name="Calendar"
+                      name={articlesData.dateIcon || "Calendar"}
                       className="w-3 h-3 text-brand-500 shrink-0"
                     />
                     <span>{post.date}</span>

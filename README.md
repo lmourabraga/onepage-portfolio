@@ -1,6 +1,8 @@
 # Luã Braga — Portfolio (`lmourabraga.com`)
 
-Professional portfolio and technical blog of **Luã Braga**, Software Engineer with 15 years of end-to-end development experience.
+Welcome! This is the open-source front-end of my personal portfolio and technical blog ([lmourabraga.com](https://lmourabraga.com)).
+
+I built and shared this project with the developer community so anyone can explore the code, customize it, or use it as a starting point for their own portfolio. Feel free to clone, fork, adapt, and make it your own — all personal details, links, icons, languages, and page sections are organized into dedicated JSON files so you can tailor everything without digging through components. If you find it helpful, a star on GitHub or sharing feedback is always appreciated!
 
 ---
 
@@ -27,11 +29,18 @@ src/
 │   ├── ArticlesSection.tsx    # Home page articles carousel
 │   ├── ContactSection.tsx     # Contact info, social profiles & message form
 │   └── Footer.tsx             # Footer brand & GitHub clone link
-├── data/            # Centralized JSON data, helpers & UI translations
-│   ├── profile.json           # Single source of truth for profile, links, icons, languages & sections
-│   ├── profile.ts             # Typed selectors & helpers over profile.json
-│   ├── mockArticles.json      # Local blog articles & comments
-│   └── translations.ts        # Multi-language UI copy (EN, PT, FR)
+├── data/            # Modular JSON data files, typed selectors & UI translations
+│   ├── general.json           # Site metadata, languages (true/false), sections (true/false) & social profiles
+│   ├── header.json            # Header brand icon/name/badge & navbar UI icons
+│   ├── footer.json            # Footer brand icon/name & GitHub clone link/icons
+│   ├── about.json             # About (Hero) avatar, summary & styled CTA buttons
+│   ├── experience.json        # Career timeline icons, work history, education & certifications
+│   ├── skills.json            # Technical skill categories, category icons & items
+│   ├── projects.json          # Featured projects, links & icons
+│   ├── articles.json          # Articles section icons, share platforms & blog posts
+│   ├── contact.json           # Contact section icons & social profiles toggle
+│   ├── translations.ts        # Multi-language UI copy (EN, PT, FR)
+│   └── index.ts               # Typed exports & helper selectors
 ├── interfaces/      # TypeScript interfaces (ICommon, IProfile, IArticle, IComponents)
 ├── pages/           # Route views (HomePage, AllArticlesPage, PostPage, SearchResultsPage, ErrorPage)
 ├── utils/           # SEO metadata & tag utilities
@@ -43,11 +52,27 @@ src/
 
 ## Managing Front-End Data & Configuration
 
-All profile details, links, icons, button styles, active languages, and visible page sections are managed in **`src/data/profile.json`** — no hardcoded links or icon imports need to be edited inside React components.
+Data is split cleanly by responsibility inside **`src/data/`**, so you only open the specific JSON file for the part of the page you want to customize:
 
-### 1. Activating / Deactivating Languages
+| File | Purpose |
+| :--- | :--- |
+| `src/data/general.json` | Author name, title, email, location, website, active languages, active sections, section order, and global social profiles. |
+| `src/data/header.json` | Header brand (`name`, `icon`, `href`, location `badgeText`, `showBadge`), language/menu icons, and `showSocialProfiles`. |
+| `src/data/footer.json` | Footer brand (`name`, `icon`, `href`) and `"You can clone this page..."` link & icons (`cloneLink`). |
+| `src/data/about.json` | Avatar URL, bio `summary`, and `buttons` (`href`, `icon`, `alignIcon`, `highlightedIcon`, `buttonType`, `enabled`). |
+| `src/data/experience.json` | Timeline `periodIcon` & `locationIcon`, work `items`, `education`, and `certifications`. |
+| `src/data/skills.json` | Skill `categories` (`Front-end`, `Back-end & Architecture`, `Infra`), category `icon`, `itemIcon`, and skill `items`. |
+| `src/data/projects.json` | Featured project `items`, tags, optional external/internal `link`, and explore `icon`. |
+| `src/data/articles.json` | Articles section icons (`dateIcon`, `readIcon`, `viewAllIcon`), `sharePlatforms`, and blog post `items`. |
+| `src/data/contact.json` | Contact card icons (`emailIcon`, `locationIcon`, `submitIcon`, `successIcon`) and `showSocialProfiles`. |
+| `src/data/translations.ts` | Localized UI labels and headings for `en`, `pt`, and `fr`. |
 
-In `src/data/profile.json`, toggle any supported language (`en`, `pt`, `fr`) using `true` or `false`:
+---
+
+### 1. General Settings: Languages, Sections & Social Profiles (`src/data/general.json`)
+
+#### Activating / Deactivating Languages
+Toggle any supported language (`en`, `pt`, `fr`) using `true` or `false`:
 
 ```json
 {
@@ -64,11 +89,8 @@ In `src/data/profile.json`, toggle any supported language (`en`, `pt`, `fr`) usi
 - If `defaultLanguage` is disabled, the app automatically falls back to the first enabled language.
 - If only **one** language is set to `true`, the language switcher in the header hides automatically.
 
----
-
-### 2. Activating / Deactivating Menu Items & Page Sections
-
-Control which sections appear in **both** the navigation menu (`Navbar`) and the `HomePage` using `sections`, and customize their display order via `sectionOrder`:
+#### Activating / Deactivating Menu Items & Page Sections
+Control which sections appear in **both** the navigation menu (`Navbar`) and the `HomePage` via `sections`, and customize their order via `sectionOrder`:
 
 ```json
 {
@@ -94,12 +116,41 @@ Control which sections appear in **both** the navigation menu (`Navbar`) and the
 - **`true`**: Renders the section on the page and displays its corresponding link in the desktop and mobile menus.
 - **`false`**: Hides both the section and its menu item (if `"articles": false`, article sub-routes and CTA links are also disabled; if `"experience"` or `"contact"` is `false`, any About button pointing to `#experience` or `#contact` hides automatically).
 
+#### Social Profiles
+Manage your social URLs and icons in one place in `src/data/general.json`:
+
+```json
+{
+  "socialProfiles": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/lmourabraga",
+      "icon": "Github",
+      "enabled": true,
+      "showInHeader": true,
+      "showInContact": true
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://instagram.com/yourhandle",
+      "icon": "Instagram",
+      "enabled": false,
+      "showInHeader": false,
+      "showInContact": true
+    }
+  ]
+}
+```
+
+- Toggle `enabled`, `showInHeader`, and `showInContact` independently (or override `socialProfiles` directly inside `header.json` or `contact.json` if needed).
+
 ---
 
-### 3. Header & Footer Brand Icon
+### 2. Header & Footer Configuration (`src/data/header.json` & `src/data/footer.json`)
 
-Configure the brand name, link, location badge, and icon next to `"Luã Braga"` in the header and footer:
-
+**`src/data/header.json`:**
 ```json
 {
   "brand": {
@@ -109,29 +160,41 @@ Configure the brand name, link, location badge, and icon next to `"Luã Braga"` 
     "badgeText": "Porto, PT",
     "showBadge": true
   },
-  "footer": {
-    "brandIcon": "Code2",
-    "cloneLink": {
-      "enabled": true,
-      "url": "https://github.com/lmourabraga/portfolio",
-      "icon": "Github",
-      "externalIcon": "ExternalLink"
-    }
+  "languageIcon": "Globe",
+  "menuOpenIcon": "Menu",
+  "menuCloseIcon": "X",
+  "showSocialProfiles": true
+}
+```
+
+**`src/data/footer.json`:**
+```json
+{
+  "brand": {
+    "name": "Luã Braga",
+    "icon": "Code2",
+    "href": "#"
+  },
+  "cloneLink": {
+    "enabled": true,
+    "url": "https://github.com/lmourabraga/portfolio",
+    "icon": "Github",
+    "externalIcon": "ExternalLink"
   }
 }
 ```
 
-- `footer.cloneLink` controls the `"You can clone this page on my GitHub"` block in the footer (`enabled`, `url`, leading `icon`, trailing `externalIcon`, and an optional `label` string or `{ "en": "...", "pt": "...", "fr": "..." }` override).
+- `cloneLink` manages the `"You can clone this page on my GitHub"` block (`enabled`, `url`, leading `icon`, trailing `externalIcon`, and an optional `label` string or `{ "en": "...", "pt": "...", "fr": "..." }` override).
 
 ---
 
-### 4. About Section (`Hero`) Buttons
-
-Manage the buttons in the About section under `aboutButtons` in `src/data/profile.json`:
+### 3. About Section & Button Styling (`src/data/about.json`)
 
 ```json
 {
-  "aboutButtons": [
+  "avatarUrl": "https://avatars.githubusercontent.com/u/6719938?v=4",
+  "summary": "Versatile Software Engineer...",
+  "buttons": [
     {
       "id": "explore-career",
       "labelKey": "exploreCareer",
@@ -169,75 +232,17 @@ Manage the buttons in the About section under `aboutButtons` in `src/data/profil
 
 ---
 
-### 5. Skills Section Icons
+### 4. Skills, Experience, Projects, Articles & Contact (`src/data/*.json`)
 
-Each skill block in `skills` defines its own category `icon` and skill badge `itemIcon`:
-
-```json
-{
-  "skills": [
-    {
-      "id": "frontend",
-      "category": "Front-end",
-      "icon": "Layout",
-      "itemIcon": "CheckCircle2",
-      "items": ["React.js", "TypeScript", "Tailwind CSS"]
-    },
-    {
-      "id": "backend",
-      "category": "Back-end & Architecture",
-      "icon": "Server",
-      "itemIcon": "CheckCircle2",
-      "items": ["Node.js", "Python", "PHP"]
-    },
-    {
-      "id": "infra",
-      "category": "Infra",
-      "icon": "Cloud",
-      "itemIcon": "CheckCircle2",
-      "items": ["AWS: EC2", "Docker", "Nginx"]
-    }
-  ]
-}
-```
+- **Skills (`src/data/skills.json`):** Each block in `categories` defines its `category` title, header `icon` (e.g. `"Layout"`, `"Server"`, `"Cloud"`), badge `itemIcon` (`"CheckCircle2"`), and `items` array.
+- **Experience (`src/data/experience.json`):** Defines timeline `periodIcon` (`"Calendar"`), `locationIcon` (`"MapPin"`), career `items`, `education`, and `certifications`.
+- **Projects (`src/data/projects.json`):** Defines project `items` with optional `link` and explore `icon` (`"ExternalLink"`).
+- **Articles (`src/data/articles.json`):** Defines `dateIcon`, `readIcon`, `viewAllIcon`, `sharePlatforms` (using `{url}` and `{title}` placeholders), and blog post `items`.
+- **Contact (`src/data/contact.json`):** Defines `emailIcon`, `locationIcon`, `submitIcon`, `successIcon`, and `showSocialProfiles`.
 
 ---
 
-### 6. Social Profiles & Article Share Links
-
-Social links in both the **Navbar** (desktop & mobile menu) and **Contact Information** section are managed in `socialProfiles`:
-
-```json
-{
-  "socialProfiles": [
-    {
-      "id": "github",
-      "name": "GitHub",
-      "url": "https://github.com/lmourabraga",
-      "icon": "Github",
-      "enabled": true,
-      "showInNavbar": true,
-      "showInContact": true
-    },
-    {
-      "id": "instagram",
-      "name": "Instagram",
-      "url": "https://instagram.com/yourhandle",
-      "icon": "Instagram",
-      "enabled": false,
-      "showInNavbar": false,
-      "showInContact": true
-    }
-  ]
-}
-```
-
-- Set `"enabled": true` and toggle `"showInNavbar"` / `"showInContact"` independently to control where each social profile appears.
-- Blog post sharing buttons (`PostPage`) are similarly configured under `sharePlatforms` using `{url}` and `{title}` URL placeholders.
-
----
-
-### 7. Supported Icon Keys (`react-icons`)
+### 5. Supported Icon Keys (`react-icons`)
 
 Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` using `react-icons/lu` (UI icons) and `react-icons/fa6` (brand & social icons):
 
@@ -245,13 +250,6 @@ Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` using 
 - **Social & Brand Icons:** `Github`, `Gitlab`, `Linkedin`, `Facebook`, `Instagram`, `WhatsApp`, `XTwitter`, `Twitter`, `Youtube`, `Discord`, `Telegram`, `Medium`, `Dev`, `StackOverflow`, `Dribbble`, `Behance`, `Twitch`, `Tiktok`, `Threads`, `Bluesky`.
 
 > **Adding more icons:** Import any icon from `react-icons/*` (e.g. `react-icons/lu`, `react-icons/fa6`, `react-icons/si`) into `src/components/DynamicIcon.tsx` and register its lowercase key in `RAW_ICON_MAP`.
-
----
-
-### 8. Blog Articles & Translations
-
-- **Local Articles (`src/data/mockArticles.json`):** Manage blog posts, tags, categories, thumbnails, HTML content, and seed comments.
-- **UI Translations (`src/data/translations.ts`):** Manage localized labels and section headings for `en`, `pt`, and `fr`.
 
 ---
 

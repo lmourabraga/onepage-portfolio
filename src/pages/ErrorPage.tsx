@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { isSectionEnabled } from "@/data/profile";
+import { isSectionEnabled } from "@/data";
 import { translations } from "@/data/translations";
 import type { IErrorPageProps } from "@/interfaces";
 
