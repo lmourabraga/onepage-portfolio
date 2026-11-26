@@ -14,7 +14,11 @@ dist-ssr
 
 # WordPress Theme and Local Documentation
 wp-portfolio-theme/
+**/wp-portfolio-theme/
+wp-portfolio-theme*.zip
+**/wp-portfolio-theme*.zip
 WORDPRESS_MIGRATION_GUIDE.md
+ignore_images/
 
 # Editor directories and files
 .vscode/*
