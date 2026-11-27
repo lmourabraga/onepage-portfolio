@@ -12,6 +12,9 @@ export const HomePage: React.FC<IHomePageProps> = ({
   lang,
   onViewAllArticles,
   onSelectPost,
+  onSelectProject,
+  onArticleTagClick,
+  onProjectTagClick,
 }) => {
   const activeSections = getActiveSections();
 
@@ -26,7 +29,14 @@ export const HomePage: React.FC<IHomePageProps> = ({
           case "skills":
             return <SkillsMatrix key="skills" lang={lang} />;
           case "projects":
-            return <ProjectsGrid key="projects" lang={lang} />;
+            return (
+              <ProjectsGrid
+                key="projects"
+                lang={lang}
+                onSelectProject={onSelectProject}
+                onTagClick={onProjectTagClick}
+              />
+            );
           case "articles":
             return (
               <ArticlesSection
@@ -34,6 +44,7 @@ export const HomePage: React.FC<IHomePageProps> = ({
                 lang={lang}
                 onViewAllArticles={onViewAllArticles}
                 onSelectPost={onSelectPost}
+                onTagClick={onArticleTagClick}
               />
             );
           case "contact":

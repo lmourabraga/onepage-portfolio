@@ -14,6 +14,7 @@ export const ArticleThumbnail: React.FC<IArticleThumbnailProps> = ({
   className = "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",
   containerClassName = "w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950",
   iconSize = "md",
+  fallbackIcon = "Rss",
 }) => {
   const [hasError, setHasError] = useState(false);
   const currentSize = ICON_SIZES[iconSize] || ICON_SIZES.md;
@@ -25,7 +26,7 @@ export const ArticleThumbnail: React.FC<IArticleThumbnailProps> = ({
           <div
             className={`${currentSize.box} bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-400 shadow-inner`}
           >
-            <DynamicIcon name="Rss" className={currentSize.icon} />
+            <DynamicIcon name={fallbackIcon} className={currentSize.icon} />
           </div>
         </div>
       </div>

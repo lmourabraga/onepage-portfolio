@@ -1,18 +1,18 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData } from "@/data";
+import { articlesData, projectsData } from "@/data";
 import { translations } from "@/data/translations";
-import { getCompactTags } from "@/utils/tags";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import { ArticlesSidebar } from "@/components/ArticlesSidebar";
-import type { ISearchResultsPageProps } from "@/interfaces";
+import { CompactTagList } from "@/components/CompactTagList";
+import type { IArticleItem, ISearchResultsPageProps } from "@/interfaces";
 
 const POSTS_PER_PAGE = 5;
-const ARTICLES_LIST = articlesData.items;
 
 export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   lang,
+  category = "articles",
   query = "",
   tag = "",
   onBackToHome,
@@ -21,10 +21,12 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   onSearch,
   onTagClick,
 }) => {
+  const isProjects = category === "projects";
   const tSearch = translations[lang].search;
   const tAll = translations[lang].allArticles;
+  const tProjects = translations[lang].projects;
 
-  const filterKey = `${query}|${tag}`;
+  const filterKey = `${category}|${query}|${tag}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
@@ -35,13 +37,17 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [query, tag]);
+  }, [category, query, tag]);
+
+  const sourceList: IArticleItem[] = isProjects
+    ? projectsData.items
+    : articlesData.items;
 
   const filteredArticles = useMemo(() => {
     const q = query.trim().toLowerCase();
     const tg = tag.trim().toLowerCase();
 
-    return ARTICLES_LIST.filter((article) => {
+    return sourceList.filter((article) => {
       const matchesQuery = q
         ? Boolean(
             article.title.toLowerCase().includes(q) ||
@@ -57,7 +63,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
 
       return matchesQuery && matchesTag;
     });
-  }, [query, tag]);
+  }, [sourceList, query, tag]);
 
   const totalPages = Math.ceil(filteredArticles.length / POSTS_PER_PAGE) || 1;
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
@@ -75,6 +81,39 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
 
   const hasFilter = Boolean(query || tag);
 
+  const breadcrumbCategoryLabel = isProjects
+    ? tProjects.breadcrumbLabel
+    : "Articles";
+  const postBaseHash = isProjects ? "#/project/" : "#/post/";
+  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
+  const dateIcon = isProjects
+    ? projectsData.dateIcon || "Calendar"
+    : articlesData.dateIcon || "Calendar";
+  const readIcon = isProjects
+    ? projectsData.readIcon || "ArrowRight"
+    : articlesData.readIcon || "ArrowRight";
+  const readLabel = isProjects ? tProjects.read : tAll.read;
+  const clearFilterLabel = isProjects ? tProjects.clearFilter : tAll.clearFilter;
+  const noResultsSuggestion = isProjects
+    ? tProjects.noResultsSuggestion
+    : tSearch.noResultsSuggestion;
+  const viewAllLabel = isProjects ? tProjects.viewAll : tSearch.viewAllArticles;
+  const viewAllIcon = isProjects ? "FolderGit2" : "BookOpen";
+  const showingLabel = isProjects ? tProjects.showing : tAll.showing;
+  const toLabel = isProjects ? tProjects.to : tAll.to;
+  const ofLabel = isProjects ? tProjects.of : tAll.of;
+  const itemsLabel = isProjects ? tProjects.items : tAll.articles;
+  const prevLabel = isProjects ? tProjects.paginationPrev : tAll.paginationPrev;
+  const nextLabel = isProjects ? tProjects.paginationNext : tAll.paginationNext;
+
+  const foundCountText = isProjects
+    ? filteredArticles.length === 1
+      ? tProjects.itemSingle
+      : tProjects.itemsFound
+    : filteredArticles.length === 1
+      ? "article"
+      : tSearch.articlesFound;
+
   return (
     <div className="py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,7 +121,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           <Breadcrumb
             items={[
               { label: "Home", onClick: onBackToHome },
-              { label: "Articles", onClick: onBackToArticles },
+              { label: breadcrumbCategoryLabel, onClick: onBackToArticles },
               { label: tag ? `Tag: #${tag}` : tSearch.title, isCurrent: true },
             ]}
           />
@@ -114,8 +153,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           </h1>
 
           <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-            {filteredArticles.length}{" "}
-            {filteredArticles.length === 1 ? "article" : tSearch.articlesFound}
+            {filteredArticles.length} {foundCountText}
           </p>
         </div>
 
@@ -158,26 +196,20 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                   onClick={onBackToArticles}
                   className="inline-flex items-center justify-center py-1.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer text-xs font-medium"
                 >
-                  {tAll.clearFilter}
+                  {clearFilterLabel}
                 </button>
               </div>
             )}
 
             {displayedArticles.length > 0 ? (
               <div className="space-y-6">
-                {displayedArticles.map((article) => {
-                  const { visibleTags, remaining } = getCompactTags(
-                    article.tags,
-                    24,
-                    3,
-                  );
-                  return (
-                    <article
-                      key={article.id}
-                      className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all shadow-xl backdrop-blur-sm group flex flex-col sm:flex-row items-stretch"
-                    >
+                {displayedArticles.map((article) => (
+                  <article
+                    key={article.id}
+                    className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all shadow-xl backdrop-blur-sm group flex flex-col sm:flex-row items-stretch"
+                  >
                       <a
-                        href={`#/post/${article.slug}`}
+                        href={`${postBaseHash}${article.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectPost(article.slug);
@@ -190,6 +222,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           containerClassName="w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950 min-h-[220px] sm:min-h-full"
                           iconSize="lg"
+                          fallbackIcon={fallbackIcon}
                         />
                       </a>
 
@@ -197,7 +230,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                         <div>
                           <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-brand-400 transition-colors leading-snug mb-2.5">
                             <a
-                              href={`#/post/${article.slug}`}
+                              href={`${postBaseHash}${article.slug}`}
                               onClick={(e) => {
                                 e.preventDefault();
                                 onSelectPost(article.slug);
@@ -211,7 +244,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 mb-4">
                             <div className="flex items-center gap-1.5">
                               <DynamicIcon
-                                name={articlesData.dateIcon || "Calendar"}
+                                name={dateIcon}
                                 className="w-3.5 h-3.5 text-brand-500 shrink-0"
                               />
                               <span>{article.date}</span>
@@ -248,47 +281,28 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                         </div>
 
                         <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3 mt-auto">
-                          <div className="flex items-center gap-1.5 flex-1 min-w-0 overflow-hidden flex-nowrap">
-                            {visibleTags.map((t) => (
-                              <button
-                                key={t}
-                                type="button"
-                                onClick={() => onTagClick(t)}
-                                className={`text-xs px-2.5 py-1 rounded-full border transition-colors cursor-pointer truncate shrink-0 max-w-[130px] sm:max-w-[160px] ${
-                                  tag.toLowerCase() === t.toLowerCase()
-                                    ? "bg-brand-500 text-white border-brand-400"
-                                    : "bg-slate-800 text-slate-300 border-slate-700/60 hover:border-brand-500 hover:text-white"
-                                }`}
-                              >
-                                #{t}
-                              </button>
-                            ))}
-                            {remaining > 0 && (
-                              <span className="text-[10px] text-slate-500 font-mono shrink-0 select-none">
-                                +{remaining}
-                              </span>
-                            )}
-                          </div>
+                          <CompactTagList
+                            tags={article.tags}
+                            activeTag={tag}
+                            onTagClick={onTagClick}
+                            size="lg"
+                          />
 
                           <a
-                            href={`#/post/${article.slug}`}
+                            href={`${postBaseHash}${article.slug}`}
                             onClick={(e) => {
                               e.preventDefault();
                               onSelectPost(article.slug);
                             }}
                             className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 cursor-pointer"
                           >
-                            <span>{tAll.read}</span>
-                            <DynamicIcon
-                              name={articlesData.readIcon || "ArrowRight"}
-                              className="w-4 h-4"
-                            />
+                            <span>{readLabel}</span>
+                            <DynamicIcon name={readIcon} className="w-4 h-4" />
                           </a>
                         </div>
                       </div>
                     </article>
-                  );
-                })}
+                ))}
               </div>
             ) : (
               <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-12 text-center max-w-2xl mx-auto space-y-4">
@@ -299,7 +313,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                   {tSearch.noResults}
                 </h3>
                 <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
-                  {tSearch.noResultsSuggestion}
+                  {noResultsSuggestion}
                 </p>
                 <div className="pt-2">
                   <button
@@ -308,10 +322,10 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                     className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer shadow-lg font-medium"
                   >
                     <DynamicIcon
-                      name="BookOpen"
+                      name={viewAllIcon}
                       className="w-4 h-4 text-brand-400"
                     />
-                    <span>{tSearch.viewAllArticles}</span>
+                    <span>{viewAllLabel}</span>
                   </button>
                 </div>
               </div>
@@ -320,22 +334,22 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
             {totalPages > 1 && (
               <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-xs text-slate-400">
-                  {tAll.showing}{" "}
+                  {showingLabel}{" "}
                   <span className="font-semibold text-white">
                     {startIndex + 1}
                   </span>{" "}
-                  {tAll.to}{" "}
+                  {toLabel}{" "}
                   <span className="font-semibold text-white">
                     {Math.min(
                       startIndex + POSTS_PER_PAGE,
                       filteredArticles.length,
                     )}
                   </span>{" "}
-                  {tAll.of}{" "}
+                  {ofLabel}{" "}
                   <span className="font-semibold text-white">
                     {filteredArticles.length}
                   </span>{" "}
-                  {tAll.articles}
+                  {itemsLabel}
                 </p>
 
                 <nav
@@ -353,9 +367,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                     }`}
                   >
                     <DynamicIcon name="ChevronLeft" className="w-4 h-4" />
-                    <span className="hidden sm:inline">
-                      {tAll.paginationPrev}
-                    </span>
+                    <span className="hidden sm:inline">{prevLabel}</span>
                   </button>
 
                   <div className="flex items-center gap-1.5">
@@ -390,9 +402,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                         : "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 hover:text-white cursor-pointer shadow-lg"
                     }`}
                   >
-                    <span className="hidden sm:inline">
-                      {tAll.paginationNext}
-                    </span>
+                    <span className="hidden sm:inline">{nextLabel}</span>
                     <DynamicIcon name="ChevronRight" className="w-4 h-4" />
                   </button>
                 </nav>
@@ -403,6 +413,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           <div className="lg:col-span-1">
             <ArticlesSidebar
               lang={lang}
+              category={category}
               onSearch={onSearch}
               onTagClick={onTagClick}
               onPostClick={onSelectPost}

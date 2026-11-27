@@ -1,29 +1,42 @@
 import React, { useState } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData } from "@/data";
+import { articlesData, projectsData } from "@/data";
 import { translations } from "@/data/translations";
-import { getCompactTags } from "@/utils/tags";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import { ArticlesSidebar } from "@/components/ArticlesSidebar";
-import type { IAllArticlesPageProps } from "@/interfaces";
+import { CompactTagList } from "@/components/CompactTagList";
+import type { IAllArticlesPageProps, IArticleItem } from "@/interfaces";
 
 const POSTS_PER_PAGE = 5;
-const ARTICLES_LIST = articlesData.items;
 
 export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
   lang,
+  category = "articles",
   onBackToHome,
   onSelectPost,
   onSearch,
   onTagClick,
 }) => {
-  const t = translations[lang].articles || translations.en.articles;
+  const isProjects = category === "projects";
+  const tArticles = translations[lang].articles || translations.en.articles;
+  const tProjects = translations[lang].projects || translations.en.projects;
+
+  const [prevCategory, setPrevCategory] = useState(category);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const totalPages = Math.ceil(ARTICLES_LIST.length / POSTS_PER_PAGE) || 1;
+  if (prevCategory !== category) {
+    setPrevCategory(category);
+    setCurrentPage(1);
+  }
+
+  const itemsList: IArticleItem[] = isProjects
+    ? projectsData.items
+    : articlesData.items;
+
+  const totalPages = Math.ceil(itemsList.length / POSTS_PER_PAGE) || 1;
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
-  const displayedArticles = ARTICLES_LIST.slice(
+  const displayedItems = itemsList.slice(
     startIndex,
     startIndex + POSTS_PER_PAGE,
   );
@@ -35,6 +48,30 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
     }
   };
 
+  const pageTitle = isProjects ? tProjects.title : tArticles.title;
+  const pageSubtitle = isProjects ? tProjects.subtitle : tArticles.subtitle;
+  const breadcrumbCurrent = isProjects ? tProjects.breadcrumbLabel : "Articles";
+  const archiveIcon = isProjects ? "FolderGit2" : "BookOpen";
+  const postBaseHash = isProjects ? "#/project/" : "#/post/";
+  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
+  const dateIcon = isProjects
+    ? projectsData.dateIcon || "Calendar"
+    : articlesData.dateIcon || "Calendar";
+  const readIcon = isProjects
+    ? projectsData.readIcon || "ArrowRight"
+    : articlesData.readIcon || "ArrowRight";
+  const readLabel = isProjects ? tProjects.read : tArticles.read;
+  const showingLabel = isProjects ? tProjects.showing : tArticles.showing;
+  const toLabel = isProjects ? tProjects.to : tArticles.to;
+  const ofLabel = isProjects ? tProjects.of : tArticles.of;
+  const itemsLabel = isProjects ? tProjects.items : tArticles.articles;
+  const prevLabel = isProjects
+    ? tProjects.paginationPrev
+    : tArticles.paginationPrev;
+  const nextLabel = isProjects
+    ? tProjects.paginationNext
+    : tArticles.paginationNext;
+
   return (
     <div className="py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,40 +79,34 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
           <Breadcrumb
             items={[
               { label: "Home", onClick: onBackToHome },
-              { label: "Articles", isCurrent: true },
+              { label: breadcrumbCurrent, isCurrent: true },
             ]}
           />
         </div>
 
         <div className="text-left max-w-4xl mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-medium mb-4">
-            <DynamicIcon name="BookOpen" className="w-3.5 h-3.5" />
+            <DynamicIcon name={archiveIcon} className="w-3.5 h-3.5" />
             <span>Archive</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            {t.title}
+            {pageTitle}
           </h1>
           <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-            {t.subtitle}
+            {pageSubtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-3 space-y-8">
             <div className="space-y-6">
-              {displayedArticles.map((article) => {
-                const { visibleTags, remaining } = getCompactTags(
-                  article.tags,
-                  24,
-                  3,
-                );
-                return (
-                  <article
-                    key={article.id}
-                    className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all shadow-xl backdrop-blur-sm group flex flex-col sm:flex-row items-stretch"
-                  >
+              {displayedItems.map((article) => (
+                <article
+                  key={article.id}
+                  className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all shadow-xl backdrop-blur-sm group flex flex-col sm:flex-row items-stretch"
+                >
                     <a
-                      href={`#/post/${article.slug}`}
+                      href={`${postBaseHash}${article.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectPost(article.slug);
@@ -88,6 +119,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         containerClassName="w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950 min-h-[220px] sm:min-h-full"
                         iconSize="lg"
+                        fallbackIcon={fallbackIcon}
                       />
                     </a>
 
@@ -95,7 +127,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                       <div>
                         <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-brand-400 transition-colors leading-snug mb-2.5">
                           <a
-                            href={`#/post/${article.slug}`}
+                            href={`${postBaseHash}${article.slug}`}
                             onClick={(e) => {
                               e.preventDefault();
                               onSelectPost(article.slug);
@@ -109,7 +141,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 mb-4">
                           <div className="flex items-center gap-1.5">
                             <DynamicIcon
-                              name={articlesData.dateIcon || "Calendar"}
+                              name={dateIcon}
                               className="w-3.5 h-3.5 text-brand-500 shrink-0"
                             />
                             <span>{article.date}</span>
@@ -146,61 +178,45 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                       </div>
 
                       <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3 mt-auto">
-                        <div className="flex items-center gap-1.5 flex-1 min-w-0 overflow-hidden flex-nowrap">
-                          {visibleTags.map((tag) => (
-                            <button
-                              key={tag}
-                              type="button"
-                              onClick={() => onTagClick(tag)}
-                              className="text-xs px-2.5 py-1 rounded-full border border-slate-700/60 bg-slate-800 text-slate-300 hover:border-brand-500 hover:text-white transition-colors cursor-pointer truncate shrink-0 max-w-[130px] sm:max-w-[160px]"
-                            >
-                              #{tag}
-                            </button>
-                          ))}
-                          {remaining > 0 && (
-                            <span className="text-[10px] text-slate-500 font-mono shrink-0 select-none">
-                              +{remaining}
-                            </span>
-                          )}
-                        </div>
+                        <CompactTagList
+                          tags={article.tags}
+                          onTagClick={onTagClick}
+                          size="lg"
+                        />
 
                         <a
-                          href={`#/post/${article.slug}`}
+                          href={`${postBaseHash}${article.slug}`}
                           onClick={(e) => {
                             e.preventDefault();
                             onSelectPost(article.slug);
                           }}
                           className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 cursor-pointer"
                         >
-                          <span>{t.read}</span>
-                          <DynamicIcon
-                            name={articlesData.readIcon || "ArrowRight"}
-                            className="w-4 h-4"
-                          />
+                          <span>{readLabel}</span>
+                          <DynamicIcon name={readIcon} className="w-4 h-4" />
                         </a>
                       </div>
                     </div>
                   </article>
-                );
-              })}
+              ))}
             </div>
 
             {totalPages > 1 && (
               <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-xs text-slate-400">
-                  {t.showing}{" "}
+                  {showingLabel}{" "}
                   <span className="font-semibold text-white">
                     {startIndex + 1}
                   </span>{" "}
-                  {t.to}{" "}
+                  {toLabel}{" "}
                   <span className="font-semibold text-white">
-                    {Math.min(startIndex + POSTS_PER_PAGE, ARTICLES_LIST.length)}
+                    {Math.min(startIndex + POSTS_PER_PAGE, itemsList.length)}
                   </span>{" "}
-                  {t.of}{" "}
+                  {ofLabel}{" "}
                   <span className="font-semibold text-white">
-                    {ARTICLES_LIST.length}
+                    {itemsList.length}
                   </span>{" "}
-                  {t.articles}
+                  {itemsLabel}
                 </p>
 
                 <nav
@@ -218,7 +234,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                     }`}
                   >
                     <DynamicIcon name="ChevronLeft" className="w-4 h-4" />
-                    <span className="hidden sm:inline">{t.paginationPrev}</span>
+                    <span className="hidden sm:inline">{prevLabel}</span>
                   </button>
 
                   <div className="flex items-center gap-1.5">
@@ -253,7 +269,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
                         : "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 hover:text-white cursor-pointer shadow-lg"
                     }`}
                   >
-                    <span className="hidden sm:inline">{t.paginationNext}</span>
+                    <span className="hidden sm:inline">{nextLabel}</span>
                     <DynamicIcon name="ChevronRight" className="w-4 h-4" />
                   </button>
                 </nav>
@@ -264,6 +280,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
           <div className="lg:col-span-1">
             <ArticlesSidebar
               lang={lang}
+              category={category}
               onSearch={onSearch}
               onTagClick={onTagClick}
               onPostClick={onSelectPost}

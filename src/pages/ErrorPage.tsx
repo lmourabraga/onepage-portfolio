@@ -8,6 +8,7 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
   lang = "en",
   title,
   subtitle,
+  backToListLabel,
   error,
   errorInfo,
   onBackToHome,
@@ -16,7 +17,7 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
 }) => {
   const tError = translations[lang]?.error || translations.en.error;
   const [showDetails, setShowDetails] = useState(false);
-  const articlesEnabled = isSectionEnabled("articles");
+  const showBackToList = Boolean(onBackToArticles) || isSectionEnabled("articles");
 
   const handleReload = () => {
     if (onTryAgain) {
@@ -77,14 +78,14 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
             <span>{tError.backHome}</span>
           </button>
 
-          {articlesEnabled && (
+          {showBackToList && (
             <button
               type="button"
               onClick={handleGoArticles}
               className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer shadow-lg font-medium text-sm"
             >
               <DynamicIcon name="BookOpen" className="w-4 h-4 text-brand-400" />
-              <span>{tError.backToArticles}</span>
+              <span>{backToListLabel || tError.backToArticles}</span>
             </button>
           )}
 

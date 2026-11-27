@@ -14,6 +14,7 @@ import {
   generalData,
   aboutData,
   articlesData,
+  projectsData,
   DEFAULT_SECTION_ORDER,
   getEnabledLanguages,
   getInitialLanguage,
@@ -24,6 +25,9 @@ import type { IArticleItem, Language, SectionId, ViewType } from "@/interfaces";
 
 const findArticle = (slug: string): IArticleItem | undefined =>
   articlesData.items.find((article) => article.slug === slug);
+
+const findProject = (slug: string): IArticleItem | undefined =>
+  projectsData.items.find((project) => project.slug === slug);
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
@@ -37,10 +41,30 @@ export const App: React.FC = () => {
     ? lang
     : enabledLanguages[0];
   const articlesEnabled = isSectionEnabled("articles");
+  const projectsEnabled = isSectionEnabled("projects");
   const siteBaseUrl = (generalData.website || "https://lmourabraga.com").replace(
     /\/$/,
     "",
   );
+
+  const handleNavigateToHomeTop = () => {
+    setView("home");
+    window.location.hash = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleNavigateToHomeSection = (sectionId: string) => {
+    setView("home");
+    window.location.hash = `#${sectionId}`;
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, 100);
+  };
 
   const handleSelectPost = (slug: string) => {
     if (!articlesEnabled) return;
@@ -56,6 +80,13 @@ export const App: React.FC = () => {
     }
     setView("all-articles");
     window.location.hash = "#all-articles";
+  };
+
+  const handleNavigateToAllArticles = () => {
+    if (!articlesEnabled) return;
+    window.location.hash = "#all-articles";
+    setView("all-articles");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSearch = (query: string) => {
@@ -80,11 +111,70 @@ export const App: React.FC = () => {
     window.location.hash = `#/search?tag=${encodeURIComponent(tag)}`;
   };
 
+  const handleSelectProject = (slug: string) => {
+    if (!projectsEnabled) return;
+    setCurrentSlug(slug);
+    setView("project");
+    window.location.hash = `#/project/${slug}`;
+  };
+
+  const handleBackToProjects = () => {
+    if (!projectsEnabled) {
+      handleNavigateToHomeTop();
+      return;
+    }
+    setView("all-projects");
+    window.location.hash = "#all-projects";
+  };
+
+  const handleProjectSearch = (query: string) => {
+    if (!projectsEnabled) return;
+    setSearchQuery(query);
+    setSearchTag("");
+    setView("project-search");
+    window.location.hash = query
+      ? `#/search?category=projects&query=${encodeURIComponent(query)}`
+      : "#/search?category=projects";
+  };
+
+  const handleProjectTagClick = (tag: string) => {
+    if (!projectsEnabled) return;
+    setSearchTag(tag);
+    setSearchQuery("");
+    if (!tag) {
+      handleBackToProjects();
+      return;
+    }
+    setView("project-search");
+    window.location.hash = `#/search?category=projects&tag=${encodeURIComponent(tag)}`;
+  };
+
   useEffect(() => {
     const parseHash = () => {
       const { hash } = window.location;
 
       if (
+        projectsEnabled &&
+        (hash.startsWith("#/project/") || hash.startsWith("#project/"))
+      ) {
+        const slug = decodeURIComponent(hash.split("/").pop() || "");
+        setCurrentSlug(slug);
+        setView("project");
+        const project = findProject(slug);
+        updateSeoMeta(
+          project
+            ? {
+                title: project.title,
+                description: project.excerpt,
+                canonicalUrl: `${siteBaseUrl}/#/project/${slug}`,
+              }
+            : {
+                title: `Project Not Found — ${generalData.name}`,
+                description: "The requested project could not be found.",
+                canonicalUrl: `${siteBaseUrl}/#all-projects`,
+              },
+        );
+      } else if (
         articlesEnabled &&
         (hash.startsWith("#/post/") || hash.startsWith("#post/"))
       ) {
@@ -105,32 +195,60 @@ export const App: React.FC = () => {
                 canonicalUrl: `${siteBaseUrl}/#all-articles`,
               },
         );
-      } else if (
-        articlesEnabled &&
-        (hash.startsWith("#/search") || hash.startsWith("#search"))
-      ) {
+      } else if (hash.startsWith("#/search") || hash.startsWith("#search")) {
         const paramsPart = hash.includes("?") ? hash.split("?")[1] : "";
         const params = new URLSearchParams(paramsPart);
         const q = params.get("query") || "";
         const t = params.get("tag") || "";
-        setSearchQuery(q);
-        setSearchTag(t);
-        setView("search");
-        updateSeoMeta({
-          title: `Search Results — ${generalData.name}`,
-          description: q
-            ? `Results for "${q}"`
-            : t
-              ? `Tag #${t} articles`
-              : "Search results",
-          canonicalUrl: `${siteBaseUrl}/#/search${paramsPart ? `?${paramsPart}` : ""}`,
-        });
+        const cat = params.get("category") === "projects" ? "projects" : "articles";
+
+        if (cat === "projects" && projectsEnabled) {
+          setSearchQuery(q);
+          setSearchTag(t);
+          setView("project-search");
+          updateSeoMeta({
+            title: `Project Search — ${generalData.name}`,
+            description: q
+              ? `Project results for "${q}"`
+              : t
+                ? `Tag #${t} projects`
+                : "Project search results",
+            canonicalUrl: `${siteBaseUrl}/#/search${paramsPart ? `?${paramsPart}` : ""}`,
+          });
+        } else if (articlesEnabled) {
+          setSearchQuery(q);
+          setSearchTag(t);
+          setView("search");
+          updateSeoMeta({
+            title: `Search Results — ${generalData.name}`,
+            description: q
+              ? `Results for "${q}"`
+              : t
+                ? `Tag #${t} articles`
+                : "Search results",
+            canonicalUrl: `${siteBaseUrl}/#/search${paramsPart ? `?${paramsPart}` : ""}`,
+          });
+        } else {
+          setView("home");
+        }
       } else if (hash === "#error") {
         setView("error");
         updateSeoMeta({
           title: `Error — ${generalData.name}`,
           description: "An error occurred",
           canonicalUrl: `${siteBaseUrl}/#error`,
+        });
+      } else if (
+        projectsEnabled &&
+        (hash === "#all-projects" || hash === "#/projects")
+      ) {
+        setView("all-projects");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateSeoMeta({
+          title: `All Projects & Case Studies — ${generalData.name}`,
+          description:
+            "Explore enterprise projects and architectural case studies highlighting performance, scalability, and modern software engineering.",
+          canonicalUrl: `${siteBaseUrl}/#all-projects`,
         });
       } else if (
         articlesEnabled &&
@@ -172,33 +290,7 @@ export const App: React.FC = () => {
     parseHash();
     window.addEventListener("hashchange", parseHash);
     return () => window.removeEventListener("hashchange", parseHash);
-  }, [articlesEnabled, siteBaseUrl]);
-
-  const handleNavigateToAllArticles = () => {
-    if (!articlesEnabled) return;
-    window.location.hash = "#all-articles";
-    setView("all-articles");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleNavigateToHomeTop = () => {
-    setView("home");
-    window.location.hash = "";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleNavigateToHomeSection = (sectionId: string) => {
-    setView("home");
-    window.location.hash = `#${sectionId}`;
-    setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }, 100);
-  };
+  }, [articlesEnabled, projectsEnabled, siteBaseUrl]);
 
   return (
     <ErrorBoundary lang={activeLang}>
@@ -215,14 +307,25 @@ export const App: React.FC = () => {
           {articlesEnabled && view === "all-articles" ? (
             <AllArticlesPage
               lang={activeLang}
+              category="articles"
               onBackToHome={handleNavigateToHomeTop}
               onSelectPost={handleSelectPost}
               onSearch={handleSearch}
               onTagClick={handleTagClick}
             />
+          ) : projectsEnabled && view === "all-projects" ? (
+            <AllArticlesPage
+              lang={activeLang}
+              category="projects"
+              onBackToHome={handleNavigateToHomeTop}
+              onSelectPost={handleSelectProject}
+              onSearch={handleProjectSearch}
+              onTagClick={handleProjectTagClick}
+            />
           ) : articlesEnabled && view === "post" ? (
             <PostPage
               lang={activeLang}
+              category="articles"
               article={findArticle(currentSlug)}
               onBackToArticles={handleBackToArticles}
               onBackToHome={handleNavigateToHomeTop}
@@ -230,9 +333,21 @@ export const App: React.FC = () => {
               onSearch={handleSearch}
               onTagClick={handleTagClick}
             />
+          ) : projectsEnabled && view === "project" ? (
+            <PostPage
+              lang={activeLang}
+              category="projects"
+              article={findProject(currentSlug)}
+              onBackToArticles={handleBackToProjects}
+              onBackToHome={handleNavigateToHomeTop}
+              onNavigateToPost={handleSelectProject}
+              onSearch={handleProjectSearch}
+              onTagClick={handleProjectTagClick}
+            />
           ) : articlesEnabled && view === "search" ? (
             <SearchResultsPage
               lang={activeLang}
+              category="articles"
               query={searchQuery}
               tag={searchTag}
               onBackToHome={handleNavigateToHomeTop}
@@ -240,6 +355,18 @@ export const App: React.FC = () => {
               onSelectPost={handleSelectPost}
               onSearch={handleSearch}
               onTagClick={handleTagClick}
+            />
+          ) : projectsEnabled && view === "project-search" ? (
+            <SearchResultsPage
+              lang={activeLang}
+              category="projects"
+              query={searchQuery}
+              tag={searchTag}
+              onBackToHome={handleNavigateToHomeTop}
+              onBackToArticles={handleBackToProjects}
+              onSelectPost={handleSelectProject}
+              onSearch={handleProjectSearch}
+              onTagClick={handleProjectTagClick}
             />
           ) : view === "error" ? (
             <ErrorPage
@@ -254,6 +381,9 @@ export const App: React.FC = () => {
               lang={activeLang}
               onViewAllArticles={handleNavigateToAllArticles}
               onSelectPost={handleSelectPost}
+              onSelectProject={handleSelectProject}
+              onArticleTagClick={handleTagClick}
+              onProjectTagClick={handleProjectTagClick}
             />
           )}
         </main>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { generalData, articlesData } from "@/data";
+import { generalData, articlesData, projectsData } from "@/data";
 import { translations } from "@/data/translations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
@@ -11,10 +11,13 @@ import type {
   IArticleItem,
   IPostPageProps,
   IShareLink,
+  PostCategory,
 } from "@/interfaces";
 
 const STORAGE_USER_KEY = "wp_comment_user_info";
-const STORAGE_COMMENTS_PREFIX = "wp_comments_post_";
+
+const getCommentsStoragePrefix = (category: PostCategory): string =>
+  category === "projects" ? "wp_comments_project_" : "wp_comments_post_";
 
 const getStoredUserInfo = (): {
   name: string;
@@ -41,11 +44,14 @@ const getStoredUserInfo = (): {
   return { name: "", email: "", website: "" };
 };
 
-const getStoredComments = (article?: IArticleItem): IArticleComment[] => {
+const getStoredComments = (
+  category: PostCategory,
+  article?: IArticleItem,
+): IArticleComment[] => {
   if (!article) return [];
   try {
     const stored = localStorage.getItem(
-      `${STORAGE_COMMENTS_PREFIX}${article.slug}`,
+      `${getCommentsStoragePrefix(category)}${article.slug}`,
     );
     if (stored) {
       return JSON.parse(stored) as IArticleComment[];
@@ -58,6 +64,7 @@ const getStoredComments = (article?: IArticleItem): IArticleComment[] => {
 
 export const PostPage: React.FC<IPostPageProps> = ({
   article,
+  category = "articles",
   lang = "en",
   onBackToArticles,
   onBackToHome,
@@ -70,8 +77,10 @@ export const PostPage: React.FC<IPostPageProps> = ({
   const handleBackArticles = onBackToArticles ?? onBack ?? (() => {});
   const handleBackHome = onBackToHome ?? onNavigateHome ?? (() => {});
 
+  const isProjects = category === "projects";
   const tPost = translations[lang].post;
   const tArticles = translations[lang].articles;
+  const tProjects = translations[lang].projects;
 
   const [copied, setCopied] = useState(false);
 
@@ -84,28 +93,51 @@ export const PostPage: React.FC<IPostPageProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  const [prevSlug, setPrevSlug] = useState(article?.slug);
+  const postIdentityKey = `${category}:${article?.slug ?? ""}`;
+  const [prevPostKey, setPrevPostKey] = useState(postIdentityKey);
   const [comments, setComments] = useState<IArticleComment[]>(() =>
-    getStoredComments(article),
+    getStoredComments(category, article),
   );
 
-  if (prevSlug !== article?.slug) {
-    setPrevSlug(article?.slug);
-    setComments(getStoredComments(article));
+  if (prevPostKey !== postIdentityKey) {
+    setPrevPostKey(postIdentityKey);
+    setComments(getStoredComments(category, article));
     setSubmitSuccess(false);
     setCommentText("");
   }
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [article?.slug]);
+  }, [postIdentityKey]);
+
+  const backButtonLabel = isProjects
+    ? tProjects.backToList
+    : tPost.backToArticles;
+  const breadcrumbCategoryLabel = isProjects
+    ? tProjects.breadcrumbLabel
+    : "Articles";
+  const badgeIcon = isProjects ? "FolderGit2" : "BookOpen";
+  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
+  const dateIcon = isProjects
+    ? projectsData.dateIcon || "Calendar"
+    : articlesData.dateIcon || "Calendar";
+  const tagCloudLabel = isProjects
+    ? tProjects.tagCloudTitle
+    : tArticles.tagCloudTitle;
+  const shareHeading = isProjects ? tProjects.shareTitle : tPost.shareTitle;
+  const routeSegment = isProjects ? "project" : "post";
 
   if (!article) {
     return (
       <ErrorPage
         lang={lang}
-        title="Article Not Found"
-        subtitle="The article you are looking for does not exist or may have been moved."
+        title={isProjects ? tProjects.notFoundTitle : "Article Not Found"}
+        subtitle={
+          isProjects
+            ? tProjects.notFoundSubtitle
+            : "The article you are looking for does not exist or may have been moved."
+        }
+        backToListLabel={backButtonLabel}
         onBackToHome={handleBackHome}
         onBackToArticles={handleBackArticles}
       />
@@ -118,8 +150,8 @@ export const PostPage: React.FC<IPostPageProps> = ({
   );
   const currentUrl =
     typeof window !== "undefined"
-      ? `${window.location.origin}${window.location.pathname}#/post/${article.slug}`
-      : `${siteBaseUrl}/#/post/${article.slug}`;
+      ? `${window.location.origin}${window.location.pathname}#/${routeSegment}/${article.slug}`
+      : `${siteBaseUrl}/#/${routeSegment}/${article.slug}`;
 
   const handleCopyLink = async () => {
     try {
@@ -176,7 +208,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
       setComments(updatedComments);
       try {
         localStorage.setItem(
-          `${STORAGE_COMMENTS_PREFIX}${article.slug}`,
+          `${getCommentsStoragePrefix(category)}${article.slug}`,
           JSON.stringify(updatedComments),
         );
       } catch {
@@ -193,7 +225,11 @@ export const PostPage: React.FC<IPostPageProps> = ({
   const encodedUrl = encodeURIComponent(currentUrl);
   const encodedTitle = encodeURIComponent(article.title);
 
-  const shareLinks: IShareLink[] = (articlesData.sharePlatforms || [])
+  const sharePlatformsSource = isProjects
+    ? projectsData.sharePlatforms || articlesData.sharePlatforms
+    : articlesData.sharePlatforms;
+
+  const shareLinks: IShareLink[] = (sharePlatformsSource || [])
     .filter((platform) => platform.enabled !== false)
     .map((platform) => ({
       name: platform.name,
@@ -218,13 +254,13 @@ export const PostPage: React.FC<IPostPageProps> = ({
               name="ArrowLeft"
               className="w-3.5 h-3.5 text-brand-400 group-hover:-translate-x-1 transition-transform"
             />
-            <span>{tPost.backToArticles}</span>
+            <span>{backButtonLabel}</span>
           </button>
 
           <Breadcrumb
             items={[
               { label: "Home", onClick: handleBackHome },
-              { label: "Articles", onClick: handleBackArticles },
+              { label: breadcrumbCategoryLabel, onClick: handleBackArticles },
               { label: article.title, isCurrent: true },
             ]}
           />
@@ -234,8 +270,11 @@ export const PostPage: React.FC<IPostPageProps> = ({
           <article className="lg:col-span-3 space-y-8">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-medium">
-                <DynamicIcon name="BookOpen" className="w-3.5 h-3.5" />
-                <span>{article.category || tArticles.title}</span>
+                <DynamicIcon name={badgeIcon} className="w-3.5 h-3.5" />
+                <span>
+                  {article.category ||
+                    (isProjects ? tProjects.badge : tArticles.title)}
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -245,7 +284,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-400 pt-1 pb-4 border-b border-slate-800">
                 <div className="flex items-center gap-1.5">
                   <DynamicIcon
-                    name={articlesData.dateIcon || "Calendar"}
+                    name={dateIcon}
                     className="w-4 h-4 text-brand-500 shrink-0"
                   />
                   <span>{article.date}</span>
@@ -286,6 +325,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                 className="w-full h-full object-cover max-h-115"
                 containerClassName="w-full h-full min-h-[260px] sm:min-h-[380px] max-h-[460px] relative overflow-hidden flex items-center justify-center bg-slate-950"
                 iconSize="lg"
+                fallbackIcon={fallbackIcon}
               />
             </div>
 
@@ -308,7 +348,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                       name="Tag"
                       className="w-3.5 h-3.5 text-brand-400"
                     />
-                    <span>{tArticles.tagCloudTitle}</span>
+                    <span>{tagCloudLabel}</span>
                   </div>
                   {article.tags.map((tag) => (
                     <button
@@ -326,7 +366,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
               <div className="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-white">
                   <DynamicIcon name="Share2" className="w-4 h-4 text-brand-400" />
-                  <span>{tPost.shareTitle}</span>
+                  <span>{shareHeading}</span>
                 </div>
 
                 <div className="flex items-center flex-wrap gap-2">
@@ -551,6 +591,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
           <div className="lg:col-span-1">
             <ArticlesSidebar
               lang={lang}
+              category={category}
               onSearch={onSearch}
               onTagClick={onTagClick}
               onPostClick={onNavigateToPost}

@@ -1,4 +1,5 @@
 import type { Language, SectionId } from "@/interfaces/ICommon";
+import type { IArticleItem, ISharePlatform } from "@/interfaces/IArticle";
 
 export type ILocalizedText = string | Partial<Record<Language, string>>;
 
@@ -138,18 +139,21 @@ export interface ISkillsData {
   categories: ISkillCategory[];
 }
 
-export interface IProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  link?: string;
+export interface IProjectItem extends IArticleItem {
+  subtitle?: string;
+  description?: string;
   github?: string;
   icon?: string;
 }
 
 export interface IProjectsData {
+  initialRows?: number;
+  cardsPerRow?: number;
+  rowsPerLoad?: number;
+  dateIcon?: string;
+  readIcon?: string;
+  loadMoreIcon?: string;
+  sharePlatforms?: ISharePlatform[];
   items: IProjectItem[];
 }
 

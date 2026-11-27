@@ -8,7 +8,17 @@ export type SectionId =
   | "articles"
   | "contact";
 
-export type ViewType = "home" | "all-articles" | "post" | "search" | "error";
+export type PostCategory = "articles" | "projects";
+
+export type ViewType =
+  | "home"
+  | "all-articles"
+  | "all-projects"
+  | "post"
+  | "project"
+  | "search"
+  | "project-search"
+  | "error";
 
 export interface IIconProps {
   className?: string;

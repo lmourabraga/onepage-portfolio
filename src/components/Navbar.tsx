@@ -132,6 +132,11 @@ export const Navbar: React.FC<INavbarProps> = ({
     currentView === "post" ||
     currentView === "search";
 
+  const isProjectRoute =
+    currentView === "all-projects" ||
+    currentView === "project" ||
+    currentView === "project-search";
+
   const showLanguageSelector = enabledLanguages.length > 1;
   const languageIcon = headerData.languageIcon || "Globe";
   const menuOpenIcon = headerData.menuOpenIcon || "Menu";
@@ -169,7 +174,9 @@ export const Navbar: React.FC<INavbarProps> = ({
             {navLinks.map((link) => {
               const isActive = isArticleRoute
                 ? link.id === "articles"
-                : currentView === "home" && activeSection === link.id;
+                : isProjectRoute
+                  ? link.id === "projects"
+                  : currentView === "home" && activeSection === link.id;
               return (
                 <a
                   key={link.id}
@@ -287,7 +294,9 @@ export const Navbar: React.FC<INavbarProps> = ({
           {navLinks.map((link) => {
             const isActive = isArticleRoute
               ? link.id === "articles"
-              : currentView === "home" && activeSection === link.id;
+              : isProjectRoute
+                ? link.id === "projects"
+                : currentView === "home" && activeSection === link.id;
             return (
               <a
                 key={link.id}

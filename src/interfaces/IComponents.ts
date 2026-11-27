@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
-import type { Language, ViewType } from "@/interfaces/ICommon";
+import type { Language, PostCategory, ViewType } from "@/interfaces/ICommon";
 import type { IArticleItem } from "@/interfaces/IArticle";
 
 export interface IHomePageProps {
   lang: Language;
   onViewAllArticles: () => void;
   onSelectPost: (slug: string) => void;
+  onSelectProject: (slug: string) => void;
+  onArticleTagClick?: (tag: string) => void;
+  onProjectTagClick?: (tag: string) => void;
 }
 
 export interface INavbarProps {
@@ -36,6 +39,8 @@ export interface ISkillsMatrixProps {
 
 export interface IProjectsGridProps {
   lang: Language;
+  onSelectProject?: (slug: string) => void;
+  onTagClick?: (tag: string) => void;
 }
 
 export interface IContactSectionProps {
@@ -57,10 +62,19 @@ export interface IArticlesSectionProps {
   lang: Language;
   onViewAllArticles?: () => void;
   onSelectPost?: (slug: string) => void;
+  onTagClick?: (tag: string) => void;
+}
+
+export interface ICompactTagListProps {
+  tags?: string[];
+  activeTag?: string;
+  onTagClick?: (tag: string) => void;
+  size?: "sm" | "md" | "lg";
 }
 
 export interface IAllArticlesPageProps {
   lang: Language;
+  category?: PostCategory;
   onBackToHome: () => void;
   onSelectPost: (slug: string) => void;
   onSearch: (query: string) => void;
@@ -69,6 +83,7 @@ export interface IAllArticlesPageProps {
 
 export interface IArticlesSidebarProps {
   lang: Language;
+  category?: PostCategory;
   onSearch: (query: string) => void;
   onTagClick: (tag: string) => void;
   onPostClick: (slug: string) => void;
@@ -82,6 +97,7 @@ export interface IArticleThumbnailProps {
   className?: string;
   containerClassName?: string;
   iconSize?: "sm" | "md" | "lg";
+  fallbackIcon?: string;
 }
 
 export interface IBreadcrumbItem {
@@ -98,6 +114,7 @@ export interface IBreadcrumbProps {
 
 export interface IPostPageProps {
   article?: IArticleItem;
+  category?: PostCategory;
   lang?: Language;
   onBackToArticles?: () => void;
   onBackToHome?: () => void;
@@ -118,6 +135,7 @@ export interface IShareLink {
 
 export interface ISearchResultsPageProps {
   lang: Language;
+  category?: PostCategory;
   query?: string;
   tag?: string;
   onBackToHome: () => void;
@@ -131,6 +149,7 @@ export interface IErrorPageProps {
   lang?: Language;
   title?: string;
   subtitle?: string;
+  backToListLabel?: string;
   error?: Error | null;
   errorInfo?: string | null;
   onBackToHome?: () => void;

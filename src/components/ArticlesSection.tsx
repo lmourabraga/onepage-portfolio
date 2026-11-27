@@ -3,6 +3,7 @@ import { DynamicIcon } from "@/components/DynamicIcon";
 import { articlesData } from "@/data";
 import { translations } from "@/data/translations";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
+import { CompactTagList } from "@/components/CompactTagList";
 import type { IArticleItem, IArticlesSectionProps } from "@/interfaces";
 
 const ITEMS_PER_PAGE = 3;
@@ -16,6 +17,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
   lang,
   onViewAllArticles,
   onSelectPost,
+  onTagClick,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const t = translations[lang].articles;
@@ -53,6 +55,14 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
     if (!article.link && onSelectPost) {
       e.preventDefault();
       onSelectPost(article.slug);
+    }
+  };
+
+  const handleTagSelect = (tag: string) => {
+    if (onTagClick) {
+      onTagClick(tag);
+    } else {
+      window.location.hash = `#/search?tag=${encodeURIComponent(tag)}`;
     }
   };
 
@@ -154,11 +164,16 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-slate-800/80 flex justify-end">
+                      <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                        <CompactTagList
+                          tags={article.tags}
+                          onTagClick={handleTagSelect}
+                          size="md"
+                        />
                         <a
                           href={article.link || `#/post/${article.slug}`}
                           onClick={(e) => handleArticleClick(e, article)}
-                          className="inline-flex items-center gap-1.5 text-brand-400 font-medium text-sm group-hover:translate-x-1 transition-transform"
+                          className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 whitespace-nowrap"
                         >
                           <span>{t.read}</span>
                           <DynamicIcon name={readIcon} className="w-4 h-4" />

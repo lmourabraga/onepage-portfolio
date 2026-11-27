@@ -25,8 +25,12 @@ src/
 │   ├── Hero.tsx               # About section with configurable CTA buttons
 │   ├── ExperienceTimeline.tsx # Career timeline
 │   ├── SkillsMatrix.tsx       # Technical skills grouped by category & icon
-│   ├── ProjectsGrid.tsx       # Featured projects & case studies
+│   ├── ProjectsGrid.tsx       # Configurable multi-row projects grid with smooth Load More expansion
 │   ├── ArticlesSection.tsx    # Home page articles carousel
+│   ├── ArticleThumbnail.tsx   # Post/project cover image with graceful fallback icon
+│   ├── CompactTagList.tsx     # Width-aware responsive #tag row with +N overflow counter
+│   ├── ArticlesSidebar.tsx    # Sticky category-aware search, popular posts & tag cloud sidebar
+│   ├── Breadcrumb.tsx         # Navigation breadcrumb trail
 │   ├── ContactSection.tsx     # Contact info, social profiles & message form
 │   └── Footer.tsx             # Footer brand & GitHub clone link
 ├── data/            # Modular JSON data files, typed selectors & UI translations
@@ -36,7 +40,7 @@ src/
 │   ├── about.json             # About (Hero) avatar, summary & styled CTA buttons
 │   ├── experience.json        # Career timeline icons, work history, education & certifications
 │   ├── skills.json            # Technical skill categories, category icons & items
-│   ├── projects.json          # Featured projects, links & icons
+│   ├── projects.json          # Projects grid config (initialRows, cardsPerRow, rowsPerLoad) & case studies
 │   ├── articles.json          # Articles section icons, share platforms & blog posts
 │   ├── contact.json           # Contact section icons & social profiles toggle
 │   ├── translations.ts        # Multi-language UI copy (EN, PT, FR)
@@ -62,7 +66,7 @@ Data is split cleanly by responsibility inside **`src/data/`**, so you only open
 | `src/data/about.json` | Avatar URL, bio `summary`, and `buttons` (`href`, `icon`, `alignIcon`, `highlightedIcon`, `buttonType`, `enabled`). |
 | `src/data/experience.json` | Timeline `periodIcon` & `locationIcon`, work `items`, `education`, and `certifications`. |
 | `src/data/skills.json` | Skill `categories` (`Front-end`, `Back-end & Architecture`, `Infra`), category `icon`, `itemIcon`, and skill `items`. |
-| `src/data/projects.json` | Featured project `items`, tags, optional external/internal `link`, and explore `icon`. |
+| `src/data/projects.json` | Projects grid layout config (`initialRows`, `cardsPerRow`, `rowsPerLoad`), icons (`dateIcon`, `readIcon`, `loadMoreIcon`), `sharePlatforms`, and project post `items`. |
 | `src/data/articles.json` | Articles section icons (`dateIcon`, `readIcon`, `viewAllIcon`), `sharePlatforms`, and blog post `items`. |
 | `src/data/contact.json` | Contact card icons (`emailIcon`, `locationIcon`, `submitIcon`, `successIcon`) and `showSocialProfiles`. |
 | `src/data/translations.ts` | Localized UI labels and headings for `en`, `pt`, and `fr`. |
@@ -236,8 +240,13 @@ Manage your social URLs and icons in one place in `src/data/general.json`:
 
 - **Skills (`src/data/skills.json`):** Each block in `categories` defines its `category` title, header `icon` (e.g. `"Layout"`, `"Server"`, `"Cloud"`), badge `itemIcon` (`"CheckCircle2"`), and `items` array.
 - **Experience (`src/data/experience.json`):** Defines timeline `periodIcon` (`"Calendar"`), `locationIcon` (`"MapPin"`), career `items`, `education`, and `certifications`.
-- **Projects (`src/data/projects.json`):** Defines project `items` with optional `link` and explore `icon` (`"ExternalLink"`).
-- **Articles (`src/data/articles.json`):** Defines `dateIcon`, `readIcon`, `viewAllIcon`, `sharePlatforms` (using `{url}` and `{title}` placeholders), and blog post `items`.
+- **Projects (`src/data/projects.json`):** Configured like a post category sharing the single-post (`#/project/<slug>`), breadcrumb archive (`#all-projects`), and tag/search (`#/search?category=projects&...`) templates with Articles:
+  - `initialRows`: Number of rows rendered initially on the homepage (e.g. `1` or `2`).
+  - `cardsPerRow`: Number of project cards per line on desktop (`1`–`6`, default `4`).
+  - `rowsPerLoad`: Number of rows smoothly revealed each time **Load More** is clicked (default `1`).
+  - `dateIcon`, `readIcon`, `loadMoreIcon`, `sharePlatforms`, and illustrated project post `items` (`slug`, `title`, `excerpt`, `date`, `image`, `category`, `tags`, `readTime`, `author`, `content`).
+- **Articles (`src/data/articles.json`):** Defines `dateIcon`, `readIcon`, `viewAllIcon`, `sharePlatforms` (using `{url}` and `{title}` placeholders), and blog post `items` rendered in a homepage carousel with `#/post/<slug>`, `#all-articles`, and `#/search` views.
+- **Responsive Card Tags (`CompactTagList`):** Both **Projects** and **Articles** cards display clickable `#tag` pills on the bottom-left row alongside **See project** / **Read Article**, dynamically measuring card width so only the exact tags that fit are shown followed by a `+N` counter.
 - **Contact (`src/data/contact.json`):** Defines `emailIcon`, `locationIcon`, `submitIcon`, `successIcon`, and `showSocialProfiles`.
 
 ---

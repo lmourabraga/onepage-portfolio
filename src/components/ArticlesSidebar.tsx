@@ -1,22 +1,43 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData } from "@/data";
+import { articlesData, projectsData } from "@/data";
 import { translations } from "@/data/translations";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
-import type { IArticlesSidebarProps } from "@/interfaces";
+import type { IArticleItem, IArticlesSidebarProps } from "@/interfaces";
 
-const ARTICLES_LIST = articlesData.items;
 const TOP_OFFSET = 96; // 6rem (top-24) below sticky navbar
 
 export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
   lang,
+  category = "articles",
   onSearch,
   onTagClick,
   onPostClick,
   activeTag = null,
   activeQuery = "",
 }) => {
-  const t = translations[lang].articles || translations.en.articles;
+  const isProjects = category === "projects";
+  const tArticles = translations[lang].articles || translations.en.articles;
+  const tProjects = translations[lang].projects || translations.en.projects;
+
+  const searchPlaceholder = isProjects
+    ? tProjects.searchPlaceholder
+    : tArticles.searchPlaceholder;
+  const popularTitle = isProjects
+    ? tProjects.popularTitle
+    : tArticles.popularTitle;
+  const tagCloudTitle = isProjects
+    ? tProjects.tagCloudTitle
+    : tArticles.tagCloudTitle;
+  const dateIcon = isProjects
+    ? projectsData.dateIcon || "Calendar"
+    : articlesData.dateIcon || "Calendar";
+  const postBaseHash = isProjects ? "#/project/" : "#/post/";
+  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
+
+  const sourceItems: IArticleItem[] = isProjects
+    ? projectsData.items
+    : articlesData.items;
 
   const [prevActiveQuery, setPrevActiveQuery] = useState(activeQuery);
   const [searchInput, setSearchInput] = useState<string>(activeQuery || "");
@@ -118,18 +139,18 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
 
   const allTags = useMemo(() => {
     const tagsSet = new Set<string>();
-    ARTICLES_LIST.forEach((article) => {
+    sourceItems.forEach((article) => {
       article.tags?.forEach((tag) => tagsSet.add(tag));
     });
     return Array.from(tagsSet);
-  }, []);
+  }, [sourceItems]);
 
   const popularPosts = useMemo(() => {
-    const popular = ARTICLES_LIST.filter((a) => a.popular);
+    const popular = sourceItems.filter((a) => a.popular);
     return popular.length >= 5
       ? popular.slice(0, 5)
-      : ARTICLES_LIST.slice(0, 5);
-  }, []);
+      : sourceItems.slice(0, 5);
+  }, [sourceItems]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,7 +175,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder={t.searchPlaceholder}
+              placeholder={searchPlaceholder}
               className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all shadow-inner"
             />
             <button
@@ -188,13 +209,13 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
               name="TrendingUp"
               className="w-3.5 h-3.5 text-brand-400"
             />
-            <span>{t.popularTitle}</span>
+            <span>{popularTitle}</span>
           </h3>
           <div className="space-y-3.5 divide-y divide-slate-800/80">
             {popularPosts.map((post, idx) => (
               <a
                 key={post.id}
-                href={`#/post/${post.slug}`}
+                href={`${postBaseHash}${post.slug}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onPostClick(post.slug);
@@ -210,6 +231,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     containerClassName="w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950"
                     iconSize="sm"
+                    fallbackIcon={fallbackIcon}
                   />
                 </div>
 
@@ -219,7 +241,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                   </h4>
                   <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-1.5">
                     <DynamicIcon
-                      name={articlesData.dateIcon || "Calendar"}
+                      name={dateIcon}
                       className="w-3 h-3 text-brand-500 shrink-0"
                     />
                     <span>{post.date}</span>
@@ -234,7 +256,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <DynamicIcon name="Tag" className="w-3.5 h-3.5 text-brand-400" />
-              <span>{t.tagCloudTitle}</span>
+              <span>{tagCloudTitle}</span>
             </h3>
             {activeTag && (
               <button
