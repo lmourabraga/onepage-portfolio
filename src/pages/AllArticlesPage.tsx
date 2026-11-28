@@ -1,6 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData, projectsData } from "@/data";
+import {
+  articlesData,
+  projectsData,
+  getLocalizedArticles,
+  getLocalizedProjects,
+} from "@/data";
 import { translations } from "@/data/translations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
@@ -19,6 +24,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
   onTagClick,
 }) => {
   const isProjects = category === "projects";
+  const tCommon = translations[lang].common || translations.en.common;
   const tArticles = translations[lang].articles || translations.en.articles;
   const tProjects = translations[lang].projects || translations.en.projects;
 
@@ -30,9 +36,10 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
     setCurrentPage(1);
   }
 
-  const itemsList: IArticleItem[] = isProjects
-    ? projectsData.items
-    : articlesData.items;
+  const itemsList: IArticleItem[] = useMemo(
+    () => (isProjects ? getLocalizedProjects(lang) : getLocalizedArticles(lang)),
+    [isProjects, lang],
+  );
 
   const totalPages = Math.ceil(itemsList.length / POSTS_PER_PAGE) || 1;
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
@@ -50,7 +57,9 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
 
   const pageTitle = isProjects ? tProjects.title : tArticles.title;
   const pageSubtitle = isProjects ? tProjects.subtitle : tArticles.subtitle;
-  const breadcrumbCurrent = isProjects ? tProjects.breadcrumbLabel : "Articles";
+  const breadcrumbCurrent = isProjects
+    ? tProjects.breadcrumbLabel
+    : tArticles.breadcrumbLabel;
   const archiveIcon = isProjects ? "FolderGit2" : "BookOpen";
   const postBaseHash = isProjects ? "#/project/" : "#/post/";
   const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
@@ -78,7 +87,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
         <div className="mb-8 flex justify-end">
           <Breadcrumb
             items={[
-              { label: "Home", onClick: onBackToHome },
+              { label: tCommon.home, onClick: onBackToHome },
               { label: breadcrumbCurrent, isCurrent: true },
             ]}
           />
@@ -87,7 +96,7 @@ export const AllArticlesPage: React.FC<IAllArticlesPageProps> = ({
         <div className="text-left max-w-4xl mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-medium mb-4">
             <DynamicIcon name={archiveIcon} className="w-3.5 h-3.5" />
-            <span>Archive</span>
+            <span>{tCommon.archive}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
             {pageTitle}

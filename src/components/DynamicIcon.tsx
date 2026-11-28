@@ -82,7 +82,7 @@ const normalizeIconKey = (key: string): string =>
   key.toLowerCase().replace(/[\s_-]+/g, "");
 
 const RAW_ICON_MAP: Record<string, IconType> = {
-  // UI & Navigation Icons (Lucide via react-icons/lu)
+  // UI & Navigation Icons (react-icons/lu)
   code: LuCode,
   code2: LuCodeXml,
   codexml: LuCodeXml,

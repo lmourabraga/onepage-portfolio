@@ -16,6 +16,9 @@
   html {
     scroll-behavior: smooth;
   }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
   body {
     color: #f8fafc;
     font-family: Inter, system-ui, sans-serif;

@@ -7,8 +7,10 @@ import rawSkills from "@/data/skills.json";
 import rawProjects from "@/data/projects.json";
 import rawArticles from "@/data/articles.json";
 import rawContact from "@/data/contact.json";
+import { translations } from "@/data/translations";
 import type {
   IAboutData,
+  IArticleItem,
   IArticlesData,
   IContactData,
   IExperienceData,
@@ -16,7 +18,10 @@ import type {
   IGeneralData,
   IHeaderData,
   ILocalizedText,
+  IProjectItem,
   IProjectsData,
+  IRawArticleItem,
+  IRawProjectItem,
   ISkillsData,
   ISocialProfile,
   Language,
@@ -110,3 +115,60 @@ export const resolveLocalizedText = (
   if (typeof value === "string") return value;
   return value[lang] || value.en || Object.values(value)[0] || fallback;
 };
+
+const resolveCategoryLabel = (
+  categoryValue: ILocalizedText | undefined,
+  lang: Language,
+  defaultCategory: "articles" | "projects",
+): string => {
+  if (!categoryValue) {
+    return defaultCategory === "projects"
+      ? translations[lang].projects.badge
+      : translations[lang].articles.categoryBadge;
+  }
+  if (typeof categoryValue !== "string") {
+    return resolveLocalizedText(categoryValue, lang);
+  }
+  const normalized = categoryValue.trim().toLowerCase();
+  if (normalized === "projects" || normalized === "project") {
+    return translations[lang].projects.badge;
+  }
+  if (normalized === "articles" || normalized === "article") {
+    return translations[lang].articles.categoryBadge;
+  }
+  return categoryValue;
+};
+
+export const localizeArticleItem = (
+  item: IRawArticleItem,
+  lang: Language,
+): IArticleItem => ({
+  ...item,
+  title: resolveLocalizedText(item.title, lang),
+  excerpt: resolveLocalizedText(item.excerpt, lang),
+  content: item.content ? resolveLocalizedText(item.content, lang) : undefined,
+  readTime: item.readTime
+    ? resolveLocalizedText(item.readTime, lang)
+    : undefined,
+  category: resolveCategoryLabel(item.category, lang, "articles"),
+});
+
+export const localizeProjectItem = (
+  item: IRawProjectItem,
+  lang: Language,
+): IProjectItem => ({
+  ...localizeArticleItem(item, lang),
+  category: resolveCategoryLabel(item.category, lang, "projects"),
+  subtitle: item.subtitle
+    ? resolveLocalizedText(item.subtitle, lang)
+    : undefined,
+  description: item.description
+    ? resolveLocalizedText(item.description, lang)
+    : undefined,
+});
+
+export const getLocalizedArticles = (lang: Language): IArticleItem[] =>
+  articlesData.items.map((item) => localizeArticleItem(item, lang));
+
+export const getLocalizedProjects = (lang: Language): IProjectItem[] =>
+  projectsData.items.map((item) => localizeProjectItem(item, lang));

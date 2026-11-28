@@ -1,8 +1,16 @@
 {
   "name": "Luã Braga",
-  "title": "Software Engineer",
+  "title": {
+    "en": "Software Engineer",
+    "pt": "Engenheiro de Software",
+    "fr": "Ingénieur Logiciel"
+  },
   "email": "contato@lmourabraga.com",
-  "location": "Porto - Portugal",
+  "location": {
+    "en": "Porto - Portugal",
+    "pt": "Porto - Portugal",
+    "fr": "Porto - Portugal"
+  },
   "website": "https://lmourabraga.com",
   "defaultLanguage": "en",
   "languages": {

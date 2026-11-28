@@ -1,8 +1,8 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
+import React, { useState, useRef, useLayoutEffect, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import { CompactTagList } from "@/components/CompactTagList";
-import { projectsData } from "@/data";
+import { projectsData, getLocalizedProjects } from "@/data";
 import { translations } from "@/data/translations";
 import type { IProjectItem, IProjectsGridProps } from "@/interfaces";
 
@@ -39,9 +39,13 @@ export const ProjectsGrid: React.FC<IProjectsGridProps> = ({
   const innerGridRef = useRef<HTMLDivElement>(null);
   const prevHeightRef = useRef<number | null>(null);
 
-  const totalItems = projectsData.items.length;
+  const localizedProjects = useMemo(
+    () => getLocalizedProjects(lang),
+    [lang],
+  );
+  const totalItems = localizedProjects.length;
   const visibleCount = visibleRows * cardsPerRow;
-  const displayedProjects = projectsData.items.slice(0, visibleCount);
+  const displayedProjects = localizedProjects.slice(0, visibleCount);
   const hasMore = visibleCount < totalItems;
 
   const gridColsClass =

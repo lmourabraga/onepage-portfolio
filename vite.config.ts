@@ -12,14 +12,7 @@ export default defineConfig({
     ],
   },
   build: {
-    outDir: 'wp-portfolio-theme/dist',
+    outDir: 'dist',
     emptyOutDir: true,
-    rollupOptions: {
-      output: {
-        entryFileNames: 'assets/js/main.js',
-        chunkFileNames: 'assets/js/[name].js',
-        assetFileNames: 'assets/[ext]/main.[ext]'
-      }
-    }
-  }
+  },
 })

@@ -1,6 +1,10 @@
 {
   "avatarUrl": "https://avatars.githubusercontent.com/u/6719938?v=4",
-  "summary": "Versatile Software Engineer with 15 years of end-to-end development experience, including 11 years in Brazil and currently 4 years in Europe. Specialised in front-end engineering, with a strong passion for complex problem-solving, modern web architectures, and building intuitive, scalable user interfaces.",
+  "summary": {
+    "en": "Versatile Software Engineer with 15 years of end-to-end development experience, including 11 years in Brazil and currently 4 years in Europe. Specialised in front-end engineering, with a strong passion for complex problem-solving, modern web architectures, and building intuitive, scalable user interfaces.",
+    "pt": "Engenheiro de Software versátil com 15 anos de experiência em desenvolvimento ponta a ponta, incluindo 11 anos no Brasil e atualmente 4 anos na Europa. Especializado em engenharia front-end, com forte paixão pela resolução de problemas complexos, arquiteturas web modernas e construção de interfaces de usuário intuitivas e escaláveis.",
+    "fr": "Ingénieur Logiciel polyvalent avec 15 ans d'expérience en développement de bout en bout, dont 11 ans au Brésil et actuellement 4 ans en Europe. Spécialisé en ingénierie front-end, avec une forte passion pour la résolution de problèmes complexes, les architectures web modernes et la création d'interfaces utilisateur intuitives et évolutives."
+  },
   "buttons": [
     {
       "id": "explore-career",

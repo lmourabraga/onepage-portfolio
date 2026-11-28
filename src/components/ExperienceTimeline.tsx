@@ -1,6 +1,6 @@
 import React from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { experienceData } from "@/data";
+import { experienceData, resolveLocalizedText } from "@/data";
 import { translations } from "@/data/translations";
 import type { IExperienceTimelineProps } from "@/interfaces";
 
@@ -29,7 +29,17 @@ export const ExperienceTimeline: React.FC<IExperienceTimelineProps> = ({
 
           <div className="space-y-12">
             {experienceData.items.map((exp, index) => {
-              const startYear = exp.period.match(/\d{4}/)?.[0] || exp.period;
+              const rawPeriod = resolveLocalizedText(exp.period, lang);
+              const periodText = rawPeriod.replace(/\bPresent\b/gi, t.present);
+              const startYear = periodText.match(/\d{4}/)?.[0] || periodText;
+              const roleText = resolveLocalizedText(exp.role, lang);
+              const companyText = resolveLocalizedText(exp.company, lang);
+              const locationText = resolveLocalizedText(exp.location, lang);
+              const descriptionText = resolveLocalizedText(
+                exp.description,
+                lang,
+              );
+
               return (
                 <div key={exp.id} className="relative group">
                   <div
@@ -46,10 +56,10 @@ export const ExperienceTimeline: React.FC<IExperienceTimelineProps> = ({
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-white">
-                          {exp.role}
+                          {roleText}
                         </h3>
                         <p className="text-brand-400 font-medium text-lg">
-                          {exp.company}
+                          {companyText}
                         </p>
                       </div>
                       <div className="flex flex-col sm:items-end gap-1 text-xs sm:text-sm text-slate-400">
@@ -58,31 +68,34 @@ export const ExperienceTimeline: React.FC<IExperienceTimelineProps> = ({
                             name={periodIcon}
                             className="w-3.5 h-3.5 text-brand-500"
                           />
-                          <span>{exp.period}</span>
+                          <span>{periodText}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <DynamicIcon
                             name={locationIcon}
                             className="w-3.5 h-3.5 text-brand-500"
                           />
-                          <span>{exp.location}</span>
+                          <span>{locationText}</span>
                         </div>
                       </div>
                     </div>
 
                     <p className="text-slate-300 mb-6 leading-relaxed">
-                      {exp.description}
+                      {descriptionText}
                     </p>
 
                     <div className="flex flex-wrap gap-2">
-                      {exp.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+                      {exp.skills.map((skill, skillIdx) => {
+                        const skillLabel = resolveLocalizedText(skill, lang);
+                        return (
+                          <span
+                            key={`${exp.id}-skill-${skillIdx}-${skillLabel}`}
+                            className="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60"
+                          >
+                            {skillLabel}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

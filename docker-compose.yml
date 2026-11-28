@@ -1,11 +1,7 @@
-version: '3.8'
-
 services:
   portfolio:
     build: .
-    container_name: lmourabraga-portfolio
+    container_name: onepage-portfolio
     ports:
       - "8080:80"
     restart: unless-stopped
-    environment:
-      - VITE_WP_API_URL=https://your-wordpress-backend.com/wp-json/wp/v2

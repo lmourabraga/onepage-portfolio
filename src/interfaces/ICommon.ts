@@ -34,4 +34,5 @@ export interface ISeoMeta {
   title: string;
   description: string;
   canonicalUrl?: string;
+  lang?: Language;
 }

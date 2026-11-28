@@ -1,11 +1,24 @@
+import { generalData, getInitialLanguage, resolveLocalizedText } from "@/data";
 import type { ISeoMeta } from "@/interfaces";
 
 export const updateSeoMeta = ({
   title,
   description,
   canonicalUrl,
+  lang,
 }: ISeoMeta): void => {
-  document.title = `${title} | Luã Braga — Software Engineer`;
+  const activeLang = lang || getInitialLanguage();
+  const authorName = generalData.name;
+  const authorRole = resolveLocalizedText(generalData.title, activeLang);
+  const siteIdentity = authorRole
+    ? `${authorName} — ${authorRole}`
+    : authorName;
+
+  document.documentElement.lang = activeLang;
+  document.title =
+    !title || title === siteIdentity
+      ? siteIdentity
+      : `${title} | ${siteIdentity}`;
 
   let metaDesc = document.querySelector('meta[name="description"]');
   if (!metaDesc) {
@@ -21,7 +34,13 @@ export const updateSeoMeta = ({
     ogTitle.setAttribute("property", "og:title");
     document.head.appendChild(ogTitle);
   }
-  ogTitle.setAttribute("content", `${title} | Luã Braga`);
+  const ogTitleValue =
+    !title || title === siteIdentity || (authorName && title.includes(authorName))
+      ? title || siteIdentity
+      : authorName
+        ? `${title} | ${authorName}`
+        : title;
+  ogTitle.setAttribute("content", ogTitleValue);
 
   let ogDesc = document.querySelector('meta[property="og:description"]');
   if (!ogDesc) {

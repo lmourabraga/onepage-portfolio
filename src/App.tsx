@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CosmicBackground } from "@/components/CosmicBackground";
 import { Footer } from "@/components/Footer";
@@ -13,21 +13,18 @@ import {
 import {
   generalData,
   aboutData,
-  articlesData,
-  projectsData,
   DEFAULT_SECTION_ORDER,
   getEnabledLanguages,
   getInitialLanguage,
+  getLocalizedArticles,
+  getLocalizedProjects,
   isSectionEnabled,
+  resolveLocalizedText,
 } from "@/data";
+import { translations } from "@/data/translations";
 import { updateSeoMeta } from "@/utils/seo";
+import { scrollToSectionById } from "@/utils/scroll";
 import type { IArticleItem, Language, SectionId, ViewType } from "@/interfaces";
-
-const findArticle = (slug: string): IArticleItem | undefined =>
-  articlesData.items.find((article) => article.slug === slug);
-
-const findProject = (slug: string): IArticleItem | undefined =>
-  projectsData.items.find((project) => project.slug === slug);
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
@@ -47,6 +44,21 @@ export const App: React.FC = () => {
     "",
   );
 
+  const localizedArticles = useMemo(
+    () => getLocalizedArticles(activeLang),
+    [activeLang],
+  );
+  const localizedProjects = useMemo(
+    () => getLocalizedProjects(activeLang),
+    [activeLang],
+  );
+
+  const findArticle = (slug: string): IArticleItem | undefined =>
+    localizedArticles.find((article) => article.slug === slug);
+
+  const findProject = (slug: string): IArticleItem | undefined =>
+    localizedProjects.find((project) => project.slug === slug);
+
   const handleNavigateToHomeTop = () => {
     setView("home");
     window.location.hash = "";
@@ -57,10 +69,7 @@ export const App: React.FC = () => {
     setView("home");
     window.location.hash = `#${sectionId}`;
     setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
+      if (!scrollToSectionById(sectionId, "smooth")) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }, 100);
@@ -160,20 +169,6 @@ export const App: React.FC = () => {
         const slug = decodeURIComponent(hash.split("/").pop() || "");
         setCurrentSlug(slug);
         setView("project");
-        const project = findProject(slug);
-        updateSeoMeta(
-          project
-            ? {
-                title: project.title,
-                description: project.excerpt,
-                canonicalUrl: `${siteBaseUrl}/#/project/${slug}`,
-              }
-            : {
-                title: `Project Not Found — ${generalData.name}`,
-                description: "The requested project could not be found.",
-                canonicalUrl: `${siteBaseUrl}/#all-projects`,
-              },
-        );
       } else if (
         articlesEnabled &&
         (hash.startsWith("#/post/") || hash.startsWith("#post/"))
@@ -181,94 +176,41 @@ export const App: React.FC = () => {
         const slug = decodeURIComponent(hash.split("/").pop() || "");
         setCurrentSlug(slug);
         setView("post");
-        const article = findArticle(slug);
-        updateSeoMeta(
-          article
-            ? {
-                title: article.title,
-                description: article.excerpt,
-                canonicalUrl: `${siteBaseUrl}/#/post/${slug}`,
-              }
-            : {
-                title: `Article Not Found — ${generalData.name}`,
-                description: "The requested article could not be found.",
-                canonicalUrl: `${siteBaseUrl}/#all-articles`,
-              },
-        );
       } else if (hash.startsWith("#/search") || hash.startsWith("#search")) {
         const paramsPart = hash.includes("?") ? hash.split("?")[1] : "";
         const params = new URLSearchParams(paramsPart);
         const q = params.get("query") || "";
         const t = params.get("tag") || "";
-        const cat = params.get("category") === "projects" ? "projects" : "articles";
+        const cat =
+          params.get("category") === "projects" ? "projects" : "articles";
 
         if (cat === "projects" && projectsEnabled) {
           setSearchQuery(q);
           setSearchTag(t);
           setView("project-search");
-          updateSeoMeta({
-            title: `Project Search — ${generalData.name}`,
-            description: q
-              ? `Project results for "${q}"`
-              : t
-                ? `Tag #${t} projects`
-                : "Project search results",
-            canonicalUrl: `${siteBaseUrl}/#/search${paramsPart ? `?${paramsPart}` : ""}`,
-          });
         } else if (articlesEnabled) {
           setSearchQuery(q);
           setSearchTag(t);
           setView("search");
-          updateSeoMeta({
-            title: `Search Results — ${generalData.name}`,
-            description: q
-              ? `Results for "${q}"`
-              : t
-                ? `Tag #${t} articles`
-                : "Search results",
-            canonicalUrl: `${siteBaseUrl}/#/search${paramsPart ? `?${paramsPart}` : ""}`,
-          });
         } else {
           setView("home");
         }
       } else if (hash === "#error") {
         setView("error");
-        updateSeoMeta({
-          title: `Error — ${generalData.name}`,
-          description: "An error occurred",
-          canonicalUrl: `${siteBaseUrl}/#error`,
-        });
       } else if (
         projectsEnabled &&
         (hash === "#all-projects" || hash === "#/projects")
       ) {
         setView("all-projects");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        updateSeoMeta({
-          title: `All Projects & Case Studies — ${generalData.name}`,
-          description:
-            "Explore enterprise projects and architectural case studies highlighting performance, scalability, and modern software engineering.",
-          canonicalUrl: `${siteBaseUrl}/#all-projects`,
-        });
       } else if (
         articlesEnabled &&
         (hash === "#all-articles" || hash === "#/articles")
       ) {
         setView("all-articles");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        updateSeoMeta({
-          title: `All Articles & Insights — ${generalData.name}`,
-          description:
-            "Explore technical writings on software engineering, front-end architecture, and scalable systems.",
-          canonicalUrl: `${siteBaseUrl}/#all-articles`,
-        });
       } else {
         setView("home");
-        updateSeoMeta({
-          title: `${generalData.name} — ${generalData.title}`,
-          description: aboutData.summary,
-          canonicalUrl: siteBaseUrl,
-        });
 
         const sectionId = hash.replace(/^#/, "") as SectionId;
         if (
@@ -277,9 +219,7 @@ export const App: React.FC = () => {
           isSectionEnabled(sectionId)
         ) {
           setTimeout(() => {
-            document
-              .getElementById(sectionId)
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            scrollToSectionById(sectionId, "smooth");
           }, 50);
         } else {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -290,7 +230,119 @@ export const App: React.FC = () => {
     parseHash();
     window.addEventListener("hashchange", parseHash);
     return () => window.removeEventListener("hashchange", parseHash);
-  }, [articlesEnabled, projectsEnabled, siteBaseUrl]);
+  }, [articlesEnabled, projectsEnabled]);
+
+  useEffect(() => {
+    const t = translations[activeLang];
+    const authorRole = resolveLocalizedText(generalData.title, activeLang);
+    const homeTitle = authorRole
+      ? `${generalData.name} — ${authorRole}`
+      : generalData.name;
+    const summaryText = resolveLocalizedText(aboutData.summary, activeLang);
+
+    if (view === "project") {
+      const project = localizedProjects.find((p) => p.slug === currentSlug);
+      updateSeoMeta(
+        project
+          ? {
+              title: project.title,
+              description: project.excerpt,
+              canonicalUrl: `${siteBaseUrl}/#/project/${currentSlug}`,
+              lang: activeLang,
+            }
+          : {
+              title: t.projects.notFoundTitle,
+              description: t.projects.notFoundSubtitle,
+              canonicalUrl: `${siteBaseUrl}/#all-projects`,
+              lang: activeLang,
+            },
+      );
+    } else if (view === "post") {
+      const article = localizedArticles.find((a) => a.slug === currentSlug);
+      updateSeoMeta(
+        article
+          ? {
+              title: article.title,
+              description: article.excerpt,
+              canonicalUrl: `${siteBaseUrl}/#/post/${currentSlug}`,
+              lang: activeLang,
+            }
+          : {
+              title: t.post.notFoundTitle,
+              description: t.post.notFoundSubtitle,
+              canonicalUrl: `${siteBaseUrl}/#all-articles`,
+              lang: activeLang,
+            },
+      );
+    } else if (view === "project-search") {
+      const params = new URLSearchParams();
+      params.set("category", "projects");
+      if (searchQuery) params.set("query", searchQuery);
+      if (searchTag) params.set("tag", searchTag);
+      updateSeoMeta({
+        title: `${t.projects.breadcrumbLabel} — ${t.search.title}`,
+        description: searchQuery
+          ? `${t.search.resultsFor} "${searchQuery}"`
+          : searchTag
+            ? `${t.search.tagTitle} #${searchTag}`
+            : t.projects.subtitle,
+        canonicalUrl: `${siteBaseUrl}/#/search?${params.toString()}`,
+        lang: activeLang,
+      });
+    } else if (view === "search") {
+      const params = new URLSearchParams();
+      if (searchQuery) params.set("query", searchQuery);
+      if (searchTag) params.set("tag", searchTag);
+      const querySuffix = params.toString();
+      updateSeoMeta({
+        title: t.search.title,
+        description: searchQuery
+          ? `${t.search.resultsFor} "${searchQuery}"`
+          : searchTag
+            ? `${t.search.tagTitle} #${searchTag}`
+            : t.articles.subtitle,
+        canonicalUrl: `${siteBaseUrl}/#/search${querySuffix ? `?${querySuffix}` : ""}`,
+        lang: activeLang,
+      });
+    } else if (view === "error") {
+      updateSeoMeta({
+        title: t.error.title,
+        description: t.error.subtitle,
+        canonicalUrl: `${siteBaseUrl}/#error`,
+        lang: activeLang,
+      });
+    } else if (view === "all-projects") {
+      updateSeoMeta({
+        title: t.projects.title,
+        description: t.projects.subtitle,
+        canonicalUrl: `${siteBaseUrl}/#all-projects`,
+        lang: activeLang,
+      });
+    } else if (view === "all-articles") {
+      updateSeoMeta({
+        title: t.articles.title,
+        description: t.articles.subtitle,
+        canonicalUrl: `${siteBaseUrl}/#all-articles`,
+        lang: activeLang,
+      });
+    } else {
+      updateSeoMeta({
+        title: homeTitle,
+        description: summaryText,
+        canonicalUrl: siteBaseUrl,
+        lang: activeLang,
+      });
+    }
+  }, [
+    activeLang,
+    currentSlug,
+    localizedArticles,
+    localizedProjects,
+    searchQuery,
+    searchTag,
+    siteBaseUrl,
+    view,
+  ]);
 
   return (
     <ErrorBoundary lang={activeLang}>

@@ -1,6 +1,11 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData, projectsData } from "@/data";
+import {
+  articlesData,
+  projectsData,
+  getLocalizedArticles,
+  getLocalizedProjects,
+} from "@/data";
 import { translations } from "@/data/translations";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import type { IArticleItem, IArticlesSidebarProps } from "@/interfaces";
@@ -17,6 +22,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
   activeQuery = "",
 }) => {
   const isProjects = category === "projects";
+  const tSearch = translations[lang].search || translations.en.search;
   const tArticles = translations[lang].articles || translations.en.articles;
   const tProjects = translations[lang].projects || translations.en.projects;
 
@@ -35,9 +41,10 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
   const postBaseHash = isProjects ? "#/project/" : "#/post/";
   const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
 
-  const sourceItems: IArticleItem[] = isProjects
-    ? projectsData.items
-    : articlesData.items;
+  const sourceItems: IArticleItem[] = useMemo(
+    () => (isProjects ? getLocalizedProjects(lang) : getLocalizedArticles(lang)),
+    [isProjects, lang],
+  );
 
   const [prevActiveQuery, setPrevActiveQuery] = useState(activeQuery);
   const [searchInput, setSearchInput] = useState<string>(activeQuery || "");
@@ -165,7 +172,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur-sm">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
             <DynamicIcon name="Search" className="w-3.5 h-3.5 text-brand-400" />
-            <span>Search</span>
+            <span>{tSearch.title}</span>
           </h3>
           <form
             onSubmit={handleSearchSubmit}
@@ -188,7 +195,9 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
           </form>
           {activeQuery && (
             <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">
-              <span>Filtered: &ldquo;{activeQuery}&rdquo;</span>
+              <span>
+                {tSearch.filteredLabel} &ldquo;{activeQuery}&rdquo;
+              </span>
               <button
                 type="button"
                 onClick={() => {
@@ -197,7 +206,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                 }}
                 className="text-brand-400 hover:underline cursor-pointer"
               >
-                Clear
+                {tSearch.clearShort}
               </button>
             </div>
           )}
@@ -264,7 +273,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                 onClick={() => onTagClick("")}
                 className="text-xs text-brand-400 hover:underline cursor-pointer"
               >
-                Reset
+                {tSearch.resetShort}
               </button>
             )}
           </div>

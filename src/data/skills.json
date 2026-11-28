@@ -2,7 +2,11 @@
   "categories": [
     {
       "id": "frontend",
-      "category": "Front-end",
+      "category": {
+        "en": "Front-end",
+        "pt": "Front-end",
+        "fr": "Front-end"
+      },
       "icon": "Layout",
       "itemIcon": "CheckCircle2",
       "items": [
@@ -22,7 +26,11 @@
     },
     {
       "id": "backend",
-      "category": "Back-end & Architecture",
+      "category": {
+        "en": "Back-end & Architecture",
+        "pt": "Back-end & Arquitetura",
+        "fr": "Back-end & Architecture"
+      },
       "icon": "Server",
       "itemIcon": "CheckCircle2",
       "items": [
@@ -39,7 +47,11 @@
     },
     {
       "id": "infra",
-      "category": "Infra",
+      "category": {
+        "en": "Infra",
+        "pt": "Infraestrutura",
+        "fr": "Infrastructure"
+      },
       "icon": "Cloud",
       "itemIcon": "CheckCircle2",
       "items": [

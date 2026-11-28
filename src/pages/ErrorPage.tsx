@@ -56,7 +56,7 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
 
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold tracking-wider uppercase">
-            <span>System Alert</span>
+            <span>{tError.badge}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -106,7 +106,7 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
               onClick={() => setShowDetails((prev) => !prev)}
               className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors mx-auto cursor-pointer"
             >
-              <span>Technical Diagnostics</span>
+              <span>{tError.diagnostics}</span>
               <DynamicIcon
                 name={showDetails ? "ChevronUp" : "ChevronDown"}
                 className="w-3.5 h-3.5"

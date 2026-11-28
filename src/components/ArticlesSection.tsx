@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData } from "@/data";
+import { articlesData, getLocalizedArticles } from "@/data";
 import { translations } from "@/data/translations";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
 import { CompactTagList } from "@/components/CompactTagList";
@@ -8,10 +8,6 @@ import type { IArticleItem, IArticlesSectionProps } from "@/interfaces";
 
 const ITEMS_PER_PAGE = 3;
 const MAX_CAROUSEL_ITEMS = 9;
-const CAROUSEL_ARTICLES: IArticleItem[] = articlesData.items.slice(
-  0,
-  MAX_CAROUSEL_ITEMS,
-);
 
 export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
   lang,
@@ -26,7 +22,11 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
   const readIcon = articlesData.readIcon || "ArrowRight";
   const viewAllIcon = articlesData.viewAllIcon || "ArrowRight";
 
-  const totalPages = Math.ceil(CAROUSEL_ARTICLES.length / ITEMS_PER_PAGE);
+  const carouselArticles = useMemo(
+    () => getLocalizedArticles(lang).slice(0, MAX_CAROUSEL_ITEMS),
+    [lang],
+  );
+  const totalPages = Math.ceil(carouselArticles.length / ITEMS_PER_PAGE);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % totalPages);
@@ -42,11 +42,11 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
 
   const pages = useMemo(() => {
     const grouped: IArticleItem[][] = [];
-    for (let i = 0; i < CAROUSEL_ARTICLES.length; i += ITEMS_PER_PAGE) {
-      grouped.push(CAROUSEL_ARTICLES.slice(i, i + ITEMS_PER_PAGE));
+    for (let i = 0; i < carouselArticles.length; i += ITEMS_PER_PAGE) {
+      grouped.push(carouselArticles.slice(i, i + ITEMS_PER_PAGE));
     }
     return grouped;
-  }, []);
+  }, [carouselArticles]);
 
   const handleArticleClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -89,7 +89,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
         </div>
 
         <div className="relative px-0 sm:px-12">
-          {CAROUSEL_ARTICLES.length > ITEMS_PER_PAGE && (
+          {carouselArticles.length > ITEMS_PER_PAGE && (
             <>
               <button
                 type="button"
@@ -147,7 +147,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
                             <span>{article.date}</span>
                           </div>
                           <span className="px-2.5 py-0.5 rounded-full bg-slate-800/80 text-brand-400 border border-slate-700/60 font-medium text-[11px]">
-                            {article.category || "Article"}
+                            {article.category || t.categoryBadge}
                           </span>
                         </div>
 
@@ -186,7 +186,7 @@ export const ArticlesSection: React.FC<IArticlesSectionProps> = ({
             </div>
           </div>
 
-          {CAROUSEL_ARTICLES.length > ITEMS_PER_PAGE && (
+          {carouselArticles.length > ITEMS_PER_PAGE && (
             <div className="flex sm:hidden items-center justify-center gap-4 mt-6">
               <button
                 type="button"

@@ -6,9 +6,11 @@ import {
   getActiveSections,
   getEnabledLanguages,
   getHeaderSocialProfiles,
+  resolveLocalizedText,
   LANGUAGE_LABELS,
 } from "@/data";
 import { translations } from "@/data/translations";
+import { scrollToSectionElement } from "@/utils/scroll";
 import type { INavbarProps, INavLink, Language } from "@/interfaces";
 
 const isExternalHref = (url: string): boolean => /^https?:\/\//i.test(url);
@@ -71,9 +73,12 @@ export const Navbar: React.FC<INavbarProps> = ({
   const brandHref = headerData.brand?.href || "#";
   const brandName = headerData.brand?.name || generalData.name;
   const brandIcon = headerData.brand?.icon || "Code2";
+  const brandBadgeText = resolveLocalizedText(
+    headerData.brand?.badgeText,
+    currentLang,
+  );
   const showBrandBadge =
-    headerData.brand?.showBadge !== false &&
-    Boolean(headerData.brand?.badgeText);
+    headerData.brand?.showBadge !== false && Boolean(brandBadgeText);
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isExternalHref(brandHref)) return;
@@ -104,7 +109,7 @@ export const Navbar: React.FC<INavbarProps> = ({
     const element = document.getElementById(targetId);
     if (element) {
       isScrollingRef.current = true;
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToSectionElement(element, "smooth");
 
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
@@ -164,7 +169,7 @@ export const Navbar: React.FC<INavbarProps> = ({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>{headerData.brand.badgeText}</span>
+              <span>{brandBadgeText}</span>
             </div>
           )}
         </a>
@@ -290,7 +295,7 @@ export const Navbar: React.FC<INavbarProps> = ({
       </nav>
 
       {isOpen && hasMobileMenuContent && (
-        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 shadow-2xl z-50">
           {navLinks.map((link) => {
             const isActive = isArticleRoute
               ? link.id === "articles"

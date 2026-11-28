@@ -1,6 +1,11 @@
 import React, { useState, useMemo } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { generalData, contactData, getContactSocialProfiles } from "@/data";
+import {
+  generalData,
+  contactData,
+  getContactSocialProfiles,
+  resolveLocalizedText,
+} from "@/data";
 import { translations } from "@/data/translations";
 import type { IContactSectionProps, IContactFormData } from "@/interfaces";
 
@@ -71,7 +76,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                     {t.location}
                   </p>
                   <p className="text-white font-semibold">
-                    {generalData.location}
+                    {resolveLocalizedText(generalData.location, lang)}
                   </p>
                 </div>
               </div>
@@ -112,7 +117,9 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                 <h4 className="text-2xl font-bold text-white">
                   {t.successTitle}
                 </h4>
-                <p className="text-slate-300">{t.successText}</p>
+                <p className="text-slate-300">
+                  {t.successText.replace("{name}", generalData.name)}
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -136,7 +143,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                       setFormData((prev) => ({ ...prev, name: e.target.value }))
                     }
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition-colors"
-                    placeholder="John Doe"
+                    placeholder={t.namePlaceholder}
                   />
                 </div>
 
@@ -159,7 +166,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                       }))
                     }
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition-colors"
-                    placeholder="john@example.com"
+                    placeholder={t.emailPlaceholder}
                   />
                 </div>
 
@@ -182,7 +189,10 @@ export const ContactSection: React.FC<IContactSectionProps> = ({ lang }) => {
                       }))
                     }
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition-colors resize-none"
-                    placeholder="Hello Luã, let's talk about..."
+                    placeholder={t.messagePlaceholder.replace(
+                      "{name}",
+                      generalData.name,
+                    )}
                   />
                 </div>
 

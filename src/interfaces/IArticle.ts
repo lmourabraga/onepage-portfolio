@@ -1,3 +1,9 @@
+import type { Language } from "@/interfaces/ICommon";
+
+export type ILocalizedArticleField =
+  | string
+  | Partial<Record<Language, string>>;
+
 export interface IArticleComment {
   id: string;
   author: string;
@@ -5,6 +11,23 @@ export interface IArticleComment {
   website?: string;
   content: string;
   date: string;
+}
+
+export interface IRawArticleItem {
+  id: string | number;
+  slug: string;
+  title: ILocalizedArticleField;
+  excerpt: ILocalizedArticleField;
+  content?: ILocalizedArticleField;
+  date: string;
+  image?: string;
+  readTime?: ILocalizedArticleField;
+  author?: string;
+  tags?: string[];
+  popular?: boolean;
+  link?: string;
+  comments?: IArticleComment[];
+  category?: ILocalizedArticleField;
 }
 
 export interface IArticleItem {
@@ -30,7 +53,7 @@ export interface ISharePlatform {
   icon: string;
   urlTemplate: string;
   hoverClass: string;
-  title?: string;
+  title?: ILocalizedArticleField;
   enabled?: boolean;
 }
 
@@ -39,7 +62,7 @@ export interface IArticlesData {
   readIcon?: string;
   viewAllIcon?: string;
   sharePlatforms: ISharePlatform[];
-  items: IArticleItem[];
+  items: IRawArticleItem[];
 }
 
 export interface ICompactTagsResult {

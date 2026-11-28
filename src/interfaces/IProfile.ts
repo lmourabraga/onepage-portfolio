@@ -1,5 +1,9 @@
 import type { Language, SectionId } from "@/interfaces/ICommon";
-import type { IArticleItem, ISharePlatform } from "@/interfaces/IArticle";
+import type {
+  IArticleItem,
+  IRawArticleItem,
+  ISharePlatform,
+} from "@/interfaces/IArticle";
 
 export type ILocalizedText = string | Partial<Record<Language, string>>;
 
@@ -30,9 +34,9 @@ export interface ISocialProfile {
 
 export interface IGeneralData {
   name: string;
-  title: string;
+  title: ILocalizedText;
   email: string;
-  location: string;
+  location: ILocalizedText;
   website: string;
   defaultLanguage?: Language;
   languages: ILanguagesConfig;
@@ -45,7 +49,7 @@ export interface IBrandConfig {
   name: string;
   icon: string;
   href: string;
-  badgeText?: string;
+  badgeText?: ILocalizedText;
   showBadge?: boolean;
 }
 
@@ -89,32 +93,32 @@ export interface IAboutButton {
 
 export interface IAboutData {
   avatarUrl: string;
-  summary: string;
+  summary: ILocalizedText;
   buttons: IAboutButton[];
 }
 
 export interface IExperienceItem {
   id: string;
-  role: string;
-  company: string;
-  period: string;
-  location: string;
-  description: string;
-  skills: string[];
+  role: ILocalizedText;
+  company: ILocalizedText;
+  period: ILocalizedText;
+  location: ILocalizedText;
+  description: ILocalizedText;
+  skills: ILocalizedText[];
 }
 
 export interface IEducationItem {
   id: string;
-  degree: string;
-  institution: string;
-  period: string;
-  location: string;
+  degree: ILocalizedText;
+  institution: ILocalizedText;
+  period: ILocalizedText;
+  location: ILocalizedText;
 }
 
 export interface ICertificationItem {
   id: string;
-  name: string;
-  issuer: string;
+  name: ILocalizedText;
+  issuer: ILocalizedText;
   date: string;
   credentialUrl?: string;
 }
@@ -129,14 +133,21 @@ export interface IExperienceData {
 
 export interface ISkillCategory {
   id?: string;
-  category: string;
+  category: ILocalizedText;
   icon: string;
   itemIcon?: string;
-  items: string[];
+  items: ILocalizedText[];
 }
 
 export interface ISkillsData {
   categories: ISkillCategory[];
+}
+
+export interface IRawProjectItem extends IRawArticleItem {
+  subtitle?: ILocalizedText;
+  description?: ILocalizedText;
+  github?: string;
+  icon?: string;
 }
 
 export interface IProjectItem extends IArticleItem {
@@ -154,7 +165,7 @@ export interface IProjectsData {
   readIcon?: string;
   loadMoreIcon?: string;
   sharePlatforms?: ISharePlatform[];
-  items: IProjectItem[];
+  items: IRawProjectItem[];
 }
 
 export interface IContactData {

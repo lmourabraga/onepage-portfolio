@@ -8,6 +8,7 @@ import {
   DEFAULT_SECTION_ORDER,
 } from "@/data";
 import { translations } from "@/data/translations";
+import { scrollToSectionById } from "@/utils/scroll";
 import type { IAboutButton, IHeroProps, SectionId } from "@/interfaces";
 
 const isExternalHref = (url: string): boolean => /^https?:\/\//i.test(url);
@@ -69,7 +70,7 @@ export const Hero: React.FC<IHeroProps> = ({ lang }) => {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
-            {aboutData.summary}
+            {resolveLocalizedText(aboutData.summary, lang)}
           </p>
 
           {visibleButtons.length > 0 && (
@@ -89,6 +90,17 @@ export const Hero: React.FC<IHeroProps> = ({ lang }) => {
                   <a
                     key={btn.id}
                     href={btn.href}
+                    onClick={(e) => {
+                      if (
+                        btn.href.startsWith("#") &&
+                        btn.href.length > 1 &&
+                        !btn.download
+                      ) {
+                        if (scrollToSectionById(btn.href, "smooth")) {
+                          e.preventDefault();
+                        }
+                      }
+                    }}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
                     download={btn.download || undefined}

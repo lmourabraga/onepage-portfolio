@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { generalData, articlesData, projectsData } from "@/data";
+import {
+  generalData,
+  articlesData,
+  projectsData,
+  resolveLocalizedText,
+} from "@/data";
 import { translations } from "@/data/translations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
@@ -78,6 +83,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
   const handleBackHome = onBackToHome ?? onNavigateHome ?? (() => {});
 
   const isProjects = category === "projects";
+  const tCommon = translations[lang].common || translations.en.common;
   const tPost = translations[lang].post;
   const tArticles = translations[lang].articles;
   const tProjects = translations[lang].projects;
@@ -115,7 +121,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
     : tPost.backToArticles;
   const breadcrumbCategoryLabel = isProjects
     ? tProjects.breadcrumbLabel
-    : "Articles";
+    : tArticles.breadcrumbLabel;
   const badgeIcon = isProjects ? "FolderGit2" : "BookOpen";
   const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
   const dateIcon = isProjects
@@ -131,11 +137,9 @@ export const PostPage: React.FC<IPostPageProps> = ({
     return (
       <ErrorPage
         lang={lang}
-        title={isProjects ? tProjects.notFoundTitle : "Article Not Found"}
+        title={isProjects ? tProjects.notFoundTitle : tPost.notFoundTitle}
         subtitle={
-          isProjects
-            ? tProjects.notFoundSubtitle
-            : "The article you are looking for does not exist or may have been moved."
+          isProjects ? tProjects.notFoundSubtitle : tPost.notFoundSubtitle
         }
         backToListLabel={backButtonLabel}
         onBackToHome={handleBackHome}
@@ -238,7 +242,9 @@ export const PostPage: React.FC<IPostPageProps> = ({
         .replace(/\{url\}/g, encodedUrl)
         .replace(/\{title\}/g, encodedTitle),
       color: platform.hoverClass,
-      title: platform.title,
+      title:
+        resolveLocalizedText(platform.title, lang) ||
+        tPost.shareOn.replace("{platform}", platform.name),
     }));
 
   return (
@@ -259,7 +265,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
 
           <Breadcrumb
             items={[
-              { label: "Home", onClick: handleBackHome },
+              { label: tCommon.home, onClick: handleBackHome },
               { label: breadcrumbCategoryLabel, onClick: handleBackArticles },
               { label: article.title, isCurrent: true },
             ]}
@@ -273,7 +279,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                 <DynamicIcon name={badgeIcon} className="w-3.5 h-3.5" />
                 <span>
                   {article.category ||
-                    (isProjects ? tProjects.badge : tArticles.title)}
+                    (isProjects ? tProjects.badge : tArticles.categoryBadge)}
                 </span>
               </div>
 
@@ -448,7 +454,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                     required
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
-                    placeholder="Write your comment here..."
+                    placeholder={tPost.commentPlaceholder}
                     className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all resize-y"
                   />
                 </div>
@@ -468,7 +474,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Your Name"
+                      placeholder={tPost.namePlaceholder}
                       className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
                     />
                   </div>
@@ -487,7 +493,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@example.com"
+                      placeholder={tPost.emailPlaceholder}
                       className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
                     />
                   </div>
@@ -504,7 +510,7 @@ export const PostPage: React.FC<IPostPageProps> = ({
                       id="comment-website"
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
-                      placeholder="https://example.com"
+                      placeholder={tPost.websitePlaceholder}
                       className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
                     />
                   </div>

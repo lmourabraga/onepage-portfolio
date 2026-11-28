@@ -1,6 +1,11 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { articlesData, projectsData } from "@/data";
+import {
+  articlesData,
+  projectsData,
+  getLocalizedArticles,
+  getLocalizedProjects,
+} from "@/data";
 import { translations } from "@/data/translations";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArticleThumbnail } from "@/components/ArticleThumbnail";
@@ -22,6 +27,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   onTagClick,
 }) => {
   const isProjects = category === "projects";
+  const tCommon = translations[lang].common || translations.en.common;
   const tSearch = translations[lang].search;
   const tAll = translations[lang].allArticles;
   const tProjects = translations[lang].projects;
@@ -39,9 +45,10 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [category, query, tag]);
 
-  const sourceList: IArticleItem[] = isProjects
-    ? projectsData.items
-    : articlesData.items;
+  const sourceList: IArticleItem[] = useMemo(
+    () => (isProjects ? getLocalizedProjects(lang) : getLocalizedArticles(lang)),
+    [isProjects, lang],
+  );
 
   const filteredArticles = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -83,7 +90,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
 
   const breadcrumbCategoryLabel = isProjects
     ? tProjects.breadcrumbLabel
-    : "Articles";
+    : tAll.breadcrumbLabel;
   const postBaseHash = isProjects ? "#/project/" : "#/post/";
   const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
   const dateIcon = isProjects
@@ -111,7 +118,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
       ? tProjects.itemSingle
       : tProjects.itemsFound
     : filteredArticles.length === 1
-      ? "article"
+      ? tSearch.articleSingle
       : tSearch.articlesFound;
 
   return (
@@ -120,9 +127,12 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
         <div className="mb-8 flex justify-end">
           <Breadcrumb
             items={[
-              { label: "Home", onClick: onBackToHome },
+              { label: tCommon.home, onClick: onBackToHome },
               { label: breadcrumbCategoryLabel, onClick: onBackToArticles },
-              { label: tag ? `Tag: #${tag}` : tSearch.title, isCurrent: true },
+              {
+                label: tag ? `${tSearch.tagTitle}: #${tag}` : tSearch.title,
+                isCurrent: true,
+              },
             ]}
           />
         </div>
@@ -162,10 +172,12 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
             {hasFilter && (
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-slate-400">Active criteria:</span>
+                  <span className="text-slate-400">
+                    {tSearch.activeCriteria}
+                  </span>
                   {query && (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs">
-                      Search: &ldquo;{query}&rdquo;
+                      {tSearch.searchFilterLabel} &ldquo;{query}&rdquo;
                       <button
                         type="button"
                         onClick={() => onSearch("")}
@@ -178,7 +190,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                   )}
                   {tag && (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs">
-                      Tag: #{tag}
+                      {tSearch.tagFilterLabel} #{tag}
                       <button
                         type="button"
                         onClick={() => onTagClick("")}
