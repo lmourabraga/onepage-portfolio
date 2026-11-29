@@ -37,10 +37,12 @@ Components, pages, data files, interfaces, and utilities are organized into isol
 
 ```text
 src/
-├── __tests__/                 # Vitest + React Testing Library unit & component suites
-│   ├── common-components.test.tsx # Tests for Navbar, Footer, Breadcrumb, DynamicIcon & ErrorBoundary
-│   ├── data-and-utils.test.ts     # Tests for translation resolvers, post localization, tags & SEO
-│   └── sections-and-posts.test.tsx# Tests for OnepageSection, PostsSection modes & section contents
+├── __tests__/                 # Isolated 1-to-1 Vitest unit & component test suites
+│   ├── common/                    # Breadcrumb, CosmicBackground, DynamicIcon, ErrorBoundary, Footer, Navbar
+│   ├── posts/                     # CompactTagList, PostCard, PostsSidebar, PostThumbnail
+│   ├── sections/                  # OnepageSection, AboutSection, ExperienceSection, SkillsSection, PostsSection, ContactSection
+│   ├── data/                      # resolvers.test.ts (dot-path translations & post localization)
+│   └── utils/                     # scroll.test.ts, seo.test.ts, tags.test.ts
 ├── components/                # Isolated UI & domain component folders
 │   ├── common/                # Global layout, navigation & shared primitives
 │   │   ├── Breadcrumb.tsx         # Localized navigation breadcrumb trail
@@ -90,8 +92,11 @@ src/
 │   ├── SearchResultsPage.tsx      # Query & #tag search view shared by Projects & Articles
 │   ├── ErrorPage.tsx              # Graceful fallback & diagnostic view
 │   └── index.ts                   # Pages barrel export
-├── stories/                   # Interactive Storybook component documentation (*.stories.tsx)
-├── test/                      # Vitest jsdom environment & Testing Library setup
+├── stories/                   # Isolated 1-to-1 Storybook component documentation
+│   ├── common/                    # Breadcrumb, CosmicBackground, DynamicIcon, ErrorBoundary, Footer, Navbar
+│   ├── posts/                     # CompactTagList, PostCard, PostsSidebar, PostThumbnail
+│   └── sections/                  # OnepageSection, AboutSection, ExperienceSection, SkillsSection, PostsSection, ContactSection
+├── test/                      # Vitest jsdom environment & Testing Library setup (setup.ts)
 ├── utils/                     # Pure helper utilities
 │   ├── scroll.ts                  # Sticky-header-aware smooth section scrolling
 │   ├── seo.ts                     # Dynamic document title, Open Graph & canonical updater

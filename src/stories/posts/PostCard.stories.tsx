@@ -55,19 +55,3 @@ export const FeaturedArticleCard: Story = {
     fallbackIcon: "Rss",
   },
 };
-
-export const FallbackThumbnail: Story = {
-  args: {
-    post: {
-      ...sampleProject,
-      image: "",
-    },
-    category: "projects",
-    variant: "compact",
-    dateIcon: "Calendar",
-    readIcon: "ArrowRight",
-    readLabel: "See project",
-    defaultBadge: "Projects",
-    fallbackIcon: "FolderGit2",
-  },
-};
