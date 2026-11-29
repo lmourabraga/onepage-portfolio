@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Navbar } from "@/components/Navbar";
-import { CosmicBackground } from "@/components/CosmicBackground";
-import { Footer } from "@/components/Footer";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
+import {
+  CosmicBackground,
+  ErrorBoundary,
+  Footer,
+  Navbar,
+} from "@/components/common";
 import {
   HomePage,
-  AllArticlesPage,
+  AllPostsPage,
   PostPage,
   SearchResultsPage,
   ErrorPage,
@@ -16,15 +18,14 @@ import {
   DEFAULT_SECTION_ORDER,
   getEnabledLanguages,
   getInitialLanguage,
-  getLocalizedArticles,
-  getLocalizedProjects,
+  getLocalizedPostsByCategory,
   isSectionEnabled,
   resolveLocalizedText,
 } from "@/data";
 import { translations } from "@/data/translations";
 import { updateSeoMeta } from "@/utils/seo";
 import { scrollToSectionById } from "@/utils/scroll";
-import type { IArticleItem, Language, SectionId, ViewType } from "@/interfaces";
+import type { IPostItem, Language, SectionId, ViewType } from "@/interfaces";
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
@@ -39,24 +40,24 @@ export const App: React.FC = () => {
     : enabledLanguages[0];
   const articlesEnabled = isSectionEnabled("articles");
   const projectsEnabled = isSectionEnabled("projects");
-  const siteBaseUrl = (generalData.website || "https://lmourabraga.com").replace(
-    /\/$/,
-    "",
-  );
+  const siteBaseUrl = (
+    resolveLocalizedText(generalData.website, activeLang) ||
+    "https://lmourabraga.com"
+  ).replace(/\/$/, "");
 
   const localizedArticles = useMemo(
-    () => getLocalizedArticles(activeLang),
+    () => getLocalizedPostsByCategory("articles", activeLang),
     [activeLang],
   );
   const localizedProjects = useMemo(
-    () => getLocalizedProjects(activeLang),
+    () => getLocalizedPostsByCategory("projects", activeLang),
     [activeLang],
   );
 
-  const findArticle = (slug: string): IArticleItem | undefined =>
-    localizedArticles.find((article) => article.slug === slug);
+  const findArticle = (slug: string): IPostItem | undefined =>
+    localizedArticles.find((post) => post.slug === slug);
 
-  const findProject = (slug: string): IArticleItem | undefined =>
+  const findProject = (slug: string): IPostItem | undefined =>
     localizedProjects.find((project) => project.slug === slug);
 
   const handleNavigateToHomeTop = () => {
@@ -75,7 +76,7 @@ export const App: React.FC = () => {
     }, 100);
   };
 
-  const handleSelectPost = (slug: string) => {
+  const handleSelectArticle = (slug: string) => {
     if (!articlesEnabled) return;
     setCurrentSlug(slug);
     setView("post");
@@ -98,7 +99,7 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSearch = (query: string) => {
+  const handleArticleSearch = (query: string) => {
     if (!articlesEnabled) return;
     setSearchQuery(query);
     setSearchTag("");
@@ -108,7 +109,7 @@ export const App: React.FC = () => {
       : "#/search";
   };
 
-  const handleTagClick = (tag: string) => {
+  const handleArticleTagClick = (tag: string) => {
     if (!articlesEnabled) return;
     setSearchTag(tag);
     setSearchQuery("");
@@ -134,6 +135,13 @@ export const App: React.FC = () => {
     }
     setView("all-projects");
     window.location.hash = "#all-projects";
+  };
+
+  const handleNavigateToAllProjects = () => {
+    if (!projectsEnabled) return;
+    window.location.hash = "#all-projects";
+    setView("all-projects");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleProjectSearch = (query: string) => {
@@ -234,10 +242,11 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     const t = translations[activeLang];
+    const authorName = resolveLocalizedText(generalData.name, activeLang);
     const authorRole = resolveLocalizedText(generalData.title, activeLang);
     const homeTitle = authorRole
-      ? `${generalData.name} — ${authorRole}`
-      : generalData.name;
+      ? `${authorName} — ${authorRole}`
+      : authorName;
     const summaryText = resolveLocalizedText(aboutData.summary, activeLang);
 
     if (view === "project") {
@@ -268,8 +277,8 @@ export const App: React.FC = () => {
               lang: activeLang,
             }
           : {
-              title: t.post.notFoundTitle,
-              description: t.post.notFoundSubtitle,
+              title: t.articles.notFoundTitle,
+              description: t.articles.notFoundSubtitle,
               canonicalUrl: `${siteBaseUrl}/#all-articles`,
               lang: activeLang,
             },
@@ -357,16 +366,16 @@ export const App: React.FC = () => {
         />
         <main className="relative z-10 flex-1 flex flex-col">
           {articlesEnabled && view === "all-articles" ? (
-            <AllArticlesPage
+            <AllPostsPage
               lang={activeLang}
               category="articles"
               onBackToHome={handleNavigateToHomeTop}
-              onSelectPost={handleSelectPost}
-              onSearch={handleSearch}
-              onTagClick={handleTagClick}
+              onSelectPost={handleSelectArticle}
+              onSearch={handleArticleSearch}
+              onTagClick={handleArticleTagClick}
             />
           ) : projectsEnabled && view === "all-projects" ? (
-            <AllArticlesPage
+            <AllPostsPage
               lang={activeLang}
               category="projects"
               onBackToHome={handleNavigateToHomeTop}
@@ -378,19 +387,19 @@ export const App: React.FC = () => {
             <PostPage
               lang={activeLang}
               category="articles"
-              article={findArticle(currentSlug)}
-              onBackToArticles={handleBackToArticles}
+              post={findArticle(currentSlug)}
+              onBackToPosts={handleBackToArticles}
               onBackToHome={handleNavigateToHomeTop}
-              onNavigateToPost={handleSelectPost}
-              onSearch={handleSearch}
-              onTagClick={handleTagClick}
+              onNavigateToPost={handleSelectArticle}
+              onSearch={handleArticleSearch}
+              onTagClick={handleArticleTagClick}
             />
           ) : projectsEnabled && view === "project" ? (
             <PostPage
               lang={activeLang}
               category="projects"
-              article={findProject(currentSlug)}
-              onBackToArticles={handleBackToProjects}
+              post={findProject(currentSlug)}
+              onBackToPosts={handleBackToProjects}
               onBackToHome={handleNavigateToHomeTop}
               onNavigateToPost={handleSelectProject}
               onSearch={handleProjectSearch}
@@ -403,10 +412,10 @@ export const App: React.FC = () => {
               query={searchQuery}
               tag={searchTag}
               onBackToHome={handleNavigateToHomeTop}
-              onBackToArticles={handleBackToArticles}
-              onSelectPost={handleSelectPost}
-              onSearch={handleSearch}
-              onTagClick={handleTagClick}
+              onBackToPosts={handleBackToArticles}
+              onSelectPost={handleSelectArticle}
+              onSearch={handleArticleSearch}
+              onTagClick={handleArticleTagClick}
             />
           ) : projectsEnabled && view === "project-search" ? (
             <SearchResultsPage
@@ -415,7 +424,7 @@ export const App: React.FC = () => {
               query={searchQuery}
               tag={searchTag}
               onBackToHome={handleNavigateToHomeTop}
-              onBackToArticles={handleBackToProjects}
+              onBackToPosts={handleBackToProjects}
               onSelectPost={handleSelectProject}
               onSearch={handleProjectSearch}
               onTagClick={handleProjectTagClick}
@@ -424,7 +433,7 @@ export const App: React.FC = () => {
             <ErrorPage
               lang={activeLang}
               onBackToHome={handleNavigateToHomeTop}
-              onBackToArticles={
+              onBackToPosts={
                 articlesEnabled ? handleBackToArticles : undefined
               }
             />
@@ -432,9 +441,10 @@ export const App: React.FC = () => {
             <HomePage
               lang={activeLang}
               onViewAllArticles={handleNavigateToAllArticles}
-              onSelectPost={handleSelectPost}
+              onViewAllProjects={handleNavigateToAllProjects}
+              onSelectArticle={handleSelectArticle}
               onSelectProject={handleSelectProject}
-              onArticleTagClick={handleTagClick}
+              onArticleTagClick={handleArticleTagClick}
               onProjectTagClick={handleProjectTagClick}
             />
           )}

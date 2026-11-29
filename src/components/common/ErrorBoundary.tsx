@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<
             this.setState({ hasError: false });
             window.location.hash = "";
           }}
-          onBackToArticles={() => {
+          onBackToPosts={() => {
             this.setState({ hasError: false });
             window.location.hash = "#all-articles";
           }}

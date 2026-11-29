@@ -1,17 +1,13 @@
 import type { Language, SectionId } from "@/interfaces/ICommon";
 import type {
-  IArticleItem,
-  IRawArticleItem,
-  ISharePlatform,
-} from "@/interfaces/IArticle";
+  IPostItem,
+  IPostsData,
+  IRawPostItem,
+} from "@/interfaces/IPost";
 
 export type ILocalizedText = string | Partial<Record<Language, string>>;
 
-export interface ILanguagesConfig {
-  en: boolean;
-  pt: boolean;
-  fr: boolean;
-}
+export type ILanguagesConfig = Partial<Record<Language, boolean>>;
 
 export interface ISectionsConfig {
   about: boolean;
@@ -24,8 +20,8 @@ export interface ISectionsConfig {
 
 export interface ISocialProfile {
   id: string;
-  name: string;
-  url: string;
+  name: ILocalizedText;
+  url: ILocalizedText;
   icon: string;
   enabled?: boolean;
   showInHeader?: boolean;
@@ -33,11 +29,11 @@ export interface ISocialProfile {
 }
 
 export interface IGeneralData {
-  name: string;
+  name: ILocalizedText;
   title: ILocalizedText;
-  email: string;
+  email: ILocalizedText;
   location: ILocalizedText;
-  website: string;
+  website: ILocalizedText;
   defaultLanguage?: Language;
   languages: ILanguagesConfig;
   sections: ISectionsConfig;
@@ -46,9 +42,9 @@ export interface IGeneralData {
 }
 
 export interface IBrandConfig {
-  name: string;
+  name: ILocalizedText;
   icon: string;
-  href: string;
+  href: ILocalizedText;
   badgeText?: ILocalizedText;
   showBadge?: boolean;
 }
@@ -64,7 +60,7 @@ export interface IHeaderData {
 
 export interface IFooterCloneLink {
   enabled: boolean;
-  url: string;
+  url: ILocalizedText;
   icon: string;
   externalIcon?: string;
   label?: ILocalizedText;
@@ -82,7 +78,7 @@ export interface IAboutButton {
   id: string;
   labelKey?: "exploreCareer" | "getInTouch";
   label?: ILocalizedText;
-  href: string;
+  href: ILocalizedText;
   icon?: string;
   alignIcon?: IIconAlign;
   highlightedIcon?: boolean;
@@ -143,30 +139,9 @@ export interface ISkillsData {
   categories: ISkillCategory[];
 }
 
-export interface IRawProjectItem extends IRawArticleItem {
-  subtitle?: ILocalizedText;
-  description?: ILocalizedText;
-  github?: string;
-  icon?: string;
-}
-
-export interface IProjectItem extends IArticleItem {
-  subtitle?: string;
-  description?: string;
-  github?: string;
-  icon?: string;
-}
-
-export interface IProjectsData {
-  initialRows?: number;
-  cardsPerRow?: number;
-  rowsPerLoad?: number;
-  dateIcon?: string;
-  readIcon?: string;
-  loadMoreIcon?: string;
-  sharePlatforms?: ISharePlatform[];
-  items: IRawProjectItem[];
-}
+export type IRawProjectItem = IRawPostItem;
+export type IProjectItem = IPostItem;
+export type IProjectsData = IPostsData;
 
 export interface IContactData {
   emailIcon?: string;

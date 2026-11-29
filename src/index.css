@@ -29,7 +29,7 @@
   }
 }
 
-@keyframes projectCardReveal {
+@keyframes postCardReveal {
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.98);
@@ -40,6 +40,6 @@
   }
 }
 
-.animate-project-card-in {
-  animation: projectCardReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-post-card-in {
+  animation: postCardReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

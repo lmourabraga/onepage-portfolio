@@ -1,4 +1,6 @@
-export type Language = "en" | "pt" | "fr";
+import type { Language } from "@/data/translations";
+
+export type { Language };
 
 export type SectionId =
   | "about"
@@ -9,6 +11,8 @@ export type SectionId =
   | "contact";
 
 export type PostCategory = "articles" | "projects";
+
+export type PostListingType = "load-more" | "carousel";
 
 export type ViewType =
   | "home"

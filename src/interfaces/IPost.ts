@@ -1,10 +1,10 @@
 import type { Language } from "@/interfaces/ICommon";
 
-export type ILocalizedArticleField =
+export type ILocalizedPostField =
   | string
   | Partial<Record<Language, string>>;
 
-export interface IArticleComment {
+export interface IPostComment {
   id: string;
   author: string;
   email: string;
@@ -13,24 +13,28 @@ export interface IArticleComment {
   date: string;
 }
 
-export interface IRawArticleItem {
+export interface IRawPostItem {
   id: string | number;
   slug: string;
-  title: ILocalizedArticleField;
-  excerpt: ILocalizedArticleField;
-  content?: ILocalizedArticleField;
+  title: ILocalizedPostField;
+  excerpt: ILocalizedPostField;
+  content?: ILocalizedPostField;
   date: string;
   image?: string;
-  readTime?: ILocalizedArticleField;
+  readTime?: ILocalizedPostField;
   author?: string;
   tags?: string[];
   popular?: boolean;
   link?: string;
-  comments?: IArticleComment[];
-  category?: ILocalizedArticleField;
+  comments?: IPostComment[];
+  category?: ILocalizedPostField;
+  subtitle?: ILocalizedPostField;
+  description?: ILocalizedPostField;
+  github?: string;
+  icon?: string;
 }
 
-export interface IArticleItem {
+export interface IPostItem {
   id: string | number;
   slug: string;
   title: string;
@@ -43,26 +47,34 @@ export interface IArticleItem {
   tags?: string[];
   popular?: boolean;
   link?: string;
-  comments?: IArticleComment[];
+  comments?: IPostComment[];
   category?: string;
+  subtitle?: string;
+  description?: string;
+  github?: string;
+  icon?: string;
 }
 
 export interface ISharePlatform {
   id: string;
-  name: string;
+  name: ILocalizedPostField;
   icon: string;
   urlTemplate: string;
   hoverClass: string;
-  title?: ILocalizedArticleField;
+  title?: ILocalizedPostField;
   enabled?: boolean;
 }
 
-export interface IArticlesData {
+export interface IPostsData {
+  initialRows?: number;
+  cardsPerRow?: number;
+  rowsPerLoad?: number;
   dateIcon?: string;
   readIcon?: string;
+  loadMoreIcon?: string;
   viewAllIcon?: string;
   sharePlatforms: ISharePlatform[];
-  items: IRawArticleItem[];
+  items: IRawPostItem[];
 }
 
 export interface ICompactTagsResult {

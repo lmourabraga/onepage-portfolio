@@ -1,11 +1,28 @@
 import type { ReactNode } from "react";
-import type { Language, PostCategory, ViewType } from "@/interfaces/ICommon";
-import type { IArticleItem } from "@/interfaces/IArticle";
+import type {
+  Language,
+  PostCategory,
+  PostListingType,
+  SectionId,
+  ViewType,
+} from "@/interfaces/ICommon";
+import type { IPostItem } from "@/interfaces/IPost";
+
+export interface IOnepageSectionProps {
+  id: SectionId;
+  lang: Language;
+  title?: boolean;
+  subtitle?: boolean;
+  className?: string;
+  containerClassName?: string;
+  children: ReactNode;
+}
 
 export interface IHomePageProps {
   lang: Language;
   onViewAllArticles: () => void;
-  onSelectPost: (slug: string) => void;
+  onViewAllProjects?: () => void;
+  onSelectArticle: (slug: string) => void;
   onSelectProject: (slug: string) => void;
   onArticleTagClick?: (tag: string) => void;
   onProjectTagClick?: (tag: string) => void;
@@ -25,21 +42,39 @@ export interface INavLink {
   id: string;
 }
 
-export interface IHeroProps {
+export interface IAboutSectionProps {
   lang: Language;
 }
 
-export interface IExperienceTimelineProps {
+export interface IExperienceSectionProps {
   lang: Language;
 }
 
-export interface ISkillsMatrixProps {
+export interface ISkillsSectionProps {
   lang: Language;
 }
 
-export interface IProjectsGridProps {
+export interface IPostsSectionProps {
   lang: Language;
-  onSelectProject?: (slug: string) => void;
+  category: PostCategory;
+  listingType: PostListingType;
+  onSelectPost?: (slug: string) => void;
+  onTagClick?: (tag: string) => void;
+  onViewAll?: () => void;
+}
+
+export interface IPostCardProps {
+  post: IPostItem;
+  category: PostCategory;
+  variant?: "compact" | "featured";
+  dateIcon: string;
+  readIcon: string;
+  readLabel: string;
+  defaultBadge: string;
+  fallbackIcon: string;
+  animationDelayMs?: number;
+  animateIn?: boolean;
+  onSelectPost?: (slug: string) => void;
   onTagClick?: (tag: string) => void;
 }
 
@@ -58,13 +93,6 @@ export interface IFooterProps {
   onNavigateHome?: () => void;
 }
 
-export interface IArticlesSectionProps {
-  lang: Language;
-  onViewAllArticles?: () => void;
-  onSelectPost?: (slug: string) => void;
-  onTagClick?: (tag: string) => void;
-}
-
 export interface ICompactTagListProps {
   tags?: string[];
   activeTag?: string;
@@ -72,7 +100,7 @@ export interface ICompactTagListProps {
   size?: "sm" | "md" | "lg";
 }
 
-export interface IAllArticlesPageProps {
+export interface IAllPostsPageProps {
   lang: Language;
   category?: PostCategory;
   onBackToHome: () => void;
@@ -81,7 +109,7 @@ export interface IAllArticlesPageProps {
   onTagClick: (tag: string) => void;
 }
 
-export interface IArticlesSidebarProps {
+export interface IPostsSidebarProps {
   lang: Language;
   category?: PostCategory;
   onSearch: (query: string) => void;
@@ -91,7 +119,7 @@ export interface IArticlesSidebarProps {
   activeQuery?: string;
 }
 
-export interface IArticleThumbnailProps {
+export interface IPostThumbnailProps {
   src?: string;
   alt: string;
   className?: string;
@@ -113,13 +141,11 @@ export interface IBreadcrumbProps {
 }
 
 export interface IPostPageProps {
-  article?: IArticleItem;
+  post?: IPostItem;
   category?: PostCategory;
   lang?: Language;
-  onBackToArticles?: () => void;
+  onBackToPosts?: () => void;
   onBackToHome?: () => void;
-  onBack?: () => void;
-  onNavigateHome?: () => void;
   onNavigateToPost?: (slug: string) => void;
   onSearch?: (query: string) => void;
   onTagClick?: (tag: string) => void;
@@ -139,7 +165,7 @@ export interface ISearchResultsPageProps {
   query?: string;
   tag?: string;
   onBackToHome: () => void;
-  onBackToArticles: () => void;
+  onBackToPosts: () => void;
   onSelectPost: (slug: string) => void;
   onSearch: (query: string) => void;
   onTagClick: (tag: string) => void;
@@ -153,7 +179,7 @@ export interface IErrorPageProps {
   error?: Error | null;
   errorInfo?: string | null;
   onBackToHome?: () => void;
-  onBackToArticles?: () => void;
+  onBackToPosts?: () => void;
   onTryAgain?: () => void;
 }
 

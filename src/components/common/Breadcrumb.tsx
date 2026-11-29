@@ -1,5 +1,5 @@
 import React from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
 import type { IBreadcrumbProps } from "@/interfaces";
 
 export const Breadcrumb: React.FC<IBreadcrumbProps> = ({

@@ -8,7 +8,7 @@ export const updateSeoMeta = ({
   lang,
 }: ISeoMeta): void => {
   const activeLang = lang || getInitialLanguage();
-  const authorName = generalData.name;
+  const authorName = resolveLocalizedText(generalData.name, activeLang);
   const authorRole = resolveLocalizedText(generalData.title, activeLang);
   const siteIdentity = authorRole
     ? `${authorName} — ${authorRole}`

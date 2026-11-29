@@ -4,27 +4,11 @@
   "items": [
     {
       "id": "growin",
-      "role": {
-        "en": "Software Engineer Full-Stack",
-        "pt": "Engenheiro de Software Full-Stack",
-        "fr": "Ingénieur Logiciel Full-Stack"
-      },
-      "company": "Growin (Hitachi Vantara)",
-      "period": {
-        "en": "05/2023 – Present",
-        "pt": "05/2023 – Atual",
-        "fr": "05/2023 – Présent"
-      },
-      "location": {
-        "en": "Lisbon - Portugal",
-        "pt": "Lisboa - Portugal",
-        "fr": "Lisbonne - Portugal"
-      },
-      "description": {
-        "en": "Consultant at Hitachi Vantara focused on enterprise full-stack applications. Collaborating on AI-assisted code generation strategies to replatform legacy PHP systems into modern React.js and .NET architecture.",
-        "pt": "Consultor na Hitachi Vantara focado em aplicações corporativas full-stack. Colaborando em estratégias de geração de código assistida por IA para migrar sistemas legados em PHP para uma arquitetura moderna em React.js e .NET.",
-        "fr": "Consultant chez Hitachi Vantara spécialisé dans les applications d'entreprise full-stack. Collaboration sur des stratégies de génération de code assistée par l'IA pour migrer des systèmes PHP existants vers une architecture moderne React.js et .NET."
-      },
+      "role": "experience.items.growin.role",
+      "company": "experience.items.growin.company",
+      "period": "experience.items.growin.period",
+      "location": "experience.items.growin.location",
+      "description": "experience.items.growin.description",
       "skills": [
         "React.js",
         ".NET",
@@ -35,23 +19,11 @@
     },
     {
       "id": "multivision",
-      "role": {
-        "en": "Software Engineer Front-end",
-        "pt": "Engenheiro de Software Front-end",
-        "fr": "Ingénieur Logiciel Front-end"
-      },
-      "company": "Multivision (HelloPrint)",
-      "period": "06/2022 – 04/2023",
-      "location": {
-        "en": "Lisbon - Portugal",
-        "pt": "Lisboa - Portugal",
-        "fr": "Lisbonne - Portugal"
-      },
-      "description": {
-        "en": "Worked as a remote consultant for HelloPrint (Netherlands), developing e-commerce marketplace features on PrestaShop, optimizing performance and the entire user buying journey from product selection to checkout.",
-        "pt": "Atuou como consultor remoto para a HelloPrint (Países Baixos), desenvolvendo funcionalidades de marketplace e-commerce em PrestaShop, otimizando o desempenho e toda a jornada de compra do usuário, da seleção do produto ao checkout.",
-        "fr": "Consultant à distance pour HelloPrint (Pays-Bas), développant des fonctionnalités de marketplace e-commerce sur PrestaShop, optimisant les performances et l'ensemble du parcours d'achat utilisateur, de la sélection de produits au paiement."
-      },
+      "role": "experience.items.multivision.role",
+      "company": "experience.items.multivision.company",
+      "period": "experience.items.multivision.period",
+      "location": "experience.items.multivision.location",
+      "description": "experience.items.multivision.description",
       "skills": [
         "Front-end",
         "PrestaShop",
@@ -61,23 +33,11 @@
     },
     {
       "id": "americanas",
-      "role": {
-        "en": "Software Engineer Front-end",
-        "pt": "Engenheiro de Software Front-end",
-        "fr": "Ingénieur Logiciel Front-end"
-      },
-      "company": "Americanas S.A.",
-      "period": "10/2020 – 06/2022",
-      "location": {
-        "en": "São Paulo - Brazil",
-        "pt": "São Paulo - Brasil",
-        "fr": "São Paulo - Brésil"
-      },
-      "description": {
-        "en": "Engineered key front-end features for the high-volume Fulfillment logistics platform and optimized the 'Click & Collect' application. Built scalable components using React.js and modern web standards.",
-        "pt": "Desenvolveu funcionalidades front-end essenciais para a plataforma logística de Fulfillment de alto volume e otimizou a aplicação 'Click & Collect'. Construiu componentes escaláveis utilizando React.js e padrões web modernos.",
-        "fr": "Conception de fonctionnalités front-end clés pour la plateforme logistique Fulfillment à fort volume et optimisation de l'application « Click & Collect ». Création de composants évolutifs avec React.js et les standards web modernes."
-      },
+      "role": "experience.items.americanas.role",
+      "company": "experience.items.americanas.company",
+      "period": "experience.items.americanas.period",
+      "location": "experience.items.americanas.location",
+      "description": "experience.items.americanas.description",
       "skills": [
         "React.js",
         "Logistics",
@@ -88,130 +48,83 @@
     },
     {
       "id": "grupo-lider",
-      "role": {
-        "en": "Group Leader of Web Development",
-        "pt": "Líder de Desenvolvimento Web",
-        "fr": "Chef d'Équipe Développement Web"
-      },
-      "company": "Grupo Líder",
-      "period": "06/2018 – 10/2020",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      },
-      "description": {
-        "en": "Led a team of developers building full-stack applications with PHP, Node.js, and React.js for E-Commerce, Logistics, and Financial operations.",
-        "pt": "Liderou uma equipe de desenvolvedores na criação de aplicações full-stack com PHP, Node.js e React.js para operações de E-Commerce, Logística e Finanças.",
-        "fr": "Direction d'une équipe de développeurs concevant des applications full-stack avec PHP, Node.js et React.js pour les opérations E-Commerce, Logistiques et Financières."
-      },
-      "skills": ["Leadership", "Node.js", "PHP", "React.js", "Full-Stack"]
+      "role": "experience.items.grupo-lider.role",
+      "company": "experience.items.grupo-lider.company",
+      "period": "experience.items.grupo-lider.period",
+      "location": "experience.items.grupo-lider.location",
+      "description": "experience.items.grupo-lider.description",
+      "skills": [
+        "Leadership",
+        "Node.js",
+        "PHP",
+        "React.js",
+        "Full-Stack"
+      ]
     },
     {
       "id": "uepa",
-      "role": {
-        "en": "Data Processing Coordinator",
-        "pt": "Coordenador de Processamento de Dados",
-        "fr": "Coordinateur du Traitement des Données"
-      },
-      "company": {
-        "en": "State University of Pará - UEPA",
-        "pt": "Universidade do Estado do Pará - UEPA",
-        "fr": "Université d'État du Pará - UEPA"
-      },
-      "period": "04/2017 – 05/2018",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      },
-      "description": {
-        "en": "Sole developer for institutional web platforms, building custom full-stack solutions using PHP, WordPress, and Bootstrap.",
-        "pt": "Único desenvolvedor das plataformas web institucionais, construindo soluções full-stack sob medida utilizando PHP, WordPress e Bootstrap.",
-        "fr": "Développeur unique des plateformes web institutionnelles, concevant des solutions full-stack sur mesure avec PHP, WordPress et Bootstrap."
-      },
-      "skills": ["PHP", "WordPress", "Bootstrap", "Full-Stack"]
+      "role": "experience.items.uepa.role",
+      "company": "experience.items.uepa.company",
+      "period": "experience.items.uepa.period",
+      "location": "experience.items.uepa.location",
+      "description": "experience.items.uepa.description",
+      "skills": [
+        "PHP",
+        "WordPress",
+        "Bootstrap",
+        "Full-Stack"
+      ]
     },
     {
       "id": "ovelha-negra",
-      "role": {
-        "en": "Web Developer",
-        "pt": "Desenvolvedor Web",
-        "fr": "Développeur Web"
-      },
-      "company": "Ovelha Negra",
-      "period": "03/2013 – 09/2015",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      },
-      "description": {
-        "en": "Sole developer building custom WordPress sites, web solutions, and marketing applications for social media.",
-        "pt": "Único desenvolvedor na criação de sites WordPress personalizados, soluções web e aplicações de marketing para redes sociais.",
-        "fr": "Développeur unique réalisant des sites WordPress sur mesure, des solutions web et des applications marketing pour les réseaux sociaux."
-      },
-      "skills": ["WordPress", "Web Development", "PHP", "JavaScript"]
+      "role": "experience.items.ovelha-negra.role",
+      "company": "experience.items.ovelha-negra.company",
+      "period": "experience.items.ovelha-negra.period",
+      "location": "experience.items.ovelha-negra.location",
+      "description": "experience.items.ovelha-negra.description",
+      "skills": [
+        "WordPress",
+        "Web Development",
+        "PHP",
+        "JavaScript"
+      ]
     },
     {
       "id": "jungle-interativa",
-      "role": {
-        "en": "Web Developer",
-        "pt": "Desenvolvedor Web",
-        "fr": "Développeur Web"
-      },
-      "company": "Jungle Interativa",
-      "period": "04/2011 – 02/2013",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      },
-      "description": {
-        "en": "Developed tailored e-commerce, web application, and social media integration solutions for corporate clients.",
-        "pt": "Desenvolveu soluções sob medida de e-commerce, aplicações web e integrações com redes sociais para clientes corporativos.",
-        "fr": "Développement de solutions e-commerce sur mesure, d'applications web et d'intégrations aux réseaux sociaux pour des clients d'entreprise."
-      },
-      "skills": ["E-commerce", "Web Applications", "JavaScript", "PHP"]
+      "role": "experience.items.jungle-interativa.role",
+      "company": "experience.items.jungle-interativa.company",
+      "period": "experience.items.jungle-interativa.period",
+      "location": "experience.items.jungle-interativa.location",
+      "description": "experience.items.jungle-interativa.description",
+      "skills": [
+        "E-commerce",
+        "Web Applications",
+        "JavaScript",
+        "PHP"
+      ]
     }
   ],
   "education": [
     {
       "id": "estacio",
-      "degree": {
-        "en": "Post graduate (Technology) — Software Engineering",
-        "pt": "Pós-graduação (Tecnologia) — Engenharia de Software",
-        "fr": "Post-graduation (Technologie) — Ingénierie Logicielle"
-      },
-      "institution": "Faculdade Estácio de Belém",
-      "period": "2016 – 2018",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      }
+      "degree": "experience.education.estacio.degree",
+      "institution": "experience.education.estacio.institution",
+      "period": "experience.education.estacio.period",
+      "location": "experience.education.estacio.location"
     },
     {
       "id": "iesa",
-      "degree": {
-        "en": "Bachelor (Communication) — Multimedia",
-        "pt": "Bacharelado (Comunicação) — Multimídia",
-        "fr": "Licence (Communication) — Multimédia"
-      },
-      "institution": "Instituto de Estudos Superiores da Amazônia",
-      "period": "2009 – 2013",
-      "location": {
-        "en": "Belém - Brazil",
-        "pt": "Belém - Brasil",
-        "fr": "Belém - Brésil"
-      }
+      "degree": "experience.education.iesa.degree",
+      "institution": "experience.education.iesa.institution",
+      "period": "experience.education.iesa.period",
+      "location": "experience.education.iesa.location"
     }
   ],
   "certifications": [
     {
       "id": "rocketseat",
-      "name": "GoStack 13 Bootcamp",
-      "issuer": "Rocketseat",
+      "name": "experience.certifications.rocketseat.name",
+      "issuer": "experience.certifications.rocketseat.issuer",
       "date": "11/2020",
       "credentialUrl": "https://app.rocketseat.com.br/certificates/7a5e4285-2925-4499-809d-d6765147199d"
     }

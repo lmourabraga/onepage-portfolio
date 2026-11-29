@@ -1,17 +1,16 @@
 import React from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
 import { generalData, footerData, resolveLocalizedText } from "@/data";
-import { translations } from "@/data/translations";
 import type { IFooterProps } from "@/interfaces";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const isExternalHref = (url: string): boolean => /^https?:\/\//i.test(url);
 
 export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
-  const t = translations[lang].footer;
-
-  const brandHref = footerData.brand?.href || "#";
-  const brandName = footerData.brand?.name || generalData.name;
+  const brandHref = resolveLocalizedText(footerData.brand?.href, lang) || "#";
+  const brandName =
+    resolveLocalizedText(footerData.brand?.name, lang) ||
+    resolveLocalizedText(generalData.name, lang);
   const brandIcon = footerData.brand?.icon || "Code2";
   const cloneLink = footerData.cloneLink;
 
@@ -21,13 +20,19 @@ export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
     if (onNavigateHome) {
       onNavigateHome();
     } else {
-      window.location.hash = "";
+      window.history.pushState(
+        "",
+        document.title,
+        window.location.pathname + window.location.search,
+      );
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  const cloneLabel =
-    resolveLocalizedText(cloneLink?.label, lang) || t.cloneMsg;
+  const cloneUrl = resolveLocalizedText(cloneLink?.url, lang);
+  const cloneLabel = resolveLocalizedText(cloneLink?.label, lang);
+  const showCloneLink =
+    cloneLink?.enabled !== false && Boolean(cloneUrl) && Boolean(cloneLabel);
 
   return (
     <footer className="bg-slate-950/80 backdrop-blur-md border-t border-slate-800 py-6 text-slate-400 relative z-10">
@@ -48,7 +53,7 @@ export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
           </span>
         </div>
 
-        {cloneLink?.enabled !== false && cloneLink?.url && (
+        {showCloneLink && (
           <div className="flex items-center gap-2 text-slate-300">
             {cloneLink.icon && (
               <DynamicIcon
@@ -57,11 +62,9 @@ export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
               />
             )}
             <a
-              href={cloneLink.url}
-              target={isExternalHref(cloneLink.url) ? "_blank" : undefined}
-              rel={
-                isExternalHref(cloneLink.url) ? "noopener noreferrer" : undefined
-              }
+              href={cloneUrl}
+              target={isExternalHref(cloneUrl) ? "_blank" : undefined}
+              rel={isExternalHref(cloneUrl) ? "noopener noreferrer" : undefined}
               className="hover:text-brand-400 transition-colors inline-flex items-center gap-1 font-medium"
             >
               <span>{cloneLabel}</span>

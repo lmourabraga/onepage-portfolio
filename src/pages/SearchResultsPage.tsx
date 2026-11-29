@@ -1,17 +1,13 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
+import { Breadcrumb, DynamicIcon } from "@/components/common";
 import {
-  articlesData,
-  projectsData,
-  getLocalizedArticles,
-  getLocalizedProjects,
-} from "@/data";
+  CompactTagList,
+  PostsSidebar,
+  PostThumbnail,
+} from "@/components/posts";
+import { getLocalizedPostsByCategory, getPostCategoryMeta } from "@/data";
 import { translations } from "@/data/translations";
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { ArticleThumbnail } from "@/components/ArticleThumbnail";
-import { ArticlesSidebar } from "@/components/ArticlesSidebar";
-import { CompactTagList } from "@/components/CompactTagList";
-import type { IArticleItem, ISearchResultsPageProps } from "@/interfaces";
+import type { IPostItem, ISearchResultsPageProps } from "@/interfaces";
 
 const POSTS_PER_PAGE = 5;
 
@@ -21,16 +17,16 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   query = "",
   tag = "",
   onBackToHome,
-  onBackToArticles,
+  onBackToPosts,
   onSelectPost,
   onSearch,
   onTagClick,
 }) => {
-  const isProjects = category === "projects";
   const tCommon = translations[lang].common || translations.en.common;
-  const tSearch = translations[lang].search;
-  const tAll = translations[lang].allArticles;
-  const tProjects = translations[lang].projects;
+  const tSearch = translations[lang].search || translations.en.search;
+  const tCategory = translations[lang][category] || translations.en[category];
+  const { postBaseHash, archiveIcon, fallbackIcon, dateIcon, readIcon } =
+    getPostCategoryMeta(category);
 
   const filterKey = `${category}|${query}|${tag}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
@@ -45,36 +41,36 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [category, query, tag]);
 
-  const sourceList: IArticleItem[] = useMemo(
-    () => (isProjects ? getLocalizedProjects(lang) : getLocalizedArticles(lang)),
-    [isProjects, lang],
+  const sourceList: IPostItem[] = useMemo(
+    () => getLocalizedPostsByCategory(category, lang),
+    [category, lang],
   );
 
-  const filteredArticles = useMemo(() => {
+  const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
     const tg = tag.trim().toLowerCase();
 
-    return sourceList.filter((article) => {
+    return sourceList.filter((post) => {
       const matchesQuery = q
         ? Boolean(
-            article.title.toLowerCase().includes(q) ||
-              article.excerpt.toLowerCase().includes(q) ||
-              article.content?.toLowerCase().includes(q) ||
-              article.tags?.some((t) => t.toLowerCase().includes(q)),
+            post.title.toLowerCase().includes(q) ||
+              post.excerpt.toLowerCase().includes(q) ||
+              post.content?.toLowerCase().includes(q) ||
+              post.tags?.some((t) => t.toLowerCase().includes(q)),
           )
         : true;
 
       const matchesTag = tg
-        ? Boolean(article.tags?.some((t) => t.toLowerCase() === tg))
+        ? Boolean(post.tags?.some((t) => t.toLowerCase() === tg))
         : true;
 
       return matchesQuery && matchesTag;
     });
   }, [sourceList, query, tag]);
 
-  const totalPages = Math.ceil(filteredArticles.length / POSTS_PER_PAGE) || 1;
+  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE) || 1;
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
-  const displayedArticles = filteredArticles.slice(
+  const displayedPosts = filteredPosts.slice(
     startIndex,
     startIndex + POSTS_PER_PAGE,
   );
@@ -87,39 +83,8 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
   };
 
   const hasFilter = Boolean(query || tag);
-
-  const breadcrumbCategoryLabel = isProjects
-    ? tProjects.breadcrumbLabel
-    : tAll.breadcrumbLabel;
-  const postBaseHash = isProjects ? "#/project/" : "#/post/";
-  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
-  const dateIcon = isProjects
-    ? projectsData.dateIcon || "Calendar"
-    : articlesData.dateIcon || "Calendar";
-  const readIcon = isProjects
-    ? projectsData.readIcon || "ArrowRight"
-    : articlesData.readIcon || "ArrowRight";
-  const readLabel = isProjects ? tProjects.read : tAll.read;
-  const clearFilterLabel = isProjects ? tProjects.clearFilter : tAll.clearFilter;
-  const noResultsSuggestion = isProjects
-    ? tProjects.noResultsSuggestion
-    : tSearch.noResultsSuggestion;
-  const viewAllLabel = isProjects ? tProjects.viewAll : tSearch.viewAllArticles;
-  const viewAllIcon = isProjects ? "FolderGit2" : "BookOpen";
-  const showingLabel = isProjects ? tProjects.showing : tAll.showing;
-  const toLabel = isProjects ? tProjects.to : tAll.to;
-  const ofLabel = isProjects ? tProjects.of : tAll.of;
-  const itemsLabel = isProjects ? tProjects.items : tAll.articles;
-  const prevLabel = isProjects ? tProjects.paginationPrev : tAll.paginationPrev;
-  const nextLabel = isProjects ? tProjects.paginationNext : tAll.paginationNext;
-
-  const foundCountText = isProjects
-    ? filteredArticles.length === 1
-      ? tProjects.itemSingle
-      : tProjects.itemsFound
-    : filteredArticles.length === 1
-      ? tSearch.articleSingle
-      : tSearch.articlesFound;
+  const foundCountText =
+    filteredPosts.length === 1 ? tCategory.itemSingle : tCategory.itemsFound;
 
   return (
     <div className="py-12 sm:py-16">
@@ -128,7 +93,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           <Breadcrumb
             items={[
               { label: tCommon.home, onClick: onBackToHome },
-              { label: breadcrumbCategoryLabel, onClick: onBackToArticles },
+              { label: tCategory.breadcrumbLabel, onClick: onBackToPosts },
               {
                 label: tag ? `${tSearch.tagTitle}: #${tag}` : tSearch.title,
                 isCurrent: true,
@@ -163,7 +128,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           </h1>
 
           <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-            {filteredArticles.length} {foundCountText}
+            {filteredPosts.length} {foundCountText}
           </p>
         </div>
 
@@ -205,139 +170,142 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
 
                 <button
                   type="button"
-                  onClick={onBackToArticles}
+                  onClick={onBackToPosts}
                   className="inline-flex items-center justify-center py-1.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer text-xs font-medium"
                 >
-                  {clearFilterLabel}
+                  {tCategory.clearFilter}
                 </button>
               </div>
             )}
 
-            {displayedArticles.length > 0 ? (
+            {displayedPosts.length > 0 ? (
               <div className="space-y-6">
-                {displayedArticles.map((article) => (
+                {displayedPosts.map((post) => (
                   <article
-                    key={article.id}
+                    key={post.id}
                     className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all shadow-xl backdrop-blur-sm group flex flex-col sm:flex-row items-stretch"
                   >
-                      <a
-                        href={`${postBaseHash}${article.slug}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onSelectPost(article.slug);
-                        }}
-                        className="w-full sm:w-60 md:w-72 shrink-0 relative bg-slate-950 overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-full cursor-pointer"
-                      >
-                        <ArticleThumbnail
-                          src={article.image}
-                          alt={article.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          containerClassName="w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950 min-h-[220px] sm:min-h-full"
-                          iconSize="lg"
-                          fallbackIcon={fallbackIcon}
-                        />
-                      </a>
+                    <a
+                      href={`${postBaseHash}${post.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectPost(post.slug);
+                      }}
+                      className="w-full sm:w-60 md:w-72 shrink-0 relative bg-slate-950 overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-full cursor-pointer"
+                    >
+                      <PostThumbnail
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        containerClassName="w-full h-full relative overflow-hidden flex items-center justify-center bg-slate-950 min-h-[220px] sm:min-h-full"
+                        iconSize="lg"
+                        fallbackIcon={fallbackIcon}
+                      />
+                    </a>
 
-                      <div className="p-6 sm:p-7 flex flex-col justify-between flex-1 gap-4">
-                        <div>
-                          <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-brand-400 transition-colors leading-snug mb-2.5">
-                            <a
-                              href={`${postBaseHash}${article.slug}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                onSelectPost(article.slug);
-                              }}
-                              className="cursor-pointer"
-                            >
-                              {article.title}
-                            </a>
-                          </h2>
-
-                          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 mb-4">
-                            <div className="flex items-center gap-1.5">
-                              <DynamicIcon
-                                name={dateIcon}
-                                className="w-3.5 h-3.5 text-brand-500 shrink-0"
-                              />
-                              <span>{article.date}</span>
-                            </div>
-
-                            {article.readTime && (
-                              <>
-                                <span className="text-slate-600 select-none">
-                                  •
-                                </span>
-                                <span>{article.readTime}</span>
-                              </>
-                            )}
-
-                            {article.author && (
-                              <>
-                                <span className="text-slate-600 select-none">
-                                  •
-                                </span>
-                                <div className="flex items-center gap-1 text-slate-300">
-                                  <DynamicIcon
-                                    name="User"
-                                    className="w-3.5 h-3.5 text-brand-400 shrink-0"
-                                  />
-                                  <span>{article.author}</span>
-                                </div>
-                              </>
-                            )}
-                          </div>
-
-                          <p className="text-slate-300 text-sm leading-relaxed">
-                            {article.excerpt}
-                          </p>
-                        </div>
-
-                        <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3 mt-auto">
-                          <CompactTagList
-                            tags={article.tags}
-                            activeTag={tag}
-                            onTagClick={onTagClick}
-                            size="lg"
-                          />
-
+                    <div className="p-6 sm:p-7 flex flex-col justify-between flex-1 gap-4">
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-brand-400 transition-colors leading-snug mb-2.5">
                           <a
-                            href={`${postBaseHash}${article.slug}`}
+                            href={`${postBaseHash}${post.slug}`}
                             onClick={(e) => {
                               e.preventDefault();
-                              onSelectPost(article.slug);
+                              onSelectPost(post.slug);
                             }}
-                            className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 cursor-pointer"
+                            className="cursor-pointer"
                           >
-                            <span>{readLabel}</span>
-                            <DynamicIcon name={readIcon} className="w-4 h-4" />
+                            {post.title}
                           </a>
+                        </h2>
+
+                        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400 mb-4">
+                          <div className="flex items-center gap-1.5">
+                            <DynamicIcon
+                              name={dateIcon}
+                              className="w-3.5 h-3.5 text-brand-500 shrink-0"
+                            />
+                            <span>{post.date}</span>
+                          </div>
+
+                          {post.readTime && (
+                            <>
+                              <span className="text-slate-600 select-none">
+                                •
+                              </span>
+                              <span>{post.readTime}</span>
+                            </>
+                          )}
+
+                          {post.author && (
+                            <>
+                              <span className="text-slate-600 select-none">
+                                •
+                              </span>
+                              <div className="flex items-center gap-1 text-slate-300">
+                                <DynamicIcon
+                                  name="User"
+                                  className="w-3.5 h-3.5 text-brand-400 shrink-0"
+                                />
+                                <span>{post.author}</span>
+                              </div>
+                            </>
+                          )}
                         </div>
+
+                        <p className="text-slate-300 text-sm leading-relaxed">
+                          {post.excerpt}
+                        </p>
                       </div>
-                    </article>
+
+                      <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3 mt-auto">
+                        <CompactTagList
+                          tags={post.tags}
+                          activeTag={tag}
+                          onTagClick={onTagClick}
+                          size="lg"
+                        />
+
+                        <a
+                          href={`${postBaseHash}${post.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onSelectPost(post.slug);
+                          }}
+                          className="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium text-sm group-hover:translate-x-1 transition-transform shrink-0 cursor-pointer"
+                        >
+                          <span>{tCategory.read}</span>
+                          <DynamicIcon name={readIcon} className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
                 ))}
               </div>
             ) : (
               <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-12 text-center max-w-2xl mx-auto space-y-4">
                 <div className="w-16 h-16 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center mx-auto text-slate-400">
-                  <DynamicIcon name="SearchX" className="w-8 h-8 text-brand-400" />
+                  <DynamicIcon
+                    name="SearchX"
+                    className="w-8 h-8 text-brand-400"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-white">
                   {tSearch.noResults}
                 </h3>
                 <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
-                  {noResultsSuggestion}
+                  {tCategory.noResultsSuggestion}
                 </p>
                 <div className="pt-2">
                   <button
                     type="button"
-                    onClick={onBackToArticles}
+                    onClick={onBackToPosts}
                     className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer shadow-lg font-medium"
                   >
                     <DynamicIcon
-                      name={viewAllIcon}
+                      name={archiveIcon}
                       className="w-4 h-4 text-brand-400"
                     />
-                    <span>{viewAllLabel}</span>
+                    <span>{tCategory.viewAll}</span>
                   </button>
                 </div>
               </div>
@@ -346,22 +314,22 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
             {totalPages > 1 && (
               <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-xs text-slate-400">
-                  {showingLabel}{" "}
+                  {tCategory.showing}{" "}
                   <span className="font-semibold text-white">
                     {startIndex + 1}
                   </span>{" "}
-                  {toLabel}{" "}
+                  {tCategory.to}{" "}
                   <span className="font-semibold text-white">
                     {Math.min(
                       startIndex + POSTS_PER_PAGE,
-                      filteredArticles.length,
+                      filteredPosts.length,
                     )}
                   </span>{" "}
-                  {ofLabel}{" "}
+                  {tCategory.of}{" "}
                   <span className="font-semibold text-white">
-                    {filteredArticles.length}
+                    {filteredPosts.length}
                   </span>{" "}
-                  {itemsLabel}
+                  {tCategory.items}
                 </p>
 
                 <nav
@@ -379,7 +347,9 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                     }`}
                   >
                     <DynamicIcon name="ChevronLeft" className="w-4 h-4" />
-                    <span className="hidden sm:inline">{prevLabel}</span>
+                    <span className="hidden sm:inline">
+                      {tCategory.paginationPrev}
+                    </span>
                   </button>
 
                   <div className="flex items-center gap-1.5">
@@ -414,7 +384,9 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
                         : "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 hover:text-white cursor-pointer shadow-lg"
                     }`}
                   >
-                    <span className="hidden sm:inline">{nextLabel}</span>
+                    <span className="hidden sm:inline">
+                      {tCategory.paginationNext}
+                    </span>
                     <DynamicIcon name="ChevronRight" className="w-4 h-4" />
                   </button>
                 </nav>
@@ -423,7 +395,7 @@ export const SearchResultsPage: React.FC<ISearchResultsPageProps> = ({
           </div>
 
           <div className="lg:col-span-1">
-            <ArticlesSidebar
+            <PostsSidebar
               lang={lang}
               category={category}
               onSearch={onSearch}

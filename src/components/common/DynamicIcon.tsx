@@ -145,7 +145,7 @@ const RAW_ICON_MAP: Record<string, IconType> = {
   folder: LuFolder,
   foldergit2: LuFolderGit2,
 
-  // Brand & Social Icons (Font Awesome 6 via react-icons/fa6)
+  // Brand & Social Icons (react-icons/fa6)
   github: FaGithub,
   gitlab: FaGitlab,
   linkedin: FaLinkedin,

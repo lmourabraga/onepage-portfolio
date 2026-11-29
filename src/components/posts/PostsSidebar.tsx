@@ -1,18 +1,13 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
-import {
-  articlesData,
-  projectsData,
-  getLocalizedArticles,
-  getLocalizedProjects,
-} from "@/data";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
+import { PostThumbnail } from "@/components/posts/PostThumbnail";
+import { getLocalizedPostsByCategory, getPostCategoryMeta } from "@/data";
 import { translations } from "@/data/translations";
-import { ArticleThumbnail } from "@/components/ArticleThumbnail";
-import type { IArticleItem, IArticlesSidebarProps } from "@/interfaces";
+import type { IPostItem, IPostsSidebarProps } from "@/interfaces";
 
-const TOP_OFFSET = 96; // 6rem (top-24) below sticky navbar
+const TOP_OFFSET = 96;
 
-export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
+export const PostsSidebar: React.FC<IPostsSidebarProps> = ({
   lang,
   category = "articles",
   onSearch,
@@ -21,29 +16,14 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
   activeTag = null,
   activeQuery = "",
 }) => {
-  const isProjects = category === "projects";
   const tSearch = translations[lang].search || translations.en.search;
-  const tArticles = translations[lang].articles || translations.en.articles;
-  const tProjects = translations[lang].projects || translations.en.projects;
+  const tCategory = translations[lang][category] || translations.en[category];
+  const { postBaseHash, fallbackIcon, dateIcon } =
+    getPostCategoryMeta(category);
 
-  const searchPlaceholder = isProjects
-    ? tProjects.searchPlaceholder
-    : tArticles.searchPlaceholder;
-  const popularTitle = isProjects
-    ? tProjects.popularTitle
-    : tArticles.popularTitle;
-  const tagCloudTitle = isProjects
-    ? tProjects.tagCloudTitle
-    : tArticles.tagCloudTitle;
-  const dateIcon = isProjects
-    ? projectsData.dateIcon || "Calendar"
-    : articlesData.dateIcon || "Calendar";
-  const postBaseHash = isProjects ? "#/project/" : "#/post/";
-  const fallbackIcon = isProjects ? "FolderGit2" : "Rss";
-
-  const sourceItems: IArticleItem[] = useMemo(
-    () => (isProjects ? getLocalizedProjects(lang) : getLocalizedArticles(lang)),
-    [isProjects, lang],
+  const sourceItems: IPostItem[] = useMemo(
+    () => getLocalizedPostsByCategory(category, lang),
+    [category, lang],
   );
 
   const [prevActiveQuery, setPrevActiveQuery] = useState(activeQuery);
@@ -146,14 +126,14 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
 
   const allTags = useMemo(() => {
     const tagsSet = new Set<string>();
-    sourceItems.forEach((article) => {
-      article.tags?.forEach((tag) => tagsSet.add(tag));
+    sourceItems.forEach((post) => {
+      post.tags?.forEach((tag) => tagsSet.add(tag));
     });
     return Array.from(tagsSet);
   }, [sourceItems]);
 
   const popularPosts = useMemo(() => {
-    const popular = sourceItems.filter((a) => a.popular);
+    const popular = sourceItems.filter((p) => p.popular);
     return popular.length >= 5
       ? popular.slice(0, 5)
       : sourceItems.slice(0, 5);
@@ -182,12 +162,12 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder={searchPlaceholder}
+              placeholder={tCategory.searchPlaceholder}
               className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all shadow-inner"
             />
             <button
               type="submit"
-              aria-label="Search articles"
+              aria-label={tSearch.title}
               className="absolute right-1.5 p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 hover:border-brand-500 transition-colors flex items-center justify-center cursor-pointer"
             >
               <DynamicIcon name="Search" className="w-4 h-4" />
@@ -218,7 +198,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
               name="TrendingUp"
               className="w-3.5 h-3.5 text-brand-400"
             />
-            <span>{popularTitle}</span>
+            <span>{tCategory.popularTitle}</span>
           </h3>
           <div className="space-y-3.5 divide-y divide-slate-800/80">
             {popularPosts.map((post, idx) => (
@@ -234,7 +214,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
                 }`}
               >
                 <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 bg-slate-950 border border-slate-800 group-hover:border-slate-700 transition-colors">
-                  <ArticleThumbnail
+                  <PostThumbnail
                     src={post.image}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -265,7 +245,7 @@ export const ArticlesSidebar: React.FC<IArticlesSidebarProps> = ({
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <DynamicIcon name="Tag" className="w-3.5 h-3.5 text-brand-400" />
-              <span>{tagCloudTitle}</span>
+              <span>{tCategory.tagCloudTitle}</span>
             </h3>
             {activeTag && (
               <button

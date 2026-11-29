@@ -2,11 +2,7 @@
   "categories": [
     {
       "id": "frontend",
-      "category": {
-        "en": "Front-end",
-        "pt": "Front-end",
-        "fr": "Front-end"
-      },
+      "category": "skills.categories.frontend",
       "icon": "Layout",
       "itemIcon": "CheckCircle2",
       "items": [
@@ -26,11 +22,7 @@
     },
     {
       "id": "backend",
-      "category": {
-        "en": "Back-end & Architecture",
-        "pt": "Back-end & Arquitetura",
-        "fr": "Back-end & Architecture"
-      },
+      "category": "skills.categories.backend",
       "icon": "Server",
       "itemIcon": "CheckCircle2",
       "items": [
@@ -47,11 +39,7 @@
     },
     {
       "id": "infra",
-      "category": {
-        "en": "Infra",
-        "pt": "Infraestrutura",
-        "fr": "Infrastructure"
-      },
+      "category": "skills.categories.infra",
       "icon": "Cloud",
       "itemIcon": "CheckCircle2",
       "items": [

@@ -1,17 +1,20 @@
 import React from "react";
-import { Hero } from "@/components/Hero";
-import { ExperienceTimeline } from "@/components/ExperienceTimeline";
-import { SkillsMatrix } from "@/components/SkillsMatrix";
-import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { ArticlesSection } from "@/components/ArticlesSection";
-import { ContactSection } from "@/components/ContactSection";
+import {
+  AboutSection,
+  ContactSection,
+  ExperienceSection,
+  OnepageSection,
+  PostsSection,
+  SkillsSection,
+} from "@/components/sections";
 import { getActiveSections } from "@/data";
 import type { IHomePageProps, SectionId } from "@/interfaces";
 
 export const HomePage: React.FC<IHomePageProps> = ({
   lang,
   onViewAllArticles,
-  onSelectPost,
+  onViewAllProjects,
+  onSelectArticle,
   onSelectProject,
   onArticleTagClick,
   onProjectTagClick,
@@ -23,32 +26,91 @@ export const HomePage: React.FC<IHomePageProps> = ({
       {activeSections.map((key: SectionId) => {
         switch (key) {
           case "about":
-            return <Hero key="about" lang={lang} />;
+            return (
+              <OnepageSection
+                key="about"
+                id="about"
+                lang={lang}
+                title={false}
+                subtitle={false}
+              >
+                <AboutSection lang={lang} />
+              </OnepageSection>
+            );
           case "experience":
-            return <ExperienceTimeline key="experience" lang={lang} />;
+            return (
+              <OnepageSection
+                key="experience"
+                id="experience"
+                lang={lang}
+                title
+                subtitle
+              >
+                <ExperienceSection lang={lang} />
+              </OnepageSection>
+            );
           case "skills":
-            return <SkillsMatrix key="skills" lang={lang} />;
+            return (
+              <OnepageSection
+                key="skills"
+                id="skills"
+                lang={lang}
+                title
+                subtitle
+              >
+                <SkillsSection lang={lang} />
+              </OnepageSection>
+            );
           case "projects":
             return (
-              <ProjectsGrid
+              <OnepageSection
                 key="projects"
+                id="projects"
                 lang={lang}
-                onSelectProject={onSelectProject}
-                onTagClick={onProjectTagClick}
-              />
+                title
+                subtitle
+              >
+                <PostsSection
+                  lang={lang}
+                  category="projects"
+                  listingType="load-more"
+                  onViewAll={onViewAllProjects}
+                  onSelectPost={onSelectProject}
+                  onTagClick={onProjectTagClick}
+                />
+              </OnepageSection>
             );
           case "articles":
             return (
-              <ArticlesSection
+              <OnepageSection
                 key="articles"
+                id="articles"
                 lang={lang}
-                onViewAllArticles={onViewAllArticles}
-                onSelectPost={onSelectPost}
-                onTagClick={onArticleTagClick}
-              />
+                title
+                subtitle
+              >
+                <PostsSection
+                  lang={lang}
+                  category="articles"
+                  listingType="carousel"
+                  onViewAll={onViewAllArticles}
+                  onSelectPost={onSelectArticle}
+                  onTagClick={onArticleTagClick}
+                />
+              </OnepageSection>
             );
           case "contact":
-            return <ContactSection key="contact" lang={lang} />;
+            return (
+              <OnepageSection
+                key="contact"
+                id="contact"
+                lang={lang}
+                title
+                subtitle
+              >
+                <ContactSection lang={lang} />
+              </OnepageSection>
+            );
           default:
             return null;
         }

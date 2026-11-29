@@ -5,7 +5,7 @@
   "sharePlatforms": [
     {
       "id": "linkedin",
-      "name": "LinkedIn",
+      "name": "common.sharePlatforms.linkedin",
       "icon": "Linkedin",
       "urlTemplate": "https://www.linkedin.com/sharing/share-offsite/?url={url}",
       "hoverClass": "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/10",
@@ -13,7 +13,7 @@
     },
     {
       "id": "facebook",
-      "name": "Facebook",
+      "name": "common.sharePlatforms.facebook",
       "icon": "Facebook",
       "urlTemplate": "https://www.facebook.com/sharer/sharer.php?u={url}",
       "hoverClass": "hover:text-[#1877F2] hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10",
@@ -21,7 +21,7 @@
     },
     {
       "id": "whatsapp",
-      "name": "WhatsApp",
+      "name": "common.sharePlatforms.whatsapp",
       "icon": "WhatsApp",
       "urlTemplate": "https://api.whatsapp.com/send?text={title}%20{url}",
       "hoverClass": "hover:text-[#25D366] hover:border-[#25D366]/40 hover:bg-[#25D366]/10",
@@ -29,20 +29,16 @@
     },
     {
       "id": "instagram",
-      "name": "Instagram",
+      "name": "common.sharePlatforms.instagram",
       "icon": "Instagram",
       "urlTemplate": "https://instagram.com",
       "hoverClass": "hover:text-[#E4405F] hover:border-[#E4405F]/40 hover:bg-[#E4405F]/10",
-      "title": {
-        "en": "Open Instagram",
-        "pt": "Abrir Instagram",
-        "fr": "Ouvrir Instagram"
-      },
-      "enabled": true
+      "enabled": true,
+      "title": "common.sharePlatforms.openInstagram"
     },
     {
       "id": "email",
-      "name": "Email",
+      "name": "common.sharePlatforms.email",
       "icon": "Mail",
       "urlTemplate": "mailto:?subject={title}&body={url}",
       "hoverClass": "hover:text-amber-400 hover:border-amber-400/40 hover:bg-amber-400/10",
@@ -52,16 +48,13 @@
   "items": [
     {
       "id": 1,
-      "title": {
-        "en": "Replatforming Legacy Systems into Modern React & .NET Architecture",
-        "pt": "Replatforming de Sistemas Legados para Arquitetura Moderna em React & .NET",
-        "fr": "Migration de Systèmes Legacy vers une Architecture Moderne React & .NET"
-      },
-      "excerpt": {
-        "en": "Insights and architectural strategies from migrating large-scale enterprise PHP applications to modern component-driven architectures with AI-assisted workflows and scalable backend services.",
-        "pt": "Insights e estratégias arquiteturais na migração de grandes aplicações corporativas em PHP para arquiteturas modernas orientadas a componentes com fluxos assistidos por IA e serviços escaláveis.",
-        "fr": "Stratégies architecturales issues de la migration de grandes applications PHP d'entreprise vers des architectures modernes orientées composants avec workflows assistés par l'IA et services évolutifs."
-      },
+      "slug": "replatforming-legacy-systems",
+      "title": "articles.posts.replatforming-legacy-systems.title",
+      "excerpt": "articles.posts.replatforming-legacy-systems.excerpt",
+      "content": "articles.posts.replatforming-legacy-systems.content",
+      "readTime": "articles.posts.replatforming-legacy-systems.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "15/10/2026",
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -71,37 +64,17 @@
         "AI-assisted Development",
         "Full-Stack"
       ],
-      "slug": "replatforming-legacy-systems",
-      "readTime": {
-        "en": "6 min read",
-        "pt": "6 min de leitura",
-        "fr": "6 min de lecture"
-      },
-      "popular": true,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nMigrating an enterprise platform with a decade of accumulated business logic from a monolithic PHP architecture to a modern, decoupled stack is one of the most rewarding challenges an engineering team can tackle. Over the course of 18 months, our engineering group successfully decomposed critical modules into a distributed architecture powered by <strong>.NET Core microservices</strong> and a high-performance <strong>React front-end</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Strangler Fig Pattern in Practice</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAttempting a \"big bang\" rewrite in an enterprise system handling financial transactions is almost always a fatal mistake. Instead, we adopted Martin Fowler’s <em>Strangler Fig Pattern</em>. By placing an API Gateway (YARP & NGINX) in front of the legacy PHP monolith, we routed traffic incrementally:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>New features were engineered exclusively in .NET 8 / React.</li>\n  <li>Legacy endpoints were proxied transparently without disrupting active user sessions.</li>\n  <li>Critical traffic-heavy endpoints (checkout, inventory lookups, user profiles) were rewritten and swapped one by one.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Unifying the Front-End Boundary with React & TypeScript</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nOn the client side, our legacy pages were a mix of server-rendered PHP templates, jQuery scripts, and bespoke AJAX calls. We introduced a typed design system using Tailwind CSS and React components, communicating through unified OpenAPI client contracts:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example: Strongly typed response contract shared across frontend services\nexport interface SystemMigrationMetric {\n  serviceId: string;\n  legacyLatencyMs: number;\n  modernLatencyMs: number;\n  errorRateReductionPct: number;\n  status: 'migrated' | 'in_progress' | 'pending';\n}\n\nexport const fetchMigrationHealth = async (id: string): Promise&lt;SystemMigrationMetric&gt; =&gt; {\n  const res = await apiClient.get&lt;SystemMigrationMetric&gt;(`/api/v1/telemetry/${id}`);\n  return res.data;\n};</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Results and Key Metrics</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nThe replatforming delivered immediate measurable business value:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>P95 Latency:</strong> dropped from 840ms on PHP 7.x to 110ms on .NET Core.</li>\n  <li><strong>Developer Velocity:</strong> PR cycle time decreased by 45% thanks to end-to-end TypeScript safety and automated CI test suites.</li>\n  <li><strong>Infrastructure Cost:</strong> Containerized autoscaling on Kubernetes reduced cloud compute costs by 32%.</li>\n</ul>\n\n<blockquote class=\"p-4 my-6 border-l-4 border-brand-500 bg-slate-900/60 rounded-r-xl italic text-slate-300\">\n\"The secret to a successful replatforming isn't modern technology alone—it is building observability and strict contract safety so every incremental step can be proven in production.\"\n</blockquote>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nMigrar uma plataforma corporativa com uma década de regras de negócio acumuladas de uma arquitetura monolítica em PHP para uma stack moderna e desacoplada é um dos desafios mais gratificantes que uma equipe de engenharia pode enfrentar. Ao longo de 18 meses, nosso grupo de engenharia decompôs módulos críticos em uma arquitetura distribuída impulsionada por <strong>microsserviços .NET Core</strong> e um <strong>front-end React</strong> de alta performance.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. O Padrão Strangler Fig na Prática</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nTentar uma reescrita \"big bang\" em um sistema corporativo que processa transações financeiras é quase sempre um erro fatal. Em vez disso, adotamos o <em>Padrão Strangler Fig</em> de Martin Fowler. Posicionando um API Gateway (YARP &amp; NGINX) à frente do monólito PHP legado, roteamos o tráfego de forma incremental:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>Novas funcionalidades foram construídas exclusivamente em .NET 8 / React.</li>\n  <li>Endpoints legados foram encaminhados de forma transparente sem interromper sessões ativas.</li>\n  <li>Endpoints críticos de alto tráfego (checkout, estoque, perfis de usuário) foram reescritos e substituídos um a um.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Unificando a Fronteira Front-End com React &amp; TypeScript</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNo lado do cliente, nossas páginas legadas misturavam templates PHP renderizados no servidor, scripts jQuery e chamadas AJAX isoladas. Introduzimos um design system tipado com Tailwind CSS e componentes React comunicando-se por contratos de cliente OpenAPI unificados:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example: Strongly typed response contract shared across frontend services\nexport interface SystemMigrationMetric {\n  serviceId: string;\n  legacyLatencyMs: number;\n  modernLatencyMs: number;\n  errorRateReductionPct: number;\n  status: 'migrated' | 'in_progress' | 'pending';\n}\n\nexport const fetchMigrationHealth = async (id: string): Promise&lt;SystemMigrationMetric&gt; =&gt; {\n  const res = await apiClient.get&lt;SystemMigrationMetric&gt;(`/api/v1/telemetry/${id}`);\n  return res.data;\n};</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Resultados e Principais Métricas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO replatforming gerou valor mensurável imediato ao negócio:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Latência P95:</strong> caiu de 840ms no PHP 7.x para 110ms no .NET Core.</li>\n  <li><strong>Velocidade de Engenharia:</strong> o tempo de ciclo de PR diminuiu em 45% graças à segurança de tipos ponta a ponta e testes automatizados no CI.</li>\n  <li><strong>Custo de Infraestrutura:</strong> o autoscaling containerizado em Kubernetes reduziu os custos de nuvem em 32%.</li>\n</ul>\n\n<blockquote class=\"p-4 my-6 border-l-4 border-brand-500 bg-slate-900/60 rounded-r-xl italic text-slate-300\">\n\"O segredo de um replatforming bem-sucedido não é apenas tecnologia moderna — é construir observabilidade e contratos estritos para que cada passo incremental seja comprovado em produção.\"\n</blockquote>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nMigrer une plateforme d'entreprise accumulant dix ans de logique métier depuis un monolithe PHP vers une stack moderne et découplée compte parmi les défis les plus enrichissants pour une équipe d'ingénierie. En 18 mois, notre équipe a décomposé les modules critiques vers une architecture distribuée propulsée par des <strong>microservices .NET Core</strong> et un <strong>front-end React</strong> haute performance.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Le Patron Strangler Fig en Pratique</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nTenter une réécriture complète (« big bang ») sur un système traitant des transactions financières est presque toujours une erreur fatale. Nous avons adopté le <em>Strangler Fig Pattern</em> de Martin Fowler. En plaçant une passerelle API (YARP &amp; NGINX) devant le monolithe PHP, nous avons routé le trafic progressivement :\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>Les nouvelles fonctionnalités ont été développées exclusivement en .NET 8 / React.</li>\n  <li>Les endpoints historiques ont été relayés de façon transparente sans couper les sessions actives.</li>\n  <li>Les endpoints critiques à fort trafic (paiement, stocks, profils) ont été réécrits et basculés un par un.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Unifier le Front-End avec React &amp; TypeScript</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nCôté client, les pages historiques mêlaient templates PHP serveur, scripts jQuery et appels AJAX disparates. Nous avons introduit un design system typé avec Tailwind CSS et React communiquant via des contrats OpenAPI unifiés :\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example: Strongly typed response contract shared across frontend services\nexport interface SystemMigrationMetric {\n  serviceId: string;\n  legacyLatencyMs: number;\n  modernLatencyMs: number;\n  errorRateReductionPct: number;\n  status: 'migrated' | 'in_progress' | 'pending';\n}\n\nexport const fetchMigrationHealth = async (id: string): Promise&lt;SystemMigrationMetric&gt; =&gt; {\n  const res = await apiClient.get&lt;SystemMigrationMetric&gt;(`/api/v1/telemetry/${id}`);\n  return res.data;\n};</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Résultats et Indicateurs Clés</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLa modernisation a généré une valeur métier immédiate et mesurable :\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Latence P95 :</strong> réduite de 840 ms sous PHP 7.x à 110 ms sous .NET Core.</li>\n  <li><strong>Vélocité Équipe :</strong> cycle de revue des PR réduit de 45 % grâce au typage TypeScript de bout en bout et aux tests CI automatisés.</li>\n  <li><strong>Coûts Cloud :</strong> l'autoscaling conteneurisé sur Kubernetes a réduit la facture de calcul de 32 %.</li>\n</ul>\n\n<blockquote class=\"p-4 my-6 border-l-4 border-brand-500 bg-slate-900/60 rounded-r-xl italic text-slate-300\">\n« Le secret d'une migration réussie ne réside pas uniquement dans la modernité technologique, mais dans l'observabilité et la rigueur des contrats qui valident chaque étape en production. »\n</blockquote>"
-      }
+      "popular": true
     },
     {
       "id": 2,
-      "title": {
-        "en": "Scaling Front-End Performance in High-Volume Logistics Platforms",
-        "pt": "Escalando Performance Front-End em Plataformas Logísticas de Alto Volume",
-        "fr": "Mise à l'Échelle des Performances Front-End sur des Plateformes Logistiques"
-      },
-      "excerpt": {
-        "en": "Best practices and real-world patterns learned at Americanas S.A. for building resilient, high-concurrency interfaces processing millions of daily transactions with zero perceptible lag.",
-        "pt": "Boas práticas e padrões reais aprendidos na Americanas S.A. para construir interfaces resilientes de alta concorrência processando milhões de transações diárias sem atraso perceptível.",
-        "fr": "Bonnes pratiques et patrons éprouvés chez Americanas S.A. pour concevoir des interfaces résilientes à forte concurrence traitant des millions de transactions quotidiennes sans latence."
-      },
+      "slug": "scaling-frontend-logistics",
+      "title": "articles.posts.scaling-frontend-logistics.title",
+      "excerpt": "articles.posts.scaling-frontend-logistics.excerpt",
+      "content": "articles.posts.scaling-frontend-logistics.content",
+      "readTime": "articles.posts.scaling-frontend-logistics.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "28/09/2026",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -110,37 +83,17 @@
         "Full-Stack",
         "Architecture"
       ],
-      "slug": "scaling-frontend-logistics",
-      "readTime": {
-        "en": "8 min read",
-        "pt": "8 min de leitura",
-        "fr": "8 min de lecture"
-      },
-      "popular": true,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDuring my tenure at Americanas S.A., optimizing high-concurrency interfaces for thousands of logistics operators, route dispatchers, and automated distribution hubs was an everyday engineering imperative. When processing millions of items daily, even a 100ms render lag or layout shift accumulates into significant operational friction.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Eliminating Unnecessary Re-Renders in Real-Time Maps</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nOur logistics dashboard received telemetry updates every 500ms for thousands of moving delivery vehicles. Passing raw WebSocket messages into top-level React state caused cascading re-renders across the entire interface. We resolved this through three architectural adjustments:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Normalized In-Memory Cache:</strong> Storing vehicle state in an immutable hash map indexed by tracking ID.</li>\n  <li><strong>Zustand with Fine-Grained Selectors:</strong> Only components actively watching a specific delivery node subscribed to its coordinate changes.</li>\n  <li><strong>Offscreen Canvas & Web Workers:</strong> Offloading heavy polyline recalculations and geo-fence collision detection away from the main UI thread.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Virtualized Grids for Massive Data Tables</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDispatch operators routinely filter tables containing 20,000+ logistics tracking rows. Standard DOM nodes at this volume cause major browser memory pressure. Using TanStack Virtual, the DOM renders strictly the 25 rows currently inside the viewport buffer, maintaining a buttery smooth 60fps scrolling experience.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Resilience Under Volatile Network Conditions</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nWarehouse handhelds and field devices often operate in patchy Wi-Fi environments. We implemented optimistic mutation pipelines backed by IndexedDB persistence, guaranteeing zero data loss during network hiccups and seamless automatic synchronization upon reconnect.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDurante minha passagem pela Americanas S.A., otimizar interfaces de alta concorrência para milhares de operadores logísticos, despachantes de rotas e centros de distribuição automatizados era um imperativo diário de engenharia. Ao processar milhões de itens por dia, até mesmo 100ms de atraso de renderização acumulam atrito operacional significativo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Eliminando Re-Renderizações Desnecessárias em Mapas em Tempo Real</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNosso painel logístico recebia atualizações de telemetria a cada 500ms para milhares de veículos em movimento. Passar mensagens brutas de WebSocket no estado raiz do React causava re-renderizações em cascata. Resolvemos isso com três ajustes arquiteturais:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Cache em Memória Normalizado:</strong> Armazenamento do estado dos veículos em um mapa imutável indexado por ID de rastreamento.</li>\n  <li><strong>Zustand com Seletores Granulares:</strong> Apenas componentes observando ativamente um veículo específico assinavam mudanças de suas coordenadas.</li>\n  <li><strong>Offscreen Canvas &amp; Web Workers:</strong> Transferência de cálculos pesados de polilinhas e detecção de cercas geográficas para fora da thread principal.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Grades Virtualizadas para Tabelas Massivas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nOperadores filtram rotineiramente tabelas com mais de 20.000 linhas de rastreamento. Com o TanStack Virtual, o DOM renderiza estritamente as 25 linhas visíveis no buffer da janela, mantendo rolagem fluida a 60fps.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Resiliência sob Condições de Rede Instáveis</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nColetores em galpões frequentemente operam em redes Wi-Fi instáveis. Implementamos pipelines de mutação otimista apoiados por persistência em IndexedDB, garantindo zero perda de dados e sincronização automática ao reconectar.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLors de mon parcours chez Americanas S.A., l'optimisation d'interfaces à haute concurrence pour des milliers d'opérateurs logistiques, régulateurs et centres de tri automatisés constituait une exigence quotidienne. Avec des millions d'articles traités chaque jour, le moindre ralentissement de 100 ms engendre une friction opérationnelle majeure.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Éliminer les Rendus Inutiles sur les Cartes Temps Réel</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNotre tableau de bord recevait des mises à jour télémétriques toutes les 500 ms pour des milliers de véhicules. Injecter les messages WebSocket bruts à la racine de l'état React provoquait des rendus en cascade. Trois choix architecturaux ont résolu ce problème :\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Cache Mémoire Normalisé :</strong> Stockage immuable de l'état des véhicules indexé par identifiant de suivi.</li>\n  <li><strong>Zustand et Sélecteurs Fins :</strong> Seuls les composants suivant un véhicule donné s'abonnaient à ses changements de coordonnées.</li>\n  <li><strong>Offscreen Canvas &amp; Web Workers :</strong> Déport des recalculs de tracés et détections de géorepérage hors du thread UI principal.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Grilles Virtualisées pour Tables Volumineuses</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes opérateurs filtrent régulièrement plus de 20 000 lignes de suivi. Grâce à TanStack Virtual, le DOM ne génère que les 25 lignes visibles dans la fenêtre, préservant un défilement fluide à 60fps.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Résilience sur Réseaux Instables</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes terminaux d'entrepôt évoluent souvent sous couverture Wi-Fi irrégulière. Nos pipelines de mutations optimistes persistés dans IndexedDB ont garanti zéro perte de données et une synchronisation transparente dès le retour réseau.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 3,
-      "title": {
-        "en": "The Senior Developer's Guide to Headless WordPress with React",
-        "pt": "Guia do Desenvolvedor Sênior para Headless WordPress com React",
-        "fr": "Guide du Développeur Senior pour Headless WordPress avec React"
-      },
-      "excerpt": {
-        "en": "How to decouple a traditional WordPress backend from a lightning-fast React front-end while preserving editorial workflow familiarity, rich media pipelines, and dynamic SEO previews.",
-        "pt": "Como desacoplar um back-end WordPress tradicional de um front-end React ultrarrápido preservando o fluxo editorial familiar, mídia rica e pré-visualizações dinâmicas de SEO.",
-        "fr": "Comment découpler un back-end WordPress traditionnel d'un front-end React ultra-rapide tout en conservant le confort éditorial, la gestion des médias et le SEO dynamique."
-      },
+      "slug": "headless-wordpress-react",
+      "title": "articles.posts.headless-wordpress-react.title",
+      "excerpt": "articles.posts.headless-wordpress-react.excerpt",
+      "content": "articles.posts.headless-wordpress-react.content",
+      "readTime": "articles.posts.headless-wordpress-react.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "12/09/2026",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -149,37 +102,17 @@
         "Full-Stack",
         "Architecture"
       ],
-      "slug": "headless-wordpress-react",
-      "readTime": {
-        "en": "7 min read",
-        "pt": "7 min de leitura",
-        "fr": "7 min de lecture"
-      },
-      "popular": true,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nWordPress remains the powerhouse behind over 40% of the web's content management, thanks to its intuitive editorial workflow and rich plugin ecosystem. However, traditional monolithic WordPress themes frequently struggle to deliver the lightning-fast, reactive user experience modern web users demand. Enter <strong>Headless WordPress with React</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Best of Both Worlds</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nBy separating the content authoring experience from the rendering engine, content creators enjoy their familiar Gutenberg block editor and publishing workflow, while developers build a high-performance Single Page Application (SPA) or Jamstack site using React, Vite, and TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Fetching Content via WP REST API</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nWordPress natively exposes its core endpoints at <code>/wp-json/wp/v2/</code>. Fetching posts, categories, tags, and featured images with embedded media payload requires minimal boilerplate:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example fetching post with embedded featured media and author details\nexport async function getPostBySlug(slug: string) {\n  const endpoint = `${WP_BASE_URL}/wp-json/wp/v2/posts?slug=${slug}&_embed=1`;\n  const response = await fetch(endpoint, { next: { revalidate: 60 } });\n  if (!response.ok) throw new Error('Post not found');\n  const [post] = await response.json();\n  return post;\n}</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Handling Comments and Interactivity</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nHeadless applications can seamlessly submit reader comments directly to <code>/wp-json/wp/v2/comments</code> using standard POST requests, enabling instant moderation queuing, anti-spam verification (Akismet), and persistent local state.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nO WordPress continua impulsionando mais de 40% da gestão de conteúdo na web graças ao seu fluxo editorial intuitivo e rico ecossistema. Contudo, temas monolíticos tradicionais frequentemente têm dificuldade em entregar a experiência instantânea e reativa que usuários modernos exigem. Entra em cena o <strong>Headless WordPress com React</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. O Melhor dos Dois Mundos</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAo separar a autoria de conteúdo do motor de renderização, editores aproveitam o editor Gutenberg familiar, enquanto desenvolvedores constroem uma Single Page Application (SPA) de alta performance usando React, Vite e TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Consumindo Conteúdo via WP REST API</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO WordPress expõe nativamente seus endpoints principais em <code>/wp-json/wp/v2/</code>. Buscar posts, categorias, tags e imagens destacadas exige pouquíssimo código repetitivo:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example fetching post with embedded featured media and author details\nexport async function getPostBySlug(slug: string) {\n  const endpoint = `${WP_BASE_URL}/wp-json/wp/v2/posts?slug=${slug}&amp;_embed=1`;\n  const response = await fetch(endpoint, { next: { revalidate: 60 } });\n  if (!response.ok) throw new Error('Post not found');\n  const [post] = await response.json();\n  return post;\n}</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Comentários e Interatividade</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAplicações headless podem enviar comentários diretamente para <code>/wp-json/wp/v2/comments</code> via requisições POST padrão, habilitando fila de moderação, verificação anti-spam e estado local persistente.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nWordPress propulse toujours plus de 40 % des sites web grâce à son flux éditorial intuitif et son vaste écosystème. Toutefois, les thèmes monolithiques classiques peinent souvent à offrir la réactivité instantanée attendue aujourd'hui. C'est là qu'intervient <strong>Headless WordPress avec React</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Le Meilleur des Deux Mondes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEn séparant la rédaction du moteur de rendu, les rédacteurs conservent l'éditeur Gutenberg familier tandis que les développeurs bâtissent une SPA ultra-performante avec React, Vite et TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Récupération de Contenu via WP REST API</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nWordPress expose nativement ses endpoints sur <code>/wp-json/wp/v2/</code>. Récupérer articles, catégories, tags et médias mis en avant demande très peu de code :\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Example fetching post with embedded featured media and author details\nexport async function getPostBySlug(slug: string) {\n  const endpoint = `${WP_BASE_URL}/wp-json/wp/v2/posts?slug=${slug}&amp;_embed=1`;\n  const response = await fetch(endpoint, { next: { revalidate: 60 } });\n  if (!response.ok) throw new Error('Post not found');\n  const [post] = await response.json();\n  return post;\n}</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Gestion des Commentaires et de l'Interactivité</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes applications headless publient les commentaires lecteurs directement sur <code>/wp-json/wp/v2/comments</code> via des requêtes POST standard, avec file de modération, filtrage anti-spam et persistance locale.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 4,
-      "title": {
-        "en": "Mastering TypeScript Generics and Utility Types in Complex Codebases",
-        "pt": "Dominando Generics e Utility Types em TypeScript para Bases Complexas",
-        "fr": "Maîtriser les Génériques et Utility Types TypeScript dans les Projets Complexes"
-      },
-      "excerpt": {
-        "en": "Advanced typing patterns and design structures to maintain type safety, eliminate boilerplate, and prevent regressions across massive multi-package frontend repositories.",
-        "pt": "Padrões avançados de tipagem e estruturas de design para manter segurança de tipos, eliminar código repetitivo e prevenir regressões em grandes repositórios front-end.",
-        "fr": "Patrons de typage avancés pour maintenir la sûreté des types, éliminer le code répétitif et prévenir les régressions dans les vastes dépôts front-end multi-packages."
-      },
+      "slug": "mastering-typescript-generics",
+      "title": "articles.posts.mastering-typescript-generics.title",
+      "excerpt": "articles.posts.mastering-typescript-generics.excerpt",
+      "content": "articles.posts.mastering-typescript-generics.content",
+      "readTime": "articles.posts.mastering-typescript-generics.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "24/08/2026",
       "image": "https://images.unsplash.com/photo-1516116211227-bbc074c760a5?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -187,74 +120,34 @@
         "TypeScript",
         "AI-assisted Development"
       ],
-      "slug": "mastering-typescript-generics",
-      "readTime": {
-        "en": "5 min read",
-        "pt": "5 min de leitura",
-        "fr": "5 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nIn large-scale enterprise applications, TypeScript is far more than a linter with types—it is the foundational defense against regressions. When architecting reusable UI libraries or multi-tenant API clients, mastering advanced generics and utility types transforms repetitive boilerplate into bulletproof, self-documenting code.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Conditional Types and the <code>infer</code> Keyword</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConditional types allow you to declare type mappings that adapt dynamically to input parameters. Combining them with <code>infer</code> enables unpacking promise returns, array item types, or function argument schemas:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Unpack the inner type of any asynchronous handler\ntype AsyncReturnType&lt;T&gt; = T extends (...args: any[]) =&gt; Promise&lt;infer R&gt; ? R : never;\n\n// Discriminated payload envelope\ntype ApiResponse&lt;TData, TError = StandardApiError&gt; = \n  | { success: true; data: TData; error: null }\n  | { success: false; data: null; error: TError };</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Polymorphic React Components</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nWhen building a design system, a <code>Button</code> component might need to render as a native <code>&lt;button&gt;</code>, an anchor <code>&lt;a&gt;</code>, or a router link component while strictly inheriting the valid HTML attributes of that target element. Generic component props make this completely type-safe without runtime overhead.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEm aplicações corporativas de grande escala, o TypeScript é muito mais do que um linter com tipos — é a defesa fundamental contra regressões. Ao arquitetar bibliotecas de UI reutilizáveis ou clientes de API multi-tenant, dominar generics avançados transforma código repetitivo em contratos autodocumentados.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Tipos Condicionais e a Palavra-Chave <code>infer</code></h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nTipos condicionais permitem declarar mapeamentos que se adaptam dinamicamente aos parâmetros de entrada. Combiná-los com <code>infer</code> permite extrair retornos de Promises, tipos de itens de arrays ou argumentos de funções:\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Unpack the inner type of any asynchronous handler\ntype AsyncReturnType&lt;T&gt; = T extends (...args: any[]) =&gt; Promise&lt;infer R&gt; ? R : never;\n\n// Discriminated payload envelope\ntype ApiResponse&lt;TData, TError = StandardApiError&gt; = \n  | { success: true; data: TData; error: null }\n  | { success: false; data: null; error: TError };</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Componentes React Polimórficos</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAo construir um design system, um componente <code>Button</code> pode precisar ser renderizado como <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code> ou link de roteador herdando estritamente os atributos HTML válidos daquele elemento. Props genéricas tornam isso totalmente seguro sem custo em tempo de execução.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDans les applications d'entreprise à grande échelle, TypeScript est bien plus qu'un vérificateur syntaxique : c'est le rempart fondamental contre les régressions. Lorsqu'on conçoit des bibliothèques UI réutilisables ou des clients API multi-locataires, maîtriser les génériques avancés transforme le code répétitif en contrats auto-documentés.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Types Conditionnels et Mot-Clé <code>infer</code></h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes types conditionnels permettent de définir des correspondances qui s'adaptent dynamiquement aux entrées. Associés à <code>infer</code>, ils extraient la valeur résolue d'une promesse, le type des éléments d'un tableau ou les arguments d'une fonction :\n</p>\n\n<div class=\"my-6 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-brand-300 overflow-x-auto\">\n<pre><code>// Unpack the inner type of any asynchronous handler\ntype AsyncReturnType&lt;T&gt; = T extends (...args: any[]) =&gt; Promise&lt;infer R&gt; ? R : never;\n\n// Discriminated payload envelope\ntype ApiResponse&lt;TData, TError = StandardApiError&gt; = \n  | { success: true; data: TData; error: null }\n  | { success: false; data: null; error: TError };</code></pre>\n</div>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Composants React Polymorphiques</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDans un design system, un composant <code>Button</code> doit parfois s'afficher comme un <code>&lt;button&gt;</code>, une ancre <code>&lt;a&gt;</code> ou un lien de routeur tout en héritant strictement des attributs HTML valides de la cible. Les props génériques garantissent cette sécurité sans surcoût à l'exécution.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 5,
-      "title": {
-        "en": "AI-Assisted Code Generation: Friend or Foe for Senior Engineers?",
-        "pt": "Geração de Código Assistida por IA: Aliada ou Vilã para Engenheiros Seniores?",
-        "fr": "Génération de Code Assistée par l'IA : Alliée ou Menace pour les Seniors ?"
-      },
-      "excerpt": {
-        "en": "Evaluating the practical impact of LLM tools on software development lifecycles, automated test generation, code quality review processes, and high-level architectural decision-making.",
-        "pt": "Avaliando o impacto prático de ferramentas de LLM no ciclo de desenvolvimento, geração automatizada de testes, revisão de código e tomada de decisões arquiteturais.",
-        "fr": "Évaluation de l'impact concret des outils LLM sur le cycle de développement logiciel, la génération de tests, la revue de code et les décisions d'architecture."
-      },
+      "slug": "ai-assisted-code-generation",
+      "title": "articles.posts.ai-assisted-code-generation.title",
+      "excerpt": "articles.posts.ai-assisted-code-generation.excerpt",
+      "content": "articles.posts.ai-assisted-code-generation.content",
+      "readTime": "articles.posts.ai-assisted-code-generation.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "05/08/2026",
       "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
       "tags": [
         "AI-assisted Development",
         "Full-Stack"
       ],
-      "slug": "ai-assisted-code-generation",
-      "readTime": {
-        "en": "9 min read",
-        "pt": "9 min de leitura",
-        "fr": "9 min de lecture"
-      },
-      "popular": true,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArtificial intelligence tooling has sparked intense debate across the software engineering community. Is generative AI an indispensable productivity accelerator, or a hazard introducing subtle bugs and eroding foundational craftsmanship?\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Where AI Delivers Enormous Leverage</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nSenior engineers leverage AI not to write arbitrary algorithms blindly, but to accelerate mechanical and exploratory tasks:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>Generating comprehensive edge-case unit test suites for pure functions.</li>\n  <li>Translating complex regex or cron expressions into readable logic.</li>\n  <li>Drafting initial mock data structures and boilerplate OpenAPI DTOs.</li>\n  <li>Quickly synthesizing cross-language syntax when transitioning across stacks.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. The Danger of \"Vibe-Coding\"</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLLMs excel at plausible syntax, but have no genuine grasp of system state, race conditions, memory leaks, or operational trade-offs. The senior developer’s responsibility has shifted from writing every character by hand to acting as a vigilant architectural validator and rigorous code reviewer.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nFerramentas de inteligência artificial despertaram um debate intenso na comunidade de engenharia de software. Seria a IA generativa um acelerador indispensável de produtividade ou um risco que introduz bugs sutis e corrói o domínio técnico fundamental?\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Onde a IA Entrega Alavancagem Real</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEngenheiros seniores utilizam a IA não para escrever algoritmos às cegas, mas para acelerar tarefas mecânicas e exploratórias:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>Geração de suítes abrangentes de testes unitários para funções puras e casos de borda.</li>\n  <li>Tradução de expressões regulares ou expressões cron complexas em lógica legível.</li>\n  <li>Estruturação inicial de mocks e DTOs OpenAPI padronizados.</li>\n  <li>Síntese rápida de sintaxe ao transitar entre diferentes stacks tecnológicas.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. O Perigo do \"Vibe-Coding\"</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLLMs são excelentes em sintaxe plausível, mas não possuem compreensão genuína de estado distribuído, condições de corrida, vazamentos de memória ou trade-offs operacionais. A responsabilidade do engenheiro sênior evoluiu para atuar como validador arquitetural rigoroso e revisor atento.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes outils d'intelligence artificielle suscitent un vif débat au sein de la communauté logicielle. L'IA générative est-elle un accélérateur de productivité incontournable ou un risque introduisant des bugs subtils au détriment de la rigueur d'ingénierie ?\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Là où l'IA Offre un Levier Majeur</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes ingénieurs seniors n'utilisent pas l'IA pour générer aveuglément des algorithmes, mais pour accélérer les tâches mécaniques et exploratoires :\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li>Génération de suites complètes de tests unitaires couvrant les cas limites.</li>\n  <li>Traduction d'expressions régulières ou cron complexes en logique lisible.</li>\n  <li>Ébauche rapide de structures de données fictives et de DTO OpenAPI.</li>\n  <li>Synthèse syntaxique lors du passage d'un écosystème technologique à un autre.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Le Piège du « Vibe-Coding »</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes LLM excellent dans la syntaxe plausible mais ignorent les enjeux d'état global, de conditions de concurrence, de fuites mémoire ou de compromis d'exploitation. Le rôle du développeur senior consiste désormais à agir en garant architectural et en relecteur exigeant.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 6,
-      "title": {
-        "en": "Optimizing Core Web Vitals and Rendering Strategies in Modern E-Commerce",
-        "pt": "Otimizando Core Web Vitals e Estratégias de Renderização no E-Commerce Moderno",
-        "fr": "Optimiser les Core Web Vitals et les Stratégies de Rendu en E-Commerce Moderne"
-      },
-      "excerpt": {
-        "en": "Deep dive into SSR, SSG, streaming hydration, and client-side optimization techniques that boost conversion rates and user experience under volatile traffic spikes.",
-        "pt": "Mergulho profundo em SSR, SSG, hidratação por streaming e técnicas de otimização no cliente que elevam taxas de conversão sob picos intensos de tráfego.",
-        "fr": "Plongée au cœur du SSR, du SSG, de l'hydratation en streaming et des optimisations client qui dopent les taux de conversion lors des pics de trafic."
-      },
+      "slug": "optimizing-web-vitals-ecommerce",
+      "title": "articles.posts.optimizing-web-vitals-ecommerce.title",
+      "excerpt": "articles.posts.optimizing-web-vitals-ecommerce.excerpt",
+      "content": "articles.posts.optimizing-web-vitals-ecommerce.content",
+      "readTime": "articles.posts.optimizing-web-vitals-ecommerce.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "19/07/2026",
       "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -262,37 +155,17 @@
         "Performance",
         "Architecture"
       ],
-      "slug": "optimizing-web-vitals-ecommerce",
-      "readTime": {
-        "en": "6 min read",
-        "pt": "6 min de leitura",
-        "fr": "6 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nIn modern e-commerce, milliseconds directly translate to revenue. Research consistently demonstrates that a 100ms improvement in page response can increase checkout conversion rates by up to 8%. Achieving top scores in Google’s Core Web Vitals (LCP, CLS, and INP) requires a holistic front-end strategy.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Taming Largest Contentful Paint (LCP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nThe most common culprit for slow LCP in online retail is the hero banner or primary product image. By implementing <code>fetchpriority=\"high\"</code>, pre-connecting to image CDNs, and avoiding lazy loading for above-the-fold assets, we slashed LCP from 3.8s down to 1.1s on mobile 4G connections.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Zero Cumulative Layout Shift (CLS)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDynamic elements like promotion banners, cookie notices, and asynchronous pricing badges frequently cause content to jump unexpectedly. We enforced strict CSS aspect-ratio placeholders and skeleton wrappers across our component library, eliminating CLS entirely.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Mastering Interaction to Next Paint (INP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nINP replaced FID to measure responsiveness throughout the entire user lifecycle. Deferring heavy analytics scripts to Web Workers and using React 19's <code>useTransition</code> for non-urgent filter state updates ensures user taps receive instantaneous visual feedback.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nNo e-commerce moderno, milissegundos convertem-se diretamente em receita. Pesquisas demonstram que uma melhoria de 100ms no tempo de resposta pode elevar a conversão do checkout em até 8%. Alcançar notas máximas nos Core Web Vitals (LCP, CLS e INP) exige uma estratégia front-end holística.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Dominando o Largest Contentful Paint (LCP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO maior vilão do LCP lento no varejo online costuma ser o banner principal ou a imagem do produto. Aplicando <code>fetchpriority=\"high\"</code>, pré-conexão com CDNs de imagens e evitando lazy loading acima da dobra, reduzimos o LCP de 3,8s para 1,1s em conexões móveis 4G.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Zero Cumulative Layout Shift (CLS)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nElementos dinâmicos como faixas promocionais, avisos de cookies e selos assíncronos de preço frequentemente deslocam o layout. Impusemos espaços reservados com proporção fixa em CSS e skeletons na biblioteca de componentes, zerando o CLS.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Fluidez no Interaction to Next Paint (INP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO INP mede a responsividade durante toda a sessão. Adiando scripts pesados de analytics para Web Workers e usando <code>useTransition</code> do React 19 em filtros não urgentes, cada toque recebe feedback visual imediato.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEn e-commerce moderne, chaque milliseconde compte directement dans le chiffre d'affaires. Une amélioration de 100 ms du temps de réponse peut accroître la conversion jusqu'à 8 %. Obtenir d'excellents scores Core Web Vitals (LCP, CLS et INP) requiert une approche front-end globale.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Maîtriser le Largest Contentful Paint (LCP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLe principal responsable d'un LCP dégradé est souvent la bannière principale ou l'image produit. Grâce à <code>fetchpriority=\"high\"</code>, aux préconnexions CDN et à l'absence de lazy-loading au-dessus de la ligne de flottaison, notre LCP est passé de 3,8 s à 1,1 s sur 4G mobile.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Zéro Cumulative Layout Shift (CLS)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes bannières promotionnelles et badges de prix asynchrones provoquent souvent des sauts de mise en page. L'utilisation systématique de ratios d'aspect CSS et de squelettes de chargement a totalement éliminé le CLS.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Optimiser l'Interaction to Next Paint (INP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEn déportant les scripts analytiques lourds vers des Web Workers et en utilisant <code>useTransition</code> de React 19 pour les filtres secondaires, chaque interaction utilisateur bénéficie d'un retour visuel immédiat.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 7,
-      "title": {
-        "en": "Building Resilient Design Systems with Tailwind CSS & Component Libraries",
-        "pt": "Construindo Design Systems Resilientes com Tailwind CSS & Bibliotecas de Componentes",
-        "fr": "Concevoir des Design Systems Résilients avec Tailwind CSS & Bibliothèques UI"
-      },
-      "excerpt": {
-        "en": "Standardizing reusable component architectures across distributed cross-functional teams to accelerate product delivery while maintaining pixel-perfect accessibility standards.",
-        "pt": "Padronizando arquiteturas de componentes reutilizáveis entre equipes multidisciplinares distribuídas para acelerar entregas mantendo acessibilidade impecável.",
-        "fr": "Standardiser les architectures de composants réutilisables au sein d'équipes distribuées pour accélérer les livraisons tout en respectant des normes d'accessibilité strictes."
-      },
+      "slug": "resilient-design-systems-tailwind",
+      "title": "articles.posts.resilient-design-systems-tailwind.title",
+      "excerpt": "articles.posts.resilient-design-systems-tailwind.excerpt",
+      "content": "articles.posts.resilient-design-systems-tailwind.content",
+      "readTime": "articles.posts.resilient-design-systems-tailwind.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "02/07/2026",
       "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -300,37 +173,17 @@
         "Architecture",
         "Full-Stack"
       ],
-      "slug": "resilient-design-systems-tailwind",
-      "readTime": {
-        "en": "7 min read",
-        "pt": "7 min de leitura",
-        "fr": "7 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nScaling product teams without a cohesive design system inevitably leads to duplicate components, inconsistent user experiences, and crippling UI regressions. Building a resilient design system requires balancing flexible design tokens with strict accessibility standards.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Token-Driven Architecture with Tailwind CSS</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nInstead of hardcoding colors, borders, and typography throughout individual components, we establish a centralized semantic token hierarchy in our Tailwind configuration. Themes, high-contrast dark modes, and corporate rebranding can be executed by adjusting theme tokens without modifying component logic.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Headless Primitives for Bulletproof Accessibility</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nReinventing keyboard navigation, ARIA focus rings, and screen-reader announcements from scratch is error-prone. By combining unstyled headless primitives (such as Radix UI or Headless UI) with custom Tailwind classes, our team achieved full WCAG 2.1 compliance while maintaining complete creative control over branding and visual aesthetics.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEscalar times de produto sem um design system coeso inevitavelmente gera componentes duplicados, experiências inconsistentes e regressões visuais. Construir um design system resiliente exige equilibrar tokens flexíveis com rigorosos padrões de acessibilidade.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Arquitetura Orientada a Tokens com Tailwind CSS</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEm vez de espalhar cores, bordas e tipografia fixas nos componentes, estabelecemos uma hierarquia semântica centralizada na configuração do Tailwind. Temas escuros de alto contraste e rebrandings corporativos podem ser aplicados ajustando tokens sem alterar a lógica dos componentes.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Primitivas Headless para Acessibilidade Sólida</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nReinventar navegação por teclado, foco ARIA e anúncios de leitores de tela do zero é propenso a falhas. Combinando primitivas headless sem estilo (como Radix UI ou Headless UI) com classes Tailwind personalizadas, atingimos conformidade total com a WCAG 2.1 preservando total liberdade visual.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nFaire grandir des équipes produit sans design system cohérent conduit inévitablement à des composants dupliqués, des interfaces hétérogènes et des régressions visuelles. Bâtir un design system résilient demande d'allier souplesse des tokens et exigence d'accessibilité.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Architecture Pilotée par Tokens avec Tailwind CSS</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAu lieu de figer couleurs et typographies dans chaque composant, nous définissons une hiérarchie sémantique centralisée dans Tailwind. Modes sombres à contraste élevé et déclinaisons de marque s'appliquent en ajustant les tokens sans toucher à la logique métier.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Primitives Headless pour une Accessibilité Irréprochable</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRéécrire la navigation clavier, la gestion du focus ARIA et les annonces vocales depuis zéro est source d'erreurs. En associant des primitives headless (Radix UI, Headless UI) à Tailwind CSS, nous avons atteint la conformité WCAG 2.1 tout en gardant une maîtrise esthétique complète.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 8,
-      "title": {
-        "en": "Micro-Frontend Architectures: Lessons Learned from Enterprise Consultancies",
-        "pt": "Arquiteturas Micro-Frontend: Lições Aprendidas em Consultorias Corporativas",
-        "fr": "Architectures Micro-Frontend : Retours d'Expérience en Conseil d'Entreprise"
-      },
-      "excerpt": {
-        "en": "Evaluating when to adopt micro-frontends versus modular monoliths, overcoming deployment matrix challenges, and managing shared state efficiently across isolated runtimes.",
-        "pt": "Avaliando quando adotar micro-frontends versus monólitos modulares, superando desafios de matriz de implantação e gerenciando estado compartilhado entre runtimes isolados.",
-        "fr": "Évaluer quand adopter les micro-frontends face aux monolithes modulaires, maîtriser les déploiements indépendants et gérer l'état partagé entre runtimes isolés."
-      },
+      "slug": "micro-frontend-architectures",
+      "title": "articles.posts.micro-frontend-architectures.title",
+      "excerpt": "articles.posts.micro-frontend-architectures.excerpt",
+      "content": "articles.posts.micro-frontend-architectures.content",
+      "readTime": "articles.posts.micro-frontend-architectures.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "16/06/2026",
       "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -338,37 +191,17 @@
         "React",
         ".NET"
       ],
-      "slug": "micro-frontend-architectures",
-      "readTime": {
-        "en": "10 min read",
-        "pt": "10 min de leitura",
-        "fr": "10 min de lecture"
-      },
-      "popular": true,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nMicro-frontends have emerged as the front-end counterpart to microservices, allowing independent cross-functional teams to build, test, and deploy features autonomously. However, micro-frontends introduce significant operational complexity that must be carefully evaluated against a well-structured modular monolith.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. When to Choose Micro-Frontends</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nMicro-frontends are an organizational scaling solution, not a technical performance enhancement. They shine when multiple large, autonomous engineering squads must deploy parts of a massive enterprise portal without blocking each other's release cycles.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Webpack Module Federation in Practice</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nModule Federation allows dynamic runtime sharing of common libraries (such as React, React-DOM, and shared UI design components) between host and remote containers, preventing the user from downloading multiple copies of the same dependencies.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nOs micro-frontends surgiram como o equivalente front-end dos microsserviços, permitindo que equipes multidisciplinares independentes construam, testem e publiquem funcionalidades com autonomia. No entanto, trazem complexidade operacional que deve ser ponderada frente a um monólito modular bem estruturado.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Quando Escolher Micro-Frontends</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nMicro-frontends são uma solução de escala organizacional, não uma otimização pura de performance técnica. Eles brilham quando múltiplas squads autônomas precisam publicar partes de um grande portal corporativo sem bloquear os ciclos de lançamento umas das outras.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Module Federation na Prática</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO Module Federation permite o compartilhamento dinâmico em tempo de execução de bibliotecas comuns (como React, React-DOM e componentes de UI) entre o host e os contêineres remotos, evitando que o usuário baixe múltiplas cópias das mesmas dependências.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes micro-frontends se sont imposés comme le pendant front-end des microservices, permettant à des équipes pluridisciplinaires de développer, tester et déployer leurs fonctionnalités en toute autonomie. Cette approche introduit toutefois une complexité opérationnelle qu'il faut comparer lucidement à un monolithe modulaire bien conçu.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Quand Choisir les Micro-Frontends</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes micro-frontends répondent avant tout à un enjeu d'organisation à grande échelle plutôt qu'à un gain de performance brute. Ils prennent tout leur sens lorsque plusieurs équipes autonomes font évoluer un vaste portail métier sans bloquer mutuellement leurs mises en production.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Module Federation en Pratique</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nModule Federation permet de partager dynamiquement à l'exécution les bibliothèques communes (React, React-DOM, design system) entre l'hôte et les modules distants, évitant au navigateur de télécharger plusieurs fois les mêmes dépendances.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 9,
-      "title": {
-        "en": "Effective State Management in High-Complexity React Applications",
-        "pt": "Gerenciamento Eficiente de Estado em Aplicações React de Alta Complexidade",
-        "fr": "Gestion d'État Efficace dans les Applications React à Forte Complexité"
-      },
-      "excerpt": {
-        "en": "Comparing Redux Toolkit, TanStack Query, Zustand, and atomic state primitives to determine the optimal caching and data synchronization strategy for mission-critical web applications.",
-        "pt": "Comparando Redux Toolkit, TanStack Query, Zustand e primitivas atômicas para definir a estratégia ideal de cache e sincronização de dados em aplicações críticas.",
-        "fr": "Comparaison entre Redux Toolkit, TanStack Query, Zustand et les primitives atomiques afin de choisir la stratégie optimale de cache et synchronisation."
-      },
+      "slug": "effective-state-management-react",
+      "title": "articles.posts.effective-state-management-react.title",
+      "excerpt": "articles.posts.effective-state-management-react.excerpt",
+      "content": "articles.posts.effective-state-management-react.content",
+      "readTime": "articles.posts.effective-state-management-react.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "30/05/2026",
       "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -376,37 +209,17 @@
         "Architecture",
         "Performance"
       ],
-      "slug": "effective-state-management-react",
-      "readTime": {
-        "en": "8 min read",
-        "pt": "8 min de leitura",
-        "fr": "8 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nState management in React has undergone a profound evolution over the last several years. The era of dumping every server response, form draft, and modal toggle into a massive Redux store is officially behind us.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Golden Rule: Split Server State from Client State</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nOver 80% of what developers historically placed in Redux is actually <em>server cache</em>—data that is borrowed from an API and subject to invalidation. By delegating server state to specialized data-fetching libraries like TanStack Query, caching, background refetching, and pagination are handled automatically with zero boilerplate.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Lightweight Client State with Zustand</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nFor purely client-side state (such as drawer visibility, active navigation filters, and user layout preferences), Zustand provides an unopinionated, hook-based store with minuscule bundle footprint and lightning-fast selective re-rendering.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nO gerenciamento de estado no React passou por uma profunda evolução nos últimos anos. A era de despejar cada resposta da API, rascunho de formulário e controle de modal em uma store Redux gigante ficou oficialmente para trás.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. A Regra de Ouro: Separe Estado do Servidor do Estado do Cliente</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nMais de 80% do que historicamente era guardado no Redux é, na verdade, <em>cache de servidor</em> — dados emprestados de uma API sujeitos a invalidação. Ao delegar o estado remoto ao TanStack Query, cache, revalidação em segundo plano e paginação são resolvidos automaticamente sem código repetitivo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Estado de Cliente Leve com Zustand</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPara o estado puramente local da interface (visibilidade de gavetas, filtros ativos e preferências de layout), o Zustand oferece uma store baseada em hooks com pacote minúsculo e re-renderização seletiva ultrarrápida.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLa gestion d'état dans React a profondément évolué ces dernières années. L'époque où chaque réponse API, brouillon de formulaire et ouverture de modale atterrissait dans un store Redux monolithique est désormais révolue.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. La Règle d'Or : Séparer État Serveur et État Client</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPlus de 80 % des données autrefois stockées dans Redux relèvent en réalité du <em>cache serveur</em>, susceptible d'invalidation. En confiant cet état distant à TanStack Query, la mise en cache, le rafraîchissement en arrière-plan et la pagination sont gérés automatiquement sans code superflu.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. État Client Léger avec Zustand</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPour l'état purement client (tiroirs de navigation, filtres actifs, préférences d'affichage), Zustand propose un store minimaliste fondé sur les hooks offrant un poids plume et des rendus sélectifs ultra-rapides.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 10,
-      "title": {
-        "en": "Containerizing Full-Stack Applications with Docker and Kubernetes",
-        "pt": "Containerizando Aplicações Full-Stack com Docker e Kubernetes",
-        "fr": "Conteneuriser des Applications Full-Stack avec Docker et Kubernetes"
-      },
-      "excerpt": {
-        "en": "A practical blueprint for containerizing React, .NET and PHP workloads with multi-stage builds, minimal image footprints, automated health checks, and CI/CD pipelines.",
-        "pt": "Um guia prático para containerizar cargas de trabalho em React, .NET e PHP com builds multi-estágio, imagens enxutas, health checks automatizados e pipelines CI/CD.",
-        "fr": "Guide pratique pour conteneuriser des applications React, .NET et PHP avec builds multi-étapes, images minimalistes, sondes de santé et pipelines CI/CD."
-      },
+      "slug": "containerizing-fullstack-docker",
+      "title": "articles.posts.containerizing-fullstack-docker.title",
+      "excerpt": "articles.posts.containerizing-fullstack-docker.excerpt",
+      "content": "articles.posts.containerizing-fullstack-docker.content",
+      "readTime": "articles.posts.containerizing-fullstack-docker.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "14/05/2026",
       "image": "https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -415,37 +228,17 @@
         "Full-Stack",
         "Architecture"
       ],
-      "slug": "containerizing-fullstack-docker",
-      "readTime": {
-        "en": "6 min read",
-        "pt": "6 min de leitura",
-        "fr": "6 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\n\"It worked on my machine\" is an excuse that no enterprise software team can afford. Docker containerization creates deterministic, reproducible environments spanning local workstations, automated CI/CD runners, and production Kubernetes clusters.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Multi-Stage Builds for Minimalist Production Images</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA typical Node.js development container contains build tooling, devDependencies, and test runners that should never reach production. With multi-stage builds, we build our static Vite assets in a build stage, and copy only the compiled static bundle into an ultra-slim alpine Nginx runtime image measuring under 25MB.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Orchestrating Full-Stack Local Stacks</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUsing Docker Compose, developers can spin up the entire application topology—React SPA, .NET API, PostgreSQL database, Redis caching layer, and mock WordPress CMS—with a single terminal command: <code>docker compose up -d</code>.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\n\"Na minha máquina funciona\" é uma desculpa que nenhuma equipe de software corporativo pode aceitar. A containerização com Docker cria ambientes determinísticos e reproduzíveis desde estações locais até runners de CI/CD e clusters Kubernetes de produção.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Builds Multi-Estágio para Imagens Mínimas de Produção</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUm contêiner Node.js de desenvolvimento contém ferramentas de build, devDependencies e executores de teste que jamais devem ir para produção. Com builds multi-estágio, compilamos os ativos estáticos do Vite em um estágio de build e copiamos apenas o pacote final para uma imagem enxuta Nginx Alpine com menos de 25MB.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Orquestrando Stacks Locais Completas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nCom o Docker Compose, desenvolvedores sobem toda a topologia da aplicação — SPA React, API .NET, PostgreSQL, Redis e WordPress CMS — com um único comando no terminal: <code>docker compose up -d</code>.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\n« Ça marche sur ma machine » n'est plus acceptable dans une équipe d'ingénierie moderne. La conteneurisation Docker garantit des environnements déterministes et reproductibles, du poste développeur aux pipelines CI/CD jusqu'aux clusters Kubernetes de production.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Builds Multi-Étapes pour des Images de Production Légères</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUn conteneur Node.js de développement embarque compilateurs et dépendances de test qui n'ont rien à faire en production. Grâce aux builds multi-étapes, nous compilons le bundle Vite dans une étape dédiée puis copions uniquement les fichiers statiques vers une image Nginx Alpine de moins de 25 Mo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Orchestrer toute la Stack en Local</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAvec Docker Compose, toute la topologie — SPA React, API .NET, base PostgreSQL, cache Redis et WordPress CMS — démarre en une seule commande : <code>docker compose up -d</code>.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 11,
-      "title": {
-        "en": "Event-Driven Microservices with .NET and Message Brokers",
-        "pt": "Microsserviços Orientados a Eventos com .NET e Message Brokers",
-        "fr": "Microservices Orientés Événements avec .NET et Courtiers de Messages"
-      },
-      "excerpt": {
-        "en": "Designing decoupled distributed services using RabbitMQ and Azure Service Bus to achieve high resilience, fault tolerance, and eventual consistency under peak loads.",
-        "pt": "Projetando serviços distribuídos desacoplados com RabbitMQ e Azure Service Bus para alcançar alta resiliência, tolerância a falhas e consistência eventual sob picos de carga.",
-        "fr": "Conception de services distribués découplés avec RabbitMQ et Azure Service Bus pour garantir résilience, tolérance aux pannes et cohérence éventuelle."
-      },
+      "slug": "event-driven-microservices-dotnet",
+      "title": "articles.posts.event-driven-microservices-dotnet.title",
+      "excerpt": "articles.posts.event-driven-microservices-dotnet.excerpt",
+      "content": "articles.posts.event-driven-microservices-dotnet.content",
+      "readTime": "articles.posts.event-driven-microservices-dotnet.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "29/04/2026",
       "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -453,37 +246,17 @@
         "Architecture",
         "Full-Stack"
       ],
-      "slug": "event-driven-microservices-dotnet",
-      "readTime": {
-        "en": "8 min read",
-        "pt": "8 min de leitura",
-        "fr": "8 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nSynchronous HTTP REST calls between distributed microservices create tightly coupled systems vulnerable to cascading failures and network latency amplification. Transitioning to an event-driven architecture using <strong>.NET Core</strong> and asynchronous message brokers like RabbitMQ or Azure Service Bus transforms system resilience.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Outbox Pattern for Zero Message Loss</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA classic distributed systems dilemma occurs when a database commit succeeds, but publishing the corresponding message to the broker fails due to a network timeout. By implementing the Transactional Outbox pattern, events are written to an outbox table in the same ACID database transaction as the entity mutation, then dispatched reliably by an asynchronous background worker.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Idempotent Consumer Design</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDistributed message delivery is fundamentally \"at-least-once\". Designing consumers that track unique Message IDs ensures that duplicate event deliveries never trigger duplicated charges or redundant data writes.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nChamadas HTTP REST síncronas entre microsserviços distribuídos criam sistemas fortemente acoplados e vulneráveis a falhas em cascata. A transição para uma arquitetura orientada a eventos com <strong>.NET Core</strong> e mensageria assíncrona como RabbitMQ ou Azure Service Bus transforma a resiliência do sistema.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. O Padrão Outbox para Zero Perda de Mensagens</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUm dilema clássico em sistemas distribuídos ocorre quando o commit no banco tem sucesso, mas a publicação no broker falha por timeout de rede. Com o padrão Transactional Outbox, os eventos são gravados em uma tabela outbox na mesma transação ACID da entidade e despachados com segurança por um worker assíncrono.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Design de Consumidores Idempotentes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA entrega distribuída de mensagens é fundamentalmente \"pelo menos uma vez\". Projetar consumidores que registram IDs únicos de mensagem garante que entregas duplicadas nunca gerem cobranças ou gravações repetidas.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes appels HTTP REST synchrones entre microservices créent un couplage fort propice aux pannes en cascade. Passer à une architecture orientée événements avec <strong>.NET Core</strong> et des courtiers asynchrones comme RabbitMQ ou Azure Service Bus renforce radicalement la résilience.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Le Patron Outbox pour Zéro Perte de Message</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUn piège classique survient lorsqu'une transaction base de données réussit mais que l'envoi au courtier échoue sur coupure réseau. Avec le patron Transactional Outbox, l'événement est enregistré dans la même transaction ACID puis publié de manière fiable par un worker asynchrone.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Consommateurs Idempotents</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLa livraison distribuée étant de type « au moins une fois », le suivi des identifiants uniques de messages garantit qu'un doublon ne déclenchera jamais de double facturation ni d'écriture redondante.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 12,
-      "title": {
-        "en": "Automated Testing Strategies: Unit, Integration, and End-to-End",
-        "pt": "Estratégias de Testes Automatizados: Unitários, Integração e Ponta a Ponta",
-        "fr": "Stratégies de Tests Automatisés : Unitaires, Intégration et Bout-en-Bout"
-      },
-      "excerpt": {
-        "en": "Establishing the optimal testing pyramid in modern React applications using Vitest, Testing Library, and Playwright to guarantee stability without slowing down deployment velocity.",
-        "pt": "Estabelecendo a pirâmide ideal de testes em aplicações React modernas com Vitest, Testing Library e Playwright para garantir estabilidade sem frear o ritmo de deploy.",
-        "fr": "Bâtir la pyramide de tests optimale dans les applications React modernes avec Vitest, Testing Library et Playwright pour allier stabilité et vélocité."
-      },
+      "slug": "automated-testing-strategies",
+      "title": "articles.posts.automated-testing-strategies.title",
+      "excerpt": "articles.posts.automated-testing-strategies.excerpt",
+      "content": "articles.posts.automated-testing-strategies.content",
+      "readTime": "articles.posts.automated-testing-strategies.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "15/04/2026",
       "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -491,37 +264,17 @@
         "TypeScript",
         "Performance"
       ],
-      "slug": "automated-testing-strategies",
-      "readTime": {
-        "en": "7 min read",
-        "pt": "7 min de leitura",
-        "fr": "7 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAutomated testing is the ultimate foundation for sustainable engineering velocity. However, pursuing 100% test coverage indiscriminately often produces brittle test suites that slow down feature development instead of accelerating it.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Practical Testing Pyramid</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nWe structure our automated test suite into three pragmatic tiers:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Unit Tests (Vitest):</strong> High volume, sub-second execution testing utility calculations, data parsing, and business domain logic.</li>\n  <li><strong>Component Tests (React Testing Library):</strong> Testing user interactions from the user's perspective (accessible queries, form submissions) rather than internal state variables.</li>\n  <li><strong>End-to-End Tests (Playwright):</strong> Focused smoke and regression tests validating critical user journeys (login, checkout, article navigation) in real browser engines.</li>\n</ul>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nTestes automatizados são o alicerce definitivo para uma velocidade de engenharia sustentável. Contudo, buscar 100% de cobertura indiscriminadamente costuma gerar suítes frágeis que atrasam o desenvolvimento em vez de acelerá-lo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. A Pirâmide Prática de Testes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEstruturamos nossa suíte automatizada em três camadas pragmáticas:\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Testes Unitários (Vitest):</strong> Alto volume e execução em milissegundos validando cálculos utilitários, formatação de dados e regras de domínio.</li>\n  <li><strong>Testes de Componentes (React Testing Library):</strong> Validação das interações sob a ótica do usuário (queries acessíveis, envio de formulários) em vez de detalhes internos de implementação.</li>\n  <li><strong>Testes Ponta a Ponta (Playwright):</strong> Testes focados de regressão validando jornadas críticas (login, checkout, navegação de artigos) em navegadores reais.</li>\n</ul>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes tests automatisés constituent le socle d'une vélocité logicielle durable. Toutefois, viser aveuglément 100 % de couverture produit souvent des tests fragiles qui ralentissent les livraisons au lieu de les sécuriser.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. La Pyramide de Tests Pragmatique</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNous structurons notre suite automatisée autour de trois niveaux complémentaires :\n</p>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Tests Unitaires (Vitest) :</strong> Exécution ultra-rapide couvrant les fonctions utilitaires, le parsing de données et les règles métier pures.</li>\n  <li><strong>Tests de Composants (React Testing Library) :</strong> Vérification des interactions du point de vue de l'utilisateur (sélecteurs accessibles, formulaires) plutôt que des états internes.</li>\n  <li><strong>Tests Bout-en-Bout (Playwright) :</strong> Scénarios ciblés validant les parcours critiques (connexion, paiement, lecture d'articles) dans de vrais moteurs de rendu.</li>\n</ul>"
-      }
+      "popular": false
     },
     {
       "id": 13,
-      "title": {
-        "en": "Zero-Downtime Database Migrations in High-Traffic Systems",
-        "pt": "Migrações de Banco de Dados com Zero Downtime em Sistemas de Alto Tráfego",
-        "fr": "Migrations de Bases de Données Sans Interruption sur Systèmes à Fort Trafic"
-      },
-      "excerpt": {
-        "en": "Step-by-step methodology for executing schema changes, data backfills, and rollback plans on PostgreSQL and SQL Server without service interruption or table locking.",
-        "pt": "Metodologia passo a passo para executar alterações de schema, backfills de dados e planos de rollback no PostgreSQL e SQL Server sem interrupção ou bloqueio de tabelas.",
-        "fr": "Méthodologie étape par étape pour exécuter des changements de schéma, rattrapages de données et plans de retour arrière sur PostgreSQL et SQL Server sans coupure."
-      },
+      "slug": "zero-downtime-database-migrations",
+      "title": "articles.posts.zero-downtime-database-migrations.title",
+      "excerpt": "articles.posts.zero-downtime-database-migrations.excerpt",
+      "content": "articles.posts.zero-downtime-database-migrations.content",
+      "readTime": "articles.posts.zero-downtime-database-migrations.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "31/03/2026",
       "image": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -529,37 +282,17 @@
         "Architecture",
         "Full-Stack"
       ],
-      "slug": "zero-downtime-database-migrations",
-      "readTime": {
-        "en": "9 min read",
-        "pt": "9 min de leitura",
-        "fr": "9 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nFor high-traffic enterprise platforms, maintenance windows and scheduled downtimes are unacceptable. Executing database schema modifications while handling active user writes requires disciplined engineering patterns.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Expand/Contract (Parallel Run) Pattern</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNever rename or delete a column in a single migration step! Instead, follow the phased Expand/Contract lifecycle:\n</p>\n<ol class=\"list-decimal list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Expand:</strong> Add the new column or table without removing the old structure.</li>\n  <li><strong>Dual-Write:</strong> Update application code to write to both old and new columns.</li>\n  <li><strong>Backfill:</strong> Run asynchronous batch scripts to migrate historical rows without locking tables.</li>\n  <li><strong>Read Cutover:</strong> Switch application reads to the new column.</li>\n  <li><strong>Contract:</strong> Deprecate and safely drop the old column once verified in production.</li>\n</ol>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEm plataformas corporativas de alto tráfego, janelas de manutenção e indisponibilidades programadas são inaceitáveis. Executar mudanças de schema enquanto o banco processa escritas ativas exige padrões disciplinados de engenharia.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. O Padrão Expand/Contract (Execução Paralela)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nJamais renomeie ou exclua uma coluna em um único passo! Siga o ciclo faseado Expand/Contract:\n</p>\n<ol class=\"list-decimal list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Expandir:</strong> Adicione a nova coluna ou tabela sem remover a estrutura antiga.</li>\n  <li><strong>Escrita Dupla:</strong> Atualize a aplicação para gravar simultaneamente nas colunas antiga e nova.</li>\n  <li><strong>Backfill:</strong> Execute lotes assíncronos para migrar registros históricos sem bloquear tabelas.</li>\n  <li><strong>Virada de Leitura:</strong> Direcione as leituras da aplicação para a nova coluna.</li>\n  <li><strong>Contrair:</strong> Descontinue e remova com segurança a coluna antiga após validação em produção.</li>\n</ol>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nSur les plateformes d'entreprise à fort trafic, les fenêtres de maintenance et coupures programmées ne sont plus tolérées. Modifier un schéma relationnel tout en absorbant des écritures continues exige une méthodologie rigoureuse.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Le Patron Expand/Contract</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nNe renommez ni ne supprimez jamais une colonne en une seule migration ! Suivez le cycle progressif Expand/Contract :\n</p>\n<ol class=\"list-decimal list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Expansion :</strong> Ajoutez la nouvelle colonne ou table sans supprimer l'ancienne structure.</li>\n  <li><strong>Double Écriture :</strong> Mettez à jour le code applicatif pour écrire dans l'ancienne et la nouvelle colonne.</li>\n  <li><strong>Rattrapage (Backfill) :</strong> Migrez l'historique par lots asynchrones sans verrouiller les tables.</li>\n  <li><strong>Bascule de Lecture :</strong> Orientez les lectures applicatives vers la nouvelle colonne.</li>\n  <li><strong>Contraction :</strong> Supprimez sereinement l'ancienne colonne une fois la stabilité confirmée en production.</li>\n</ol>"
-      }
+      "popular": false
     },
     {
       "id": 14,
-      "title": {
-        "en": "Securing Modern Web Applications: From OWASP Top 10 to JWT Hygiene",
-        "pt": "Protegendo Aplicações Web Modernas: Do OWASP Top 10 à Higiene de JWT",
-        "fr": "Sécuriser les Applications Web Modernes : De l'OWASP Top 10 à l'Hygiène JWT"
-      },
-      "excerpt": {
-        "en": "Defensive coding practices, CORS hardening, Content Security Policies (CSP), and secure token handling across single-page applications and distributed API gateways.",
-        "pt": "Práticas de codificação defensiva, endurecimento de CORS, Content Security Policies (CSP) e manipulação segura de tokens em SPAs e API Gateways distribuídos.",
-        "fr": "Pratiques de code défensif, durcissement CORS, politiques CSP et gestion sécurisée des jetons entre applications monopages et passerelles API distribuées."
-      },
+      "slug": "securing-modern-web-applications",
+      "title": "articles.posts.securing-modern-web-applications.title",
+      "excerpt": "articles.posts.securing-modern-web-applications.excerpt",
+      "content": "articles.posts.securing-modern-web-applications.content",
+      "readTime": "articles.posts.securing-modern-web-applications.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "18/03/2026",
       "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -567,37 +300,17 @@
         ".NET",
         "Architecture"
       ],
-      "slug": "securing-modern-web-applications",
-      "readTime": {
-        "en": "7 min read",
-        "pt": "7 min de leitura",
-        "fr": "7 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nSecurity is not an afterthought or a compliance checkbox—it is a continuous engineering practice. As modern web architectures shift more logic to client-side single-page applications, securing the boundary between browser and backend services is essential.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. The Dangers of Storing JWTs in LocalStorage</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nStoring sensitive authentication tokens in <code>localStorage</code> leaves them vulnerable to extraction via any Cross-Site Scripting (XSS) vulnerability or compromised third-party npm dependency. Best practice dictates storing session tokens in <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code> cookies that are inaccessible to JavaScript execution.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Enforcing Strict Content Security Policies (CSP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA properly configured Content Security Policy header prevents unauthorized script execution, malicious inline injections, and clickjacking attacks, providing robust defense-in-depth across all modern browsers.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nSegurança não é um item de última hora — é uma prática contínua de engenharia. À medida que arquiteturas web modernas levam mais lógica para aplicações single-page no navegador, blindar a fronteira entre cliente e serviços de back-end torna-se essencial.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Os Riscos de Armazenar JWTs no LocalStorage</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nGuardar tokens sensíveis de autenticação no <code>localStorage</code> os deixa vulneráveis à extração por qualquer falha de Cross-Site Scripting (XSS) ou dependência comprometida. A boa prática determina o uso de cookies <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite=Strict</code>, inacessíveis via JavaScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Políticas Estritas de Segurança de Conteúdo (CSP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUm cabeçalho Content Security Policy bem configurado impede execução de scripts não autorizados, injeções inline maliciosas e ataques de clickjacking, fornecendo defesa em profundidade em todos os navegadores modernos.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLa sécurité n'est ni une réflexion tardive ni une simple case réglementaire : c'est une discipline d'ingénierie continue. Alors que les SPA déplacent davantage de logique côté navigateur, sécuriser la frontière entre client et API devient primordial.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Les Dangers du Stockage des JWT dans LocalStorage</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConserver des jetons d'authentification dans <code>localStorage</code> les expose à la moindre faille XSS ou dépendance tierce compromise. Les bonnes pratiques recommandent des cookies <code>HttpOnly</code>, <code>Secure</code> et <code>SameSite=Strict</code>, inaccessibles au JavaScript client.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Politiques Strictes de Sécurité du Contenu (CSP)</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUn en-tête Content Security Policy rigoureux bloque l'exécution de scripts non autorisés, les injections inline malveillantes et le détournement de clic, assurant une défense en profondeur sur tous les navigateurs modernes.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 15,
-      "title": {
-        "en": "Modernizing Legacy PHP 7.x to PHP 8.3: Performance & Type Safety",
-        "pt": "Modernizando PHP 7.x Legado para PHP 8.3: Performance & Segurança de Tipos",
-        "fr": "Moderniser PHP 7.x vers PHP 8.3 : Performances & Sûreté du Typage"
-      },
-      "excerpt": {
-        "en": "How adopting typed properties, attributes, enums, and JIT compilation can breathe new life into older enterprise web services with measurable CPU and memory savings.",
-        "pt": "Como adotar propriedades tipadas, atributos, enums e compilação JIT pode renovar serviços corporativos legados com ganhos reais de CPU e memória.",
-        "fr": "Comment l'adoption des propriétés typées, attributs, énumérations et du compilateur JIT redonne vie aux services web historiques avec des gains mesurables."
-      },
+      "slug": "modernizing-legacy-php",
+      "title": "articles.posts.modernizing-legacy-php.title",
+      "excerpt": "articles.posts.modernizing-legacy-php.excerpt",
+      "content": "articles.posts.modernizing-legacy-php.content",
+      "readTime": "articles.posts.modernizing-legacy-php.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "04/03/2026",
       "image": "https://images.unsplash.com/photo-1599507593499-a3f7f7d9a2cc?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -605,37 +318,17 @@
         "Performance",
         "Full-Stack"
       ],
-      "slug": "modernizing-legacy-php",
-      "readTime": {
-        "en": "6 min read",
-        "pt": "6 min de leitura",
-        "fr": "6 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEnterprise legacy applications often linger on older PHP versions due to fear of breaking changes. However, modern PHP 8.3 is a radically different language than PHP 7.x, boasting strong typing, modern syntax enhancements, and remarkable performance boosts thanks to the Just-In-Time (JIT) compiler.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Modern Ergonomics: Typed Properties and Readonly Classes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConstructor property promotion, typed class constants, enums, and <code>readonly</code> classes eliminate hundreds of lines of boilerplate getters and setters while providing compile-time type guarantees that rival C# and TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Automated Upgrades with Rector</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUpgrading thousands of legacy files manually is slow and error-prone. By configuring Rector AST automation, our teams automated 90% of syntax modernizations, allowing engineers to focus on architectural optimization and end-to-end verification.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAplicações corporativas legadas costumam permanecer em versões antigas do PHP por receio de quebras de compatibilidade. Porém, o PHP 8.3 moderno é uma linguagem radicalmente evoluída em relação ao PHP 7.x, trazendo tipagem forte, sintaxe expressiva e saltos expressivos de performance com o compilador Just-In-Time (JIT).\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ergonomia Moderna: Propriedades Tipadas e Classes Readonly</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPromoção de propriedades no construtor, constantes tipadas, enums e classes <code>readonly</code> eliminam centenas de linhas de getters e setters repetitivos enquanto entregam garantias de tipos comparáveis a C# e TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Atualizações Automatizadas com Rector</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAtualizar milhares de arquivos manualmente é lento e sujeito a erros. Configurando automação de AST com o Rector, nossas equipes automatizaram 90% das modernizações sintáticas, permitindo focar em otimização arquitetural e validação ponta a ponta.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes applications d'entreprise restent souvent figées sur d'anciennes versions de PHP par crainte des régressions. Pourtant, PHP 8.3 n'a plus rien à envier aux langages fortement typés modernes, offrant une syntaxe expressive et d'importants gains de performances grâce au compilateur JIT.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ergonomie Moderne : Propriétés Typées et Classes Readonly</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLa promotion de propriétés dans le constructeur, les énumérations natives et les classes <code>readonly</code> suppriment des centaines de lignes d'accesseurs répétitifs tout en apportant des garanties de typage proches de C# et TypeScript.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Mises à Niveau Automatisées avec Rector</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nMigrer manuellement des milliers de fichiers est lent et risqué. Grâce aux transformations AST de Rector, nos équipes ont automatisé 90 % des modernisations syntaxiques pour se concentrer sur l'architecture et les tests.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 16,
-      "title": {
-        "en": "GraphQL vs REST in Enterprise APIs: A Pragmatic Comparison",
-        "pt": "GraphQL vs REST em APIs Corporativas: Uma Comparação Pragmática",
-        "fr": "GraphQL vs REST dans les API d'Entreprise : Comparaison Pragmatique"
-      },
-      "excerpt": {
-        "en": "Analyzing payload overhead, schema governance, caching strategies, and developer ergonomics when exposing data to multi-platform frontend clients.",
-        "pt": "Analisando sobrecarga de payload, governança de schema, estratégias de cache e ergonomia de desenvolvimento ao expor dados para múltiplos clientes front-end.",
-        "fr": "Analyse du volume des charges utiles, de la gouvernance de schéma, du cache HTTP et de l'ergonomie développeur pour des clients front-end multi-plateformes."
-      },
+      "slug": "graphql-vs-rest-enterprise",
+      "title": "articles.posts.graphql-vs-rest-enterprise.title",
+      "excerpt": "articles.posts.graphql-vs-rest-enterprise.excerpt",
+      "content": "articles.posts.graphql-vs-rest-enterprise.content",
+      "readTime": "articles.posts.graphql-vs-rest-enterprise.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "20/02/2026",
       "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -643,37 +336,17 @@
         ".NET",
         "Architecture"
       ],
-      "slug": "graphql-vs-rest-enterprise",
-      "readTime": {
-        "en": "8 min read",
-        "pt": "8 min de leitura",
-        "fr": "8 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nThe debate between GraphQL and REST APIs is often treated as dogmatic. In reality, both architectural paradigms possess distinct strengths and trade-offs that make them suitable for different enterprise requirements.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. GraphQL Strengths: Precise Data Fetching</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nGraphQL excels in complex frontend ecosystems where client devices (mobile apps, smart TVs, desktop web) have wildly divergent payload constraints. Clients request strictly the fields they require, eliminating over-fetching and consolidating multiple round-trips into a single query.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. REST Strengths: Universal Caching and Simplicity</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nREST APIs leverage standard HTTP status codes, verbs, and edge CDN caching effortlessly. When handling high-read public data that rarely changes, caching REST responses at Cloudflare or Fastly edges delivers near-zero latency that GraphQL POST requests cannot match without specialized tooling.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nO debate entre GraphQL e APIs REST muitas vezes é tratado de forma dogmática. Na prática, ambos os paradigmas possuem pontos fortes e compensações distintas que os tornam ideais para diferentes cenários corporativos.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Forças do GraphQL: Busca Precisa de Dados</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO GraphQL se destaca em ecossistemas front-end complexos onde diferentes clientes (apps móveis, smart TVs, web desktop) têm restrições distintas de rede. Os clientes requisitam estritamente os campos necessários, eliminando over-fetching e múltiplas viagens de rede.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Forças do REST: Cache Universal e Simplicidade</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAPIs REST aproveitam códigos de status HTTP padrão e cache em CDNs de borda sem esforço. Para dados públicos de leitura intensa, fazer cache de respostas REST na borda do Cloudflare ou Fastly entrega latência próxima de zero sem exigir ferramentas especializadas.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nL'opposition entre GraphQL et REST relève trop souvent du dogme. En réalité, chaque paradigme possède des atouts propres qui répondent à des contraintes d'entreprise bien distinctes.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Forces de GraphQL : Requêtage Sur Mesure</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nGraphQL excelle lorsque plusieurs clients (applications mobiles, téléviseurs connectés, web desktop) présentent des besoins de données très différents. Chaque client demande uniquement les champs requis, éliminant le sur-chargement et les allers-retours multiples.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Forces de REST : Cache HTTP Universel et Simplicité</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes API REST exploitent nativement les verbes HTTP et la mise en cache CDN périphérique. Sur des données publiques à forte lecture, servir des réponses REST depuis Cloudflare ou Fastly procure une latence quasi nulle sans outillage complexe.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 17,
-      "title": {
-        "en": "Clean Code and Domain-Driven Design in Enterprise Software",
-        "pt": "Clean Code e Domain-Driven Design em Software Corporativo",
-        "fr": "Clean Code et Domain-Driven Design dans les Logiciels d'Entreprise"
-      },
-      "excerpt": {
-        "en": "Structuring bounded contexts, aggregates, and value objects to isolate core domain logic from UI and infrastructure concerns for long-term codebase maintainability.",
-        "pt": "Estruturando contextos delimitados, agregados e objetos de valor para isolar regras centrais de negócio das preocupações de UI e infraestrutura.",
-        "fr": "Structurer les contextes bornés, agrégats et objets-valeurs afin d'isoler la logique métier cœur des détails d'interface et d'infrastructure."
-      },
+      "slug": "clean-code-domain-driven-design",
+      "title": "articles.posts.clean-code-domain-driven-design.title",
+      "excerpt": "articles.posts.clean-code-domain-driven-design.excerpt",
+      "content": "articles.posts.clean-code-domain-driven-design.content",
+      "readTime": "articles.posts.clean-code-domain-driven-design.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "08/02/2026",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -681,37 +354,17 @@
         ".NET",
         "Full-Stack"
       ],
-      "slug": "clean-code-domain-driven-design",
-      "readTime": {
-        "en": "10 min read",
-        "pt": "10 min de leitura",
-        "fr": "10 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAs software systems expand in scope and team size, architectural entropy inevitably sets in unless clear boundaries are established. Domain-Driven Design (DDD) provides the strategic and tactical blueprint for keeping software maintainable over years of continuous evolution.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ubiquitous Language & Bounded Contexts</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nThe heart of DDD is establishing a shared vocabulary between technical teams and business domain experts. In an e-commerce system, a \"Customer\" in the marketing context has fundamentally different attributes and lifecycle rules than a \"Customer\" in the warehouse logistics context. Isolating them into distinct Bounded Contexts prevents bloated god-objects.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Encapsulating Business Invariants with Value Objects</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPrimitive obsession—representing money as raw decimals or emails as bare strings—is a common anti-pattern. Value Objects encapsulate validation rules and domain operations immutably, ensuring invalid entities cannot exist in your application domain.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConforme sistemas crescem em escopo e tamanho de equipe, a entropia arquitetural inevitavelmente se instala caso fronteiras claras não sejam estabelecidas. O Domain-Driven Design (DDD) oferece o mapa estratégico e tático para manter o software sustentável ao longo de anos de evolução contínua.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Linguagem Ubíqua &amp; Contextos Delimitados</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO coração do DDD é estabelecer um vocabulário compartilhado entre times técnicos e especialistas de negócio. Em um e-commerce, um \"Cliente\" no contexto de marketing possui atributos e regras muito diferentes de um \"Cliente\" na logística de armazém. Isolá-los em Bounded Contexts distintos evita classes gigantescas e acopladas.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Encapsulando Invariantes com Value Objects</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA obsessão por tipos primitivos — representar valores monetários como decimais soltos ou e-mails como strings cruas — é um antipadrão comum. Value Objects encapsulam regras de validação de forma imutável, impedindo que entidades inválidas existam no domínio.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nÀ mesure que les systèmes gagnent en périmètre et en taille d'équipe, l'entropie architecturale s'installe si des frontières nettes ne sont pas posées. Le Domain-Driven Design (DDD) fournit le cadre stratégique et tactique garantissant la maintenabilité sur le long terme.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Langage Ubiquitaire &amp; Contextes Bornés</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLe cœur du DDD consiste à bâtir un vocabulaire partagé entre ingénieurs et experts métier. En e-commerce, un « Client » vu par le marketing diffère profondément d'un « Client » vu par la logistique d'entrepôt. Les isoler dans des contextes bornés distincts évite les objets omnipotents ingérables.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Encapsuler les Invariants avec les Value Objects</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nL'obsession des types primitifs — manipuler des montants sous forme de nombres bruts ou des e-mails en simples chaînes — est un anti-patron fréquent. Les Value Objects encapsulent immuablement les règles de validation afin qu'aucun état invalide ne puisse exister dans le domaine.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 18,
-      "title": {
-        "en": "Building Accessible (a11y) Interfaces Without Sacrificing Visual Aesthetics",
-        "pt": "Construindo Interfaces Acessíveis (a11y) sem Sacrificar a Estética Visual",
-        "fr": "Concevoir des Interfaces Accessibles (a11y) Sans Sacrifier l'Esthétique"
-      },
-      "excerpt": {
-        "en": "Practical techniques for screen-reader navigation, ARIA live regions, keyboard traps, and high-contrast color systems in polished commercial web products.",
-        "pt": "Técnicas práticas de navegação por leitor de tela, regiões ARIA live, armadilhas de foco e sistemas de cores de alto contraste em produtos digitais modernos.",
-        "fr": "Techniques concrètes pour lecteurs d'écran, régions ARIA live, gestion du focus clavier et contrastes élevés au sein de produits web soignés."
-      },
+      "slug": "building-accessible-interfaces",
+      "title": "articles.posts.building-accessible-interfaces.title",
+      "excerpt": "articles.posts.building-accessible-interfaces.excerpt",
+      "content": "articles.posts.building-accessible-interfaces.content",
+      "readTime": "articles.posts.building-accessible-interfaces.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "25/01/2026",
       "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -719,37 +372,17 @@
         "Performance",
         "AI-assisted Development"
       ],
-      "slug": "building-accessible-interfaces",
-      "readTime": {
-        "en": "5 min read",
-        "pt": "5 min de leitura",
-        "fr": "5 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAccessibility (a11y) is frequently misunderstood as a compromise that limits creative visual design. In truth, accessible applications are fundamentally better engineered, more intuitive, and provide a superior experience for all users regardless of their abilities or input devices.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Semantic HTML over ARIA Attributes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nThe first rule of ARIA is: <em>don't use ARIA if a native HTML element already exists</em>. A native <code>&lt;button&gt;</code> element automatically provides keyboard focusability, Enter and Space activation, and screen-reader announcements that would require dozens of lines of error-prone JavaScript to replicate on a <code>&lt;div&gt;</code>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Flawless Keyboard Navigation and Focus Trapping</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUsers navigating via keyboard or switch controls rely on visible, high-contrast focus indicators. When opening dialogs or mobile navigation drawers, properly trapping focus prevents the user from accidentally tabbing into obscured background elements.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nA acessibilidade (a11y) é frequentemente mal compreendida como uma concessão que limita o design visual criativo. Na verdade, aplicações acessíveis possuem engenharia superior, são mais intuitivas e proporcionam uma experiência melhor para todos os usuários, independentemente do dispositivo de entrada.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. HTML Semântico Acima de Atributos ARIA</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA primeira regra do ARIA é: <em>não use ARIA se já existir um elemento HTML nativo adequado</em>. Um elemento <code>&lt;button&gt;</code> nativo oferece foco por teclado, ativação por Enter/Espaço e anúncios para leitores de tela que exigiriam dezenas de linhas de JavaScript em uma <code>&lt;div&gt;</code>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Navegação por Teclado e Retenção de Foco</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUsuários que navegam por teclado dependem de indicadores de foco visíveis e de alto contraste. Ao abrir modais ou menus móveis, reter corretamente o foco impede que o usuário tabule acidentalmente para elementos ocultos ao fundo.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nL'accessibilité (a11y) est trop souvent perçue à tort comme une contrainte bridant la créativité visuelle. En réalité, une interface accessible est mieux architecturée, plus intuitive et plus agréable pour l'ensemble des utilisateurs.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Le HTML Sémantique Avant les Attributs ARIA</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLa première règle d'ARIA est simple : <em>n'utilisez pas ARIA lorsqu'un élément HTML natif existe déjà</em>. Un véritable <code>&lt;button&gt;</code> gère nativement le focus clavier, l'activation par Entrée/Espace et la restitution vocale qu'il serait fastidieux et risqué de recréer sur une <code>&lt;div&gt;</code>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Navigation Clavier Fluide et Piège de Focus</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes utilisateurs naviguant au clavier s'appuient sur des anneaux de focus nets et contrastés. Lors de l'ouverture d'une modale ou d'un menu mobile, confiner proprement le focus évite toute tabulation accidentelle vers l'arrière-plan.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 19,
-      "title": {
-        "en": "CI/CD Pipeline Mastery with GitHub Actions and Automated Releases",
-        "pt": "Domínio de Pipelines CI/CD com GitHub Actions e Releases Automatizadas",
-        "fr": "Maîtriser les Pipelines CI/CD avec GitHub Actions et Releases Automatisées"
-      },
-      "excerpt": {
-        "en": "Creating robust continuous delivery pipelines with automated linting, security scanning, semantic versioning, and canary deployments to staging environments.",
-        "pt": "Criando pipelines robustos de entrega contínua com linting automatizado, varredura de segurança, versionamento semântico e deploys canário em homologação.",
-        "fr": "Mise en place de pipelines de livraison continue robustes intégrant linting, analyse de sécurité, versionnement sémantique et déploiements progressifs."
-      },
+      "slug": "cicd-pipeline-mastery-github-actions",
+      "title": "articles.posts.cicd-pipeline-mastery-github-actions.title",
+      "excerpt": "articles.posts.cicd-pipeline-mastery-github-actions.excerpt",
+      "content": "articles.posts.cicd-pipeline-mastery-github-actions.content",
+      "readTime": "articles.posts.cicd-pipeline-mastery-github-actions.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "12/01/2026",
       "image": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -757,37 +390,17 @@
         "Architecture",
         "AI-assisted Development"
       ],
-      "slug": "cicd-pipeline-mastery-github-actions",
-      "readTime": {
-        "en": "7 min read",
-        "pt": "7 min de leitura",
-        "fr": "7 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nHigh-performing software engineering teams deliver code to production multiple times a day with confidence. Building a world-class Continuous Integration and Continuous Deployment (CI/CD) pipeline using GitHub Actions is one of the highest-ROI investments a technical organization can make.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Matrix Workflows and Dependency Caching</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nBy leveraging parallel job matrices and aggressive caching of npm and NuGet dependencies, CI pipeline runtimes can be reduced from 15 minutes down to under 2 minutes, providing rapid feedback to developers on every pull request.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Automated Semantic Releases</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAdopting conventional commit messages enables tools like Semantic Release to automate changelog generation, package version bumping, and production Docker container tagging without manual intervention.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEquipes de engenharia de alta performance entregam código em produção várias vezes ao dia com confiança. Construir um pipeline de Integração e Entrega Contínua (CI/CD) de excelência com GitHub Actions é um dos investimentos de maior retorno para uma organização técnica.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Workflows em Matriz e Cache de Dependências</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUtilizando matrizes paralelas de jobs e cache agressivo de dependências npm e NuGet, o tempo de execução da pipeline cai de 15 minutos para menos de 2 minutos, oferecendo feedback rápido em cada pull request.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Releases Semânticas Automatizadas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAdotar commits convencionais permite que ferramentas como Semantic Release automatizem geração de changelogs, atualização de versão e publicação de imagens Docker sem intervenção manual.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLes équipes logicielles les plus performantes livrent en production plusieurs fois par jour en toute sérénité. Bâtir un pipeline CI/CD solide avec GitHub Actions figure parmi les investissements les plus rentables d'une organisation technique.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Workflows Matriciels et Cache de Dépendances</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEn combinant l'exécution parallèle par matrice et la mise en cache des dépendances npm et NuGet, la durée des pipelines passe de 15 minutes à moins de 2 minutes, offrant un retour immédiat sur chaque pull request.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Versions Sémantiques Automatisées</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nL'adoption des Conventional Commits permet à des outils comme Semantic Release d'automatiser les notes de version, l'incrémentation sémantique et le marquage des images Docker sans action manuelle.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 20,
-      "title": {
-        "en": "Next-Gen Frontend Tooling: The Evolution from Webpack to Vite and Turbopack",
-        "pt": "Ferramentas Front-End de Nova Geração: A Evolução do Webpack ao Vite e Turbopack",
-        "fr": "Outillage Front-End Nouvelle Génération : De Webpack à Vite et Turbopack"
-      },
-      "excerpt": {
-        "en": "Understanding native ESM, esbuild, and Rollup internals to dramatically cut hot-module replacement and bundle times for large-scale enterprise development teams.",
-        "pt": "Compreendendo ESM nativo, esbuild e os bastidores do Rollup para cortar drasticamente tempos de HMR e empacotamento em grandes equipes corporativas.",
-        "fr": "Comprendre les modules ES natifs, esbuild et Rollup pour réduire drastiquement les temps de rechargement à chaud et de build des grandes équipes."
-      },
+      "slug": "next-gen-frontend-tooling-vite",
+      "title": "articles.posts.next-gen-frontend-tooling-vite.title",
+      "excerpt": "articles.posts.next-gen-frontend-tooling-vite.excerpt",
+      "content": "articles.posts.next-gen-frontend-tooling-vite.content",
+      "readTime": "articles.posts.next-gen-frontend-tooling-vite.readTime",
+      "category": "articles.badge",
+      "author": "general.name",
       "date": "02/01/2026",
       "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -795,24 +408,7 @@
         "Performance",
         "Full-Stack"
       ],
-      "slug": "next-gen-frontend-tooling-vite",
-      "readTime": {
-        "en": "6 min read",
-        "pt": "6 min de leitura",
-        "fr": "6 min de lecture"
-      },
-      "popular": false,
-      "category": {
-        "en": "Articles",
-        "pt": "Artigos",
-        "fr": "Articles"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nFor almost a decade, Webpack was the indisputable king of frontend bundling. But as codebases ballooned to thousands of modules, developer startup and hot-module replacement (HMR) times slowed to a crawl. The arrival of Vite and modern ES-module build tools marks a permanent paradigm shift.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Native ESM in Local Development</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUnlike Webpack which must bundle your entire application before starting the dev server, Vite serves source code over native ES Modules directly to the browser. Source code transformation happens on-demand per requested file, resulting in near-instantaneous server startup regardless of project scale.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. The Future: Rolldown and Rust-Powered Tooling</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nThe front-end ecosystem continues to push performance boundaries with Rust-powered toolchains like Rolldown and Turbopack, unifying the development and production bundlers into a single lightning-fast architecture.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nPor quase uma década, o Webpack foi o rei indiscutível do empacotamento front-end. Porém, à medida que bases de código cresceram para milhares de módulos, a inicialização local e o Hot Module Replacement (HMR) tornaram-se lentos. A chegada do Vite e das ferramentas baseadas em ES Modules nativos marca uma mudança definitiva de paradigma.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. ESM Nativo no Desenvolvimento Local</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDiferente do Webpack, que precisa empacotar toda a aplicação antes de iniciar o servidor local, o Vite serve o código-fonte diretamente ao navegador via ES Modules nativos. A transformação ocorre sob demanda por arquivo requisitado, resultando em partida quase instantânea independentemente da escala do projeto.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. O Futuro: Rolldown e Ferramentas em Rust</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nO ecossistema front-end continua expandindo os limites de performance com ferramentas escritas em Rust como Rolldown e Turbopack, unificando desenvolvimento e produção em uma única arquitetura ultrarrápida.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nPendant près d'une décennie, Webpack a régné sans partage sur le bundling front-end. Mais face à des applications comptant des milliers de modules, les temps de démarrage et de rechargement à chaud (HMR) se sont dégradés. L'arrivée de Vite et des outils fondés sur les modules ES natifs marque un tournant durable.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. ESM Natif en Développement Local</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nContrairement à Webpack qui reconstruit l'ensemble du graphe avant de servir la page, Vite transmet directement les modules ES natifs au navigateur et compile les fichiers à la demande, garantissant un démarrage quasi instantané quelle que soit la taille du dépôt.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. L'Avenir : Rolldown et les Compilateurs en Rust</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nL'écosystème front-end repousse encore les limites avec des chaînes d'outils écrites en Rust telles que Rolldown et Turbopack, unifiant développement et production dans une architecture ultra-rapide.\n</p>"
-      }
+      "popular": false
     }
   ]
 }

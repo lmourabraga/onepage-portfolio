@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
 import {
   generalData,
   headerData,
   getActiveSections,
   getEnabledLanguages,
   getHeaderSocialProfiles,
+  getLanguageLabel,
   resolveLocalizedText,
-  LANGUAGE_LABELS,
 } from "@/data";
 import { translations } from "@/data/translations";
 import { scrollToSectionElement } from "@/utils/scroll";
@@ -24,7 +24,10 @@ export const Navbar: React.FC<INavbarProps> = ({
 }) => {
   const activeSections = useMemo(() => getActiveSections(), []);
   const enabledLanguages = useMemo(() => getEnabledLanguages(), []);
-  const navbarSocials = useMemo(() => getHeaderSocialProfiles(), []);
+  const navbarSocials = useMemo(
+    () => getHeaderSocialProfiles(currentLang),
+    [currentLang],
+  );
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(
@@ -70,8 +73,11 @@ export const Navbar: React.FC<INavbarProps> = ({
     };
   }, [currentLang, currentView, navLinks]);
 
-  const brandHref = headerData.brand?.href || "#";
-  const brandName = headerData.brand?.name || generalData.name;
+  const brandHref =
+    resolveLocalizedText(headerData.brand?.href, currentLang) || "#";
+  const brandName =
+    resolveLocalizedText(headerData.brand?.name, currentLang) ||
+    resolveLocalizedText(generalData.name, currentLang);
   const brandIcon = headerData.brand?.icon || "Code2";
   const brandBadgeText = resolveLocalizedText(
     headerData.brand?.badgeText,
@@ -219,7 +225,7 @@ export const Navbar: React.FC<INavbarProps> = ({
                     value={code}
                     className="bg-slate-900 text-white"
                   >
-                    {LANGUAGE_LABELS[code]}
+                    {getLanguageLabel(code)}
                   </option>
                 ))}
               </select>
@@ -233,14 +239,16 @@ export const Navbar: React.FC<INavbarProps> = ({
           {navbarSocials.length > 0 && (
             <div className="flex items-center gap-2">
               {navbarSocials.map((social) => {
-                const external = isExternalHref(social.url);
+                const socialUrl = String(social.url);
+                const socialName = String(social.name);
+                const external = isExternalHref(socialUrl);
                 return (
                   <a
                     key={social.id}
-                    href={social.url}
+                    href={socialUrl}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    aria-label={social.name}
+                    aria-label={socialName}
                     className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-colors"
                   >
                     <DynamicIcon name={social.icon} className="w-4.5 h-4.5" />
@@ -270,7 +278,7 @@ export const Navbar: React.FC<INavbarProps> = ({
                     value={code}
                     className="bg-slate-900 text-white"
                   >
-                    {LANGUAGE_LABELS[code]}
+                    {getLanguageLabel(code)}
                   </option>
                 ))}
               </select>
@@ -321,14 +329,16 @@ export const Navbar: React.FC<INavbarProps> = ({
           {navbarSocials.length > 0 && (
             <div className="flex items-center gap-3 pt-4 border-t border-slate-800 px-3">
               {navbarSocials.map((social) => {
-                const external = isExternalHref(social.url);
+                const socialUrl = String(social.url);
+                const socialName = String(social.name);
+                const external = isExternalHref(socialUrl);
                 return (
                   <a
                     key={social.id}
-                    href={social.url}
+                    href={socialUrl}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    aria-label={social.name}
+                    aria-label={socialName}
                     className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-colors"
                   >
                     <DynamicIcon name={social.icon} className="w-4.5 h-4.5" />

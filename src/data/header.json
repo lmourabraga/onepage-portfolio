@@ -1,9 +1,9 @@
 {
   "brand": {
-    "name": "Luã Braga",
+    "name": "header.brand.name",
     "icon": "Code2",
-    "href": "#",
-    "badgeText": "Porto, PT",
+    "href": "header.brand.href",
+    "badgeText": "header.brand.badgeText",
     "showBadge": true
   },
   "languageIcon": "Globe",

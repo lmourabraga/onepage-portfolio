@@ -8,7 +8,7 @@
   "sharePlatforms": [
     {
       "id": "linkedin",
-      "name": "LinkedIn",
+      "name": "common.sharePlatforms.linkedin",
       "icon": "Linkedin",
       "urlTemplate": "https://www.linkedin.com/sharing/share-offsite/?url={url}",
       "hoverClass": "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/10",
@@ -16,7 +16,7 @@
     },
     {
       "id": "facebook",
-      "name": "Facebook",
+      "name": "common.sharePlatforms.facebook",
       "icon": "Facebook",
       "urlTemplate": "https://www.facebook.com/sharer/sharer.php?u={url}",
       "hoverClass": "hover:text-[#1877F2] hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10",
@@ -24,7 +24,7 @@
     },
     {
       "id": "whatsapp",
-      "name": "WhatsApp",
+      "name": "common.sharePlatforms.whatsapp",
       "icon": "WhatsApp",
       "urlTemplate": "https://api.whatsapp.com/send?text={title}%20{url}",
       "hoverClass": "hover:text-[#25D366] hover:border-[#25D366]/40 hover:bg-[#25D366]/10",
@@ -32,20 +32,16 @@
     },
     {
       "id": "instagram",
-      "name": "Instagram",
+      "name": "common.sharePlatforms.instagram",
       "icon": "Instagram",
       "urlTemplate": "https://instagram.com",
       "hoverClass": "hover:text-[#E4405F] hover:border-[#E4405F]/40 hover:bg-[#E4405F]/10",
-      "title": {
-        "en": "Open Instagram",
-        "pt": "Abrir Instagram",
-        "fr": "Ouvrir Instagram"
-      },
-      "enabled": true
+      "enabled": true,
+      "title": "common.sharePlatforms.openInstagram"
     },
     {
       "id": "email",
-      "name": "Email",
+      "name": "common.sharePlatforms.email",
       "icon": "Mail",
       "urlTemplate": "mailto:?subject={title}&body={url}",
       "hoverClass": "hover:text-amber-400 hover:border-amber-400/40 hover:bg-amber-400/10",
@@ -55,16 +51,13 @@
   "items": [
     {
       "id": 1,
-      "title": {
-        "en": "Fulfillment & Click & Collect Platform",
-        "pt": "Plataforma de Fulfillment & Click & Collect",
-        "fr": "Plateforme de Fulfillment & Click & Collect"
-      },
-      "excerpt": {
-        "en": "High-volume logistics and inventory management interfaces processing millions of daily transactions at Americanas S.A., engineered with React and TypeScript.",
-        "pt": "Interfaces de logística e gestão de estoque de alto volume processando milhões de transações diárias na Americanas S.A., desenvolvidas com React e TypeScript.",
-        "fr": "Interfaces logistiques et de gestion des stocks à fort volume traitant des millions de transactions quotidiennes chez Americanas S.A., conçues avec React et TypeScript."
-      },
+      "slug": "fulfillment-click-collect-platform",
+      "title": "projects.posts.fulfillment-click-collect-platform.title",
+      "excerpt": "projects.posts.fulfillment-click-collect-platform.excerpt",
+      "content": "projects.posts.fulfillment-click-collect-platform.content",
+      "readTime": "projects.posts.fulfillment-click-collect-platform.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "22/10/2026",
       "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -73,37 +66,17 @@
         "Logistics",
         "Performance"
       ],
-      "slug": "fulfillment-click-collect-platform",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": true,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngineered mission-critical store fulfillment and Click &amp; Collect interfaces for <strong>Americanas S.A.</strong>, orchestrating real-time parcel routing, store picking queues, and inventory synchronization across 1,700+ retail hubs.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Business Challenge</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDuring peak retail events such as Black Friday, thousands of store operators simultaneously pick, pack, and hand off omnichannel orders. Legacy interfaces suffered from UI freezes under heavy WebSocket bursts and patchy warehouse Wi-Fi connectivity.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Architectural Solution</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Fine-Grained State Subscriptions:</strong> Normalized order queues using Zustand selectors to isolate row updates and maintain 60fps interaction.</li>\n  <li><strong>Offline-First Resilience:</strong> Implemented IndexedDB mutation queues so barcode scans and package handoffs sync seamlessly after brief network drops.</li>\n  <li><strong>Virtualized Operator Queues:</strong> Rendered 15,000+ active SKUs with zero DOM bloat using windowed list virtualization.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Key Outcomes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nReduced average order handoff time by <strong>38%</strong>, eliminated UI lockups under peak concurrency, and supported millions of omnichannel transactions with 99.98% frontend availability.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDesenvolvimento de interfaces críticas de fulfillment em loja e Click &amp; Collect para a <strong>Americanas S.A.</strong>, orquestrando roteamento de encomendas em tempo real, filas de separação em loja e sincronização de estoque em mais de 1.700 polos de varejo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Desafio de Negócio</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDurante eventos de pico no varejo como a Black Friday, milhares de operadores de loja separam, embalam e entregam pedidos omnichannel simultaneamente. As interfaces legadas sofriam com travamentos sob rajadas intensas de WebSockets e conexões Wi-Fi instáveis nos armazéns.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Solução Arquitetural</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Assinaturas de Estado Granulares:</strong> Filas de pedidos normalizadas com seletores Zustand para isolar atualizações de linhas e manter interação a 60fps.</li>\n  <li><strong>Resiliência Offline-First:</strong> Filas de mutação em IndexedDB para que leituras de código de barras e entregas sincronizem automaticamente após breves quedas de rede.</li>\n  <li><strong>Filas de Operação Virtualizadas:</strong> Renderização de mais de 15.000 SKUs ativos sem sobrecarga no DOM utilizando virtualização de listas em janela.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Principais Resultados</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRedução do tempo médio de entrega de pedidos em <strong>38%</strong>, eliminação de travamentos de interface em picos de concorrência e suporte a milhões de transações omnichannel com 99,98% de disponibilidade no front-end.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception d'interfaces critiques de fulfillment en magasin et Click &amp; Collect pour <strong>Americanas S.A.</strong>, orchestrant le routage des colis en temps réel, les files de préparation en magasin et la synchronisation des stocks sur plus de 1 700 pôles de vente.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Défi Métier</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLors des pics commerciaux comme le Black Friday, des milliers d'opérateurs préparent, emballent et remettent simultanément des commandes omnicanales. Les interfaces historiques subissaient des blocages sous de fortes rafales WebSocket et une connectivité Wi-Fi instable en entrepôt.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Solution Architecturale</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Abonnements d'État Granulaires :</strong> Normalisation des files de commandes avec des sélecteurs Zustand pour isoler les mises à jour de lignes et maintenir une fluidité à 60fps.</li>\n  <li><strong>Résilience Offline-First :</strong> Files de mutations IndexedDB permettant aux scans de codes-barres et remises de colis de se synchroniser après de brèves coupures réseau.</li>\n  <li><strong>Files Opérateurs Virtualisées :</strong> Affichage de plus de 15 000 références actives sans surcharge du DOM grâce à la virtualisation de listes.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Résultats Clés</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRéduction du temps moyen de remise des commandes de <strong>38 %</strong>, élimination des blocages d'interface en pic de charge et prise en charge de millions de transactions omnicanales avec 99,98 % de disponibilité front-end.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 2,
-      "title": {
-        "en": "Enterprise Legacy to Modern Replatforming",
-        "pt": "Replatforming Corporativo de Sistemas Legados para Arquitetura Moderna",
-        "fr": "Migration d'Entreprise de Systèmes Legacy vers une Architecture Moderne"
-      },
-      "excerpt": {
-        "en": "Incremental migration of monolithic PHP enterprise systems into decoupled React front-ends and .NET 8 microservices using the Strangler Fig pattern.",
-        "pt": "Migração incremental de sistemas corporativos monolíticos em PHP para front-ends desacoplados em React e microsserviços .NET 8 utilizando o padrão Strangler Fig.",
-        "fr": "Migration incrémentale de systèmes d'entreprise monolithiques PHP vers des front-ends React découplés et des microservices .NET 8 selon le patron Strangler Fig."
-      },
+      "slug": "enterprise-legacy-modern-replatforming",
+      "title": "projects.posts.enterprise-legacy-modern-replatforming.title",
+      "excerpt": "projects.posts.enterprise-legacy-modern-replatforming.excerpt",
+      "content": "projects.posts.enterprise-legacy-modern-replatforming.content",
+      "readTime": "projects.posts.enterprise-legacy-modern-replatforming.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "10/10/2026",
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -112,37 +85,17 @@
         "PHP",
         "Architecture"
       ],
-      "slug": "enterprise-legacy-modern-replatforming",
-      "readTime": {
-        "en": "7 min case study",
-        "pt": "7 min de estudo de caso",
-        "fr": "7 min d'étude de cas"
-      },
-      "popular": true,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLed the end-to-end replatforming initiative for enterprise consulting clients at <strong>Growin / Hitachi Vantara</strong>, transforming decade-old PHP monoliths into scalable <strong>React + TypeScript</strong> applications backed by <strong>.NET 8</strong> microservices.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Phased Strangler Fig Strategy</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRather than risking a disruptive big-bang cutover, we placed an edge reverse-proxy gateway ahead of the legacy stack and migrated vertical business domains incrementally with shared authentication sessions.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Technical Highlights</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Generated OpenAPI Contracts:</strong> End-to-end TypeScript client generation directly from .NET minimal API schemas.</li>\n  <li><strong>AI-Assisted Refactoring Pipelines:</strong> Automated AST analysis and unit test scaffolding to verify business rule parity.</li>\n  <li><strong>Unified Design System:</strong> Replaced fragmented jQuery views with accessible Tailwind CSS component primitives.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Measurable Impact</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nCut P95 API response latency from 840ms to 110ms and accelerated feature release cadence by 45% across distributed engineering squads.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLiderança na iniciativa de replatforming ponta a ponta para clientes corporativos na <strong>Growin / Hitachi Vantara</strong>, transformando monólitos PHP de uma década em aplicações escaláveis <strong>React + TypeScript</strong> sustentadas por microsserviços <strong>.NET 8</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Estratégia Faseada Strangler Fig</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEm vez de arriscar uma virada disruptiva de uma só vez, posicionamos um gateway de proxy reverso na borda à frente da stack legada e migramos domínios verticais de negócio de forma incremental com sessões de autenticação compartilhadas.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Destaques Técnicos</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Contratos OpenAPI Gerados:</strong> Geração automatizada de clientes TypeScript diretamente a partir dos schemas de APIs mínimas em .NET.</li>\n  <li><strong>Pipelines de Refatoração Assistidos por IA:</strong> Análise automatizada de AST e estruturação de testes unitários para validar paridade de regras de negócio.</li>\n  <li><strong>Design System Unificado:</strong> Substituição de telas fragmentadas em jQuery por componentes acessíveis em Tailwind CSS.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Impacto Mensurável</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRedução da latência P95 de APIs de 840ms para 110ms e aceleração da cadência de entregas em 45% entre squads distribuídas.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nPilotage de l'initiative de modernisation de bout en bout pour des clients grands comptes chez <strong>Growin / Hitachi Vantara</strong>, transformant des monolithes PHP vieux de dix ans en applications évolutives <strong>React + TypeScript</strong> adossées à des microservices <strong>.NET 8</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Stratégie Progressive Strangler Fig</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPlutôt que de risquer une bascule brutale, nous avons placé une passerelle reverse-proxy en frontal du système existant et migré les domaines métiers par tranches verticales en partageant les sessions d'authentification.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Points Forts Techniques</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Contrats OpenAPI Générés :</strong> Génération de clients TypeScript de bout en bout directement depuis les schémas d'API .NET.</li>\n  <li><strong>Pipelines de Refactorisation Assistés par l'IA :</strong> Analyse AST automatisée et génération de tests unitaires garantissant la parité fonctionnelle.</li>\n  <li><strong>Design System Unifié :</strong> Remplacement des vues jQuery fragmentées par des composants Tailwind CSS accessibles.</li>\n</ul>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">3. Impact Mesurable</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRéduction de la latence API P95 de 840 ms à 110 ms et accélération de la cadence de livraison de 45 % au sein d'équipes distribuées.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 3,
-      "title": {
-        "en": "European E-Commerce Checkout & Marketplace Engine",
-        "pt": "Motor Europeu de Checkout & Marketplace E-Commerce",
-        "fr": "Moteur Européen de Checkout & Marketplace E-Commerce"
-      },
-      "excerpt": {
-        "en": "End-to-end conversion and performance overhaul for high-traffic European print and customization marketplaces across 12 localized storefronts.",
-        "pt": "Reformulação completa de conversão e performance para marketplaces europeus de impressão e personalização de alto tráfego em 12 lojas localizadas.",
-        "fr": "Refonte complète de la conversion et des performances pour des marketplaces européennes d'impression personnalisée à fort trafic sur 12 boutiques localisées."
-      },
+      "slug": "european-ecommerce-checkout-marketplace",
+      "title": "projects.posts.european-ecommerce-checkout-marketplace.title",
+      "excerpt": "projects.posts.european-ecommerce-checkout-marketplace.excerpt",
+      "content": "projects.posts.european-ecommerce-checkout-marketplace.content",
+      "readTime": "projects.posts.european-ecommerce-checkout-marketplace.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "28/09/2026",
       "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -151,37 +104,17 @@
         "Performance",
         "UX"
       ],
-      "slug": "european-ecommerce-checkout-marketplace",
-      "readTime": {
-        "en": "5 min case study",
-        "pt": "5 min de estudo de caso",
-        "fr": "5 min d'étude de cas"
-      },
-      "popular": true,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nRedesigned and optimized the product configuration and multi-step checkout funnel for high-traffic European e-commerce storefronts at <strong>Multivision / HelloPrint</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Core Bottlenecks Addressed</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nComplex customizable print products required real-time pricing matrices, artwork preflight validation, and dynamic cross-border tax and shipping calculations across 12 European locales.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Engineering Execution</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Optimistic Pricing Matrix:</strong> Edge-cached pricing tiers with debounced client validation for sub-100ms configurator updates.</li>\n  <li><strong>Core Web Vitals Optimization:</strong> Achieved LCP under 1.2s and zero CLS across mobile checkout viewports.</li>\n  <li><strong>Localized Payment Orchestration:</strong> Unified Stripe, Adyen, iDEAL, and SEPA payment flows behind a clean adapter interface.</li>\n</ul>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nRedesenho e otimização do configurador de produtos e do funil de checkout em múltiplas etapas para lojas e-commerce europeias de alto tráfego na <strong>Multivision / HelloPrint</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Gargalos Resolvidos</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nProdutos gráficos personalizáveis exigiam matrizes de preços em tempo real, validação prévia de artes e cálculos dinâmicos de impostos e frete internacional em 12 idiomas europeus.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Execução de Engenharia</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Matriz de Preços Otimista:</strong> Cache em borda de faixas de preço com validação no cliente com debounce para atualizações em menos de 100ms.</li>\n  <li><strong>Otimização de Core Web Vitals:</strong> LCP abaixo de 1,2s e CLS zero em dispositivos móveis durante o checkout.</li>\n  <li><strong>Orquestração de Pagamentos Localizados:</strong> Unificação de Stripe, Adyen, iDEAL e SEPA por trás de uma interface adaptadora limpa.</li>\n</ul>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nRefonte et optimisation du configurateur de produits et de l'entonnoir de paiement multi-étapes pour des boutiques e-commerce européennes à fort trafic chez <strong>Multivision / HelloPrint</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Goulets d'Étranglement Résolus</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes produits d'impression personnalisables exigeaient des grilles tarifaires en temps réel, la validation des fichiers graphiques et le calcul dynamique des taxes et frais de port transfrontaliers sur 12 marchés européens.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Exécution Technique</h2>\n<ul class=\"list-disc list-inside space-y-2 text-slate-300 mb-6 pl-2\">\n  <li><strong>Matrice Tarifaire Optimiste :</strong> Mise en cache périphérique des paliers de prix et validation client avec debounce pour des mises à jour en moins de 100 ms.</li>\n  <li><strong>Optimisation des Core Web Vitals :</strong> LCP inférieur à 1,2 s et zéro CLS sur les écrans mobiles de paiement.</li>\n  <li><strong>Orchestration de Paiements Localisés :</strong> Unification des flux Stripe, Adyen, iDEAL et SEPA derrière une interface adaptateur claire.</li>\n</ul>"
-      }
+      "popular": true
     },
     {
       "id": 4,
-      "title": {
-        "en": "Real-Time Fleet Telemetry & Route Dispatch Console",
-        "pt": "Console de Telemetria de Frota & Despacho de Rotas em Tempo Real",
-        "fr": "Console de Télémétrie de Flotte & Dispatching en Temps Réel"
-      },
-      "excerpt": {
-        "en": "Interactive geospatial command center visualizing thousands of active delivery vehicles, SLA alerts, and dynamic route recalculations in real time.",
-        "pt": "Centro de comando geoespacial interativo visualizando milhares de veículos de entrega ativos, alertas de SLA e recálculos dinâmicos de rota em tempo real.",
-        "fr": "Centre de contrôle géospatial interactif visualisant en temps réel des milliers de véhicules de livraison actifs, les alertes SLA et le recalcul dynamique d'itinéraires."
-      },
+      "slug": "realtime-fleet-telemetry-dispatch-console",
+      "title": "projects.posts.realtime-fleet-telemetry-dispatch-console.title",
+      "excerpt": "projects.posts.realtime-fleet-telemetry-dispatch-console.excerpt",
+      "content": "projects.posts.realtime-fleet-telemetry-dispatch-console.content",
+      "readTime": "projects.posts.realtime-fleet-telemetry-dispatch-console.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "14/09/2026",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -190,37 +123,17 @@
         "WebSockets",
         "Logistics"
       ],
-      "slug": "realtime-fleet-telemetry-dispatch-console",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": true,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nBuilt a high-density operational command center enabling logistics dispatchers to monitor live fleet telemetry, geo-fence transitions, and cold-chain SLA thresholds across metropolitan hubs.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. High-Frequency Stream Processing</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIngesting thousands of GPS coordinate packets per second directly on the main browser thread would overwhelm React reconciliation. We offloaded spatial clustering and polyline decoding into dedicated Web Workers.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Results</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEnabled dispatchers to identify route deviations 4x faster while keeping browser memory consumption flat over 12-hour operational shifts.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConstrução de um centro de comando operacional de alta densidade permitindo aos despachantes logísticos monitorar telemetria de frota ao vivo, transições de cerca geográfica e limites de SLA em centros metropolitanos.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Processamento de Streams de Alta Frequência</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nProcessar milhares de pacotes de coordenadas GPS por segundo diretamente na thread principal do navegador sobrecarregaria a reconciliação do React. Transferimos a clusterização espacial e a decodificação de rotas para Web Workers dedicados.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Resultados</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPermitiu identificar desvios de rota 4x mais rápido mantendo o consumo de memória do navegador estável durante turnos operacionais de 12 horas.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nCréation d'un centre de contrôle opérationnel haute densité permettant aux régulateurs logistiques de suivre en direct la télémétrie de flotte, le géorepérage et les seuils SLA sur les hubs métropolitains.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Traitement de Flux Haute Fréquence</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIngérer des milliers de paquets GPS par seconde sur le thread principal saturerait la réconciliation React. Nous avons déporté le regroupement spatial et le décodage des tracés dans des Web Workers dédiés.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Résultats</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIdentification des écarts d'itinéraire 4 fois plus rapide tout en maintenant une empreinte mémoire stable sur des vacations de 12 heures.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 5,
-      "title": {
-        "en": "Headless WordPress & React Portfolio Ecosystem",
-        "pt": "Ecossistema de Portfólio React & Headless WordPress",
-        "fr": "Écosystème Portfolio React & Headless WordPress"
-      },
-      "excerpt": {
-        "en": "Dual-mode open-source portfolio and technical blog supporting both standalone JSON-configured React SPA deployment and native Headless WordPress CMS integration.",
-        "pt": "Portfólio open-source e blog técnico de modo duplo suportando tanto implantação SPA em React configurada via JSON quanto integração nativa com Headless WordPress CMS.",
-        "fr": "Portfolio open-source et blog technique bimode prenant en charge à la fois un déploiement SPA React piloté par JSON et une intégration native Headless WordPress CMS."
-      },
+      "slug": "headless-wordpress-react-portfolio",
+      "title": "projects.posts.headless-wordpress-react-portfolio.title",
+      "excerpt": "projects.posts.headless-wordpress-react-portfolio.excerpt",
+      "content": "projects.posts.headless-wordpress-react-portfolio.content",
+      "readTime": "projects.posts.headless-wordpress-react-portfolio.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "01/09/2026",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -229,37 +142,17 @@
         "Tailwind CSS",
         "PHP"
       ],
-      "slug": "headless-wordpress-react-portfolio",
-      "readTime": {
-        "en": "5 min case study",
-        "pt": "5 min de estudo de caso",
-        "fr": "5 min d'étude de cas"
-      },
-      "popular": true,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDesigned and open-sourced a modular developer portfolio and publishing platform powered by <strong>React 19, Vite, TypeScript, and Tailwind CSS v4</strong>, paired with a companion WordPress theme.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Schema-Driven Customization</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEvery section, navigation item, social profile, language toggle (EN, PT, FR), and grid layout parameter is controlled declaratively through modular JSON configuration files without touching UI component internals.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Containerized Edge Delivery</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPackaged with a multi-stage Docker build and tuned Nginx runtime delivering sub-second first paint and full SEO metadata management.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConcepção e publicação em código aberto de uma plataforma modular de portfólio e blog para desenvolvedores construída com <strong>React 19, Vite, TypeScript e Tailwind CSS v4</strong>, acompanhada de um tema WordPress integrado.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Personalização Orientada por Schema</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nCada seção, item de menu, perfil social, seletor de idioma (EN, PT, FR) e parâmetro de layout de grade é controlado declarativamente por arquivos JSON modulares sem alterar o código interno dos componentes.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Entrega Containerizada de Alta Velocidade</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEmpacotado com build Docker multi-estágio e servidor Nginx ajustado entregando carregamento sub-segundo e gerenciamento dinâmico de metadados de SEO.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception et publication open-source d'une plateforme modulaire de portfolio et de blog propulsée par <strong>React 19, Vite, TypeScript et Tailwind CSS v4</strong>, associée à un thème WordPress compagnon.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Personnalisation Pilotée par Schémas JSON</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nChaque section, lien de navigation, profil social, langue active (EN, PT, FR) et grille d'affichage se configure de manière déclarative via des fichiers JSON modulaires sans modifier les composants UI.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Livraison Conteneurisée Haute Performance</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEmpaqueté avec un build Docker multi-étapes et un serveur Nginx optimisé offrant un premier affichage inférieur à la seconde et une gestion complète des métadonnées SEO.\n</p>"
-      }
+      "popular": true
     },
     {
       "id": 6,
-      "title": {
-        "en": "Multi-Brand Enterprise Design System & UI Kit",
-        "pt": "Design System Corporativo Multi-Marca & UI Kit",
-        "fr": "Design System d'Entreprise Multi-Marques & UI Kit"
-      },
-      "excerpt": {
-        "en": "Accessible, token-driven React component library unifying 8 enterprise web portals under WCAG 2.1 AA compliance and automated Storybook visual tests.",
-        "pt": "Biblioteca de componentes React acessível e orientada a tokens unificando 8 portais corporativos sob conformidade WCAG 2.1 AA e testes visuais automatizados no Storybook.",
-        "fr": "Bibliothèque de composants React accessible et pilotée par tokens unifiant 8 portails d'entreprise selon la norme WCAG 2.1 AA avec tests visuels Storybook automatisés."
-      },
+      "slug": "multi-brand-enterprise-design-system",
+      "title": "projects.posts.multi-brand-enterprise-design-system.title",
+      "excerpt": "projects.posts.multi-brand-enterprise-design-system.excerpt",
+      "content": "projects.posts.multi-brand-enterprise-design-system.content",
+      "readTime": "projects.posts.multi-brand-enterprise-design-system.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "19/08/2026",
       "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -268,37 +161,17 @@
         "Tailwind CSS",
         "Design System"
       ],
-      "slug": "multi-brand-enterprise-design-system",
-      "readTime": {
-        "en": "7 min case study",
-        "pt": "7 min de estudo de caso",
-        "fr": "7 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArchitected a shared React component library and semantic design token pipeline adopted by 6 product squads building multi-tenant B2B portals.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Semantic Token Architecture</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDecoupled brand palettes, spacing scales, and dark-mode contrast levels into CSS custom properties integrated natively with Tailwind CSS, enabling instant white-label theming.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Accessibility &amp; Quality Gates</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nBuilt atop headless accessible primitives with automated Playwright + axe-core CI checks, cutting UI defect tickets by 60%.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArquitetura de uma biblioteca compartilhada de componentes React e pipeline semântico de design tokens adotada por 6 squads de produto na construção de portais B2B multi-tenant.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Arquitetura de Tokens Semânticos</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDesacoplamento de paletas de marca, escalas de espaçamento e níveis de contraste para modo escuro em propriedades CSS customizadas integradas nativamente ao Tailwind CSS, viabilizando temas white-label instantâneos.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Acessibilidade &amp; Portões de Qualidade</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConstruído sobre primitivas acessíveis headless com verificações automatizadas Playwright + axe-core no CI, reduzindo chamados de defeitos visuais em 60%.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArchitecture d'une bibliothèque partagée de composants React et d'un pipeline de tokens sémantiques adoptés par 6 équipes produit développant des portails B2B multi-locataires.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Architecture de Tokens Sémantiques</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDécouplage des palettes de marque, échelles d'espacement et contrastes du mode sombre via des variables CSS intégrées nativement à Tailwind CSS, permettant une personnalisation marque blanche instantanée.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">2. Accessibilité &amp; Contrôles Qualité</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConçu sur des primitives accessibles headless avec vérifications CI automatisées Playwright + axe-core, réduisant les tickets d'anomalies UI de 60 %.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 7,
-      "title": {
-        "en": "Micro-Frontend Financial Advisory Portal",
-        "pt": "Portal de Consultoria Financeira em Micro-Frontends",
-        "fr": "Portail de Conseil Financier en Micro-Frontends"
-      },
-      "excerpt": {
-        "en": "Modular wealth management workspace integrating autonomous portfolio analytics, tax reporting, and trade execution micro-frontends via Module Federation.",
-        "pt": "Workspace modular de gestão patrimonial integrando micro-frontends autônomos de análise de carteira, relatórios fiscais e execução de ordens via Module Federation.",
-        "fr": "Espace modulaire de gestion de patrimoine intégrant des micro-frontends autonomes d'analyse de portefeuille, de fiscalité et d'exécution d'ordres via Module Federation."
-      },
+      "slug": "micro-frontend-financial-advisory-portal",
+      "title": "projects.posts.micro-frontend-financial-advisory-portal.title",
+      "excerpt": "projects.posts.micro-frontend-financial-advisory-portal.excerpt",
+      "content": "projects.posts.micro-frontend-financial-advisory-portal.content",
+      "readTime": "projects.posts.micro-frontend-financial-advisory-portal.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "05/08/2026",
       "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -307,37 +180,17 @@
         ".NET",
         "FinTech"
       ],
-      "slug": "micro-frontend-financial-advisory-portal",
-      "readTime": {
-        "en": "8 min case study",
-        "pt": "8 min de estudo de caso",
-        "fr": "8 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngineered the host shell and runtime federation contracts for an enterprise financial advisory platform uniting four independent engineering domains into a cohesive single-page workspace.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Runtime Isolation &amp; Shared Dependencies</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConfigured strict singleton sharing for React and authentication contexts while isolating domain state and error boundaries per remote module, allowing independent daily deployments.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngenharia do shell hospedeiro e dos contratos de federação em tempo de execução para uma plataforma corporativa de consultoria financeira unindo quatro domínios de engenharia independentes em uma aplicação única coesa.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Isolamento em Runtime &amp; Dependências Compartilhadas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConfiguração de compartilhamento singleton estrito para contextos de React e autenticação com isolamento de estado e Error Boundaries por módulo remoto, permitindo implantações diárias independentes.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception de l'application hôte et des contrats de fédération runtime pour une plateforme de conseil financier réunissant quatre domaines d'ingénierie indépendants dans un espace unifié.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Isolation Runtime &amp; Dépendances Partagées</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPartage singleton strict pour React et les contextes d'authentification tout en isolant l'état métier et les barrières d'erreur par module distant, permettant des déploiements quotidiens autonomes.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 8,
-      "title": {
-        "en": "Event-Driven Order Orchestration Engine",
-        "pt": "Motor de Orquestração de Pedidos Orientado a Eventos",
-        "fr": "Moteur d'Orchestration de Commandes Orienté Événements"
-      },
-      "excerpt": {
-        "en": "Distributed .NET 8 and RabbitMQ order lifecycle platform guaranteeing idempotent payment capture, inventory reservation, and invoice generation.",
-        "pt": "Plataforma distribuída de ciclo de vida de pedidos em .NET 8 e RabbitMQ garantindo captura idempotente de pagamentos, reserva de estoque e emissão de notas fiscais.",
-        "fr": "Plateforme distribuée de cycle de vie des commandes en .NET 8 et RabbitMQ garantissant la capture idempotente des paiements, la réservation de stock et la facturation."
-      },
+      "slug": "event-driven-order-orchestration-engine",
+      "title": "projects.posts.event-driven-order-orchestration-engine.title",
+      "excerpt": "projects.posts.event-driven-order-orchestration-engine.excerpt",
+      "content": "projects.posts.event-driven-order-orchestration-engine.content",
+      "readTime": "projects.posts.event-driven-order-orchestration-engine.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "22/07/2026",
       "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -346,37 +199,17 @@
         "PostgreSQL",
         "Architecture"
       ],
-      "slug": "event-driven-order-orchestration-engine",
-      "readTime": {
-        "en": "7 min case study",
-        "pt": "7 min de estudo de caso",
-        "fr": "7 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDesigned a fault-tolerant Saga orchestration service in <strong>.NET 8</strong> coordinating distributed payment, warehouse allocation, and fiscal invoicing workflows.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Transactional Outbox Reliability</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEliminated dual-write inconsistencies between PostgreSQL state transitions and RabbitMQ message publishing, achieving zero lost orders across 10M+ annual events.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nProjeto de um serviço tolerante a falhas de orquestração Saga em <strong>.NET 8</strong> coordenando fluxos distribuídos de pagamento, alocação em armazém e faturamento fiscal.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Confiabilidade com Transactional Outbox</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEliminação de inconsistências de escrita dupla entre transições de estado no PostgreSQL e publicação de mensagens no RabbitMQ, alcançando zero pedidos perdidos em mais de 10 milhões de eventos anuais.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception d'un service d'orchestration Saga tolérant aux pannes en <strong>.NET 8</strong> coordonnant les flux distribués de paiement, d'allocation d'entrepôt et de facturation fiscale.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Fiabilité via Transactional Outbox</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nÉlimination des incohérences de double écriture entre PostgreSQL et la publication RabbitMQ, atteignant zéro perte de commande sur plus de 10 millions d'événements annuels.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 9,
-      "title": {
-        "en": "AI-Assisted PR Review & Test Scaffolding CLI",
-        "pt": "CLI de Revisão de PR & Geração de Testes Assistida por IA",
-        "fr": "CLI de Revue de PR & Génération de Tests Assistée par l'IA"
-      },
-      "excerpt": {
-        "en": "Internal developer productivity CLI analyzing TypeScript and C# diffs to flag architectural boundary violations and generate Vitest & xUnit test suites.",
-        "pt": "CLI interna de produtividade analisando diffs em TypeScript e C# para sinalizar violações arquiteturais e gerar suítes de testes em Vitest e xUnit.",
-        "fr": "CLI interne de productivité analysant les diffs TypeScript et C# pour détecter les violations d'architecture et générer des suites de tests Vitest et xUnit."
-      },
+      "slug": "ai-assisted-pr-review-test-cli",
+      "title": "projects.posts.ai-assisted-pr-review-test-cli.title",
+      "excerpt": "projects.posts.ai-assisted-pr-review-test-cli.excerpt",
+      "content": "projects.posts.ai-assisted-pr-review-test-cli.content",
+      "readTime": "projects.posts.ai-assisted-pr-review-test-cli.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "09/07/2026",
       "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -385,37 +218,17 @@
         ".NET",
         "Full-Stack"
       ],
-      "slug": "ai-assisted-pr-review-test-cli",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nCreated an AST-aware developer workflow tool integrating LLM code analysis into GitHub Actions to pre-screen pull requests and scaffold edge-case unit tests.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Guardrails &amp; Context Precision</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nBy feeding strict TypeScript interface definitions and repository coding standards alongside git diffs, false-positive suggestions dropped dramatically while unit test coverage rose from 54% to 82%.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nCriação de uma ferramenta de fluxo de trabalho com leitura de AST integrando análise de código via LLM ao GitHub Actions para pré-avaliar pull requests e gerar testes unitários de casos de borda.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Guardrails &amp; Precisão de Contexto</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nAo fornecer definições estritas de interfaces TypeScript e padrões do repositório junto aos diffs do Git, sugestões falso-positivas caíram drasticamente enquanto a cobertura de testes subiu de 54% para 82%.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nCréation d'un outil de workflow conscient de l'AST intégrant l'analyse LLM dans GitHub Actions pour pré-évaluer les pull requests et générer des tests unitaires sur les cas limites.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Garde-Fous &amp; Précision Contextuelle</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEn injectant les interfaces TypeScript strictes et les conventions du dépôt avec les diffs Git, les faux positifs ont fortement chuté tandis que la couverture de tests est passée de 54 % à 82 %.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 10,
-      "title": {
-        "en": "Cloud-Native B2B Procurement Portal",
-        "pt": "Portal Cloud-Native de Compras & Suprimentos B2B",
-        "fr": "Portail Cloud-Native d'Achats & Approvisionnement B2B"
-      },
-      "excerpt": {
-        "en": "Self-service supplier onboarding, RFQ bidding, and automated purchase-order approval workflows with role-based access control and audit trails.",
-        "pt": "Homologação autônoma de fornecedores, cotações RFQ e fluxos automatizados de aprovação de pedidos de compra com controle de acesso por perfil e trilha de auditoria.",
-        "fr": "Intégration fournisseur en libre-service, appels d'offres RFQ et workflows d'approbation de bons de commande avec contrôle d'accès RBAC et pistes d'audit."
-      },
+      "slug": "cloud-native-b2b-procurement-portal",
+      "title": "projects.posts.cloud-native-b2b-procurement-portal.title",
+      "excerpt": "projects.posts.cloud-native-b2b-procurement-portal.excerpt",
+      "content": "projects.posts.cloud-native-b2b-procurement-portal.content",
+      "readTime": "projects.posts.cloud-native-b2b-procurement-portal.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "25/06/2026",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -424,37 +237,17 @@
         ".NET",
         "Full-Stack"
       ],
-      "slug": "cloud-native-b2b-procurement-portal",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDelivered a modern B2B procurement portal replacing manual spreadsheet bidding with real-time supplier comparison matrices and multi-tier approval chains.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Complex Form &amp; Table Ergonomics</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEngineered keyboard-navigable line-item editors capable of validating 1,000+ quotation rows instantaneously with TanStack Table and Zod schema validation.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEntrega de um portal moderno de compras B2B substituindo cotações manuais em planilhas por matrizes comparativas de fornecedores em tempo real e alçadas de aprovação em múltiplos níveis.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ergonomia em Formulários &amp; Tabelas Complexas</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDesenvolvimento de editores de itens navegáveis por teclado capazes de validar mais de 1.000 linhas de cotação instantaneamente com TanStack Table e validação de schemas com Zod.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLivraison d'un portail d'achats B2B moderne remplaçant les appels d'offres sur tableur par des matrices comparatives fournisseurs en temps réel et des chaînes d'approbation multi-niveaux.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ergonomie de Tableaux &amp; Formulaires Complexes</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConception d'éditeurs de lignes navigables au clavier capables de valider instantanément plus de 1 000 lignes de devis grâce à TanStack Table et Zod.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 11,
-      "title": {
-        "en": "Omnichannel Retail POS & Inventory Sync PWA",
-        "pt": "PWA de PDV Omnichannel & Sincronização de Estoque",
-        "fr": "PWA de Point de Vente Omnicanal & Synchronisation de Stock"
-      },
-      "excerpt": {
-        "en": "Installable Progressive Web App empowering in-store associates to check cross-store stock, reserve items, and complete mobile assisted checkouts.",
-        "pt": "Progressive Web App instalável capacitando vendedores em loja a consultar estoque entre filiais, reservar itens e concluir vendas assistidas móveis.",
-        "fr": "Progressive Web App installable permettant aux vendeurs en magasin de vérifier les stocks inter-boutiques, réserver des articles et finaliser des ventes mobiles."
-      },
+      "slug": "omnichannel-retail-pos-inventory-pwa",
+      "title": "projects.posts.omnichannel-retail-pos-inventory-pwa.title",
+      "excerpt": "projects.posts.omnichannel-retail-pos-inventory-pwa.excerpt",
+      "content": "projects.posts.omnichannel-retail-pos-inventory-pwa.content",
+      "readTime": "projects.posts.omnichannel-retail-pos-inventory-pwa.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "11/06/2026",
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -463,37 +256,17 @@
         "TypeScript",
         "E-Commerce"
       ],
-      "slug": "omnichannel-retail-pos-inventory-pwa",
-      "readTime": {
-        "en": "5 min case study",
-        "pt": "5 min de estudo de caso",
-        "fr": "5 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nBuilt a touch-optimized Progressive Web App used on tablet and handheld devices across retail floors to bridge physical showroom browsing with digital inventory.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Sub-Second Barcode &amp; SKU Lookup</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIntegrated camera WebRTC barcode scanning and Service Worker asset pre-caching for instant startup even in dead-spot store aisles.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConstrução de um Progressive Web App otimizado para toque utilizado em tablets e coletores nas lojas para conectar o atendimento presencial ao estoque digital unificado.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Consulta Sub-Segundo de Código de Barras &amp; SKU</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIntegração de leitura de código de barras via câmera WebRTC e pré-cache de ativos em Service Worker garantindo abertura instantânea mesmo em corredores sem sinal.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDéveloppement d'une Progressive Web App tactile utilisée sur tablettes et terminaux mobiles en surface de vente pour relier le parcours physique au stock numérique.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Recherche Code-Barres &amp; SKU Ultra-Rapide</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nIntégration du scan caméra WebRTC et du pré-cache Service Worker assurant un démarrage instantané même dans les zones blanches du magasin.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 12,
-      "title": {
-        "en": "Zero-Downtime PostgreSQL Migration Toolkit",
-        "pt": "Toolkit de Migração PostgreSQL com Zero Downtime",
-        "fr": "Toolkit de Migration PostgreSQL Sans Interruption"
-      },
-      "excerpt": {
-        "en": "Automated expand-contract schema migration runner and dual-write consistency verifier for high-concurrency production databases.",
-        "pt": "Executor automatizado de migrações de schema expand-contract e verificador de consistência de escrita dupla para bancos de dados de produção de alta concorrência.",
-        "fr": "Orchestrateur automatisé de migrations de schéma expand-contract et vérificateur de cohérence en double écriture pour bases PostgreSQL à forte concurrence."
-      },
+      "slug": "zero-downtime-postgresql-migration-toolkit",
+      "title": "projects.posts.zero-downtime-postgresql-migration-toolkit.title",
+      "excerpt": "projects.posts.zero-downtime-postgresql-migration-toolkit.excerpt",
+      "content": "projects.posts.zero-downtime-postgresql-migration-toolkit.content",
+      "readTime": "projects.posts.zero-downtime-postgresql-migration-toolkit.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "28/05/2026",
       "image": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -502,37 +275,17 @@
         "Docker",
         "Architecture"
       ],
-      "slug": "zero-downtime-postgresql-migration-toolkit",
-      "readTime": {
-        "en": "8 min case study",
-        "pt": "8 min de estudo de caso",
-        "fr": "8 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDeveloped an orchestration utility automating throttled background data backfills, lock-timeout guards, and row-checksum reconciliation during live PostgreSQL schema evolutions.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Production Safety Guarantees</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nExecuted 40+ major schema migrations across multi-hundred-gigabyte tables during business hours with zero table-lock incidents or service downtime.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDesenvolvimento de um utilitário de orquestração automatizando backfills graduais em segundo plano, travas de timeout de bloqueio e reconciliação por checksum durante evoluções de schema no PostgreSQL ao vivo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Garantias de Segurança em Produção</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nExecução de mais de 40 grandes migrações de schema em tabelas de centenas de gigabytes em horário comercial sem incidentes de bloqueio de tabela ou indisponibilidade.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nDéveloppement d'un utilitaire d'orchestration automatisant le rattrapage de données régulé en arrière-plan, les garde-fous de verrouillage et la réconciliation par somme de contrôle lors d'évolutions PostgreSQL en production.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Garanties de Sécurité en Production</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nExécution de plus de 40 migrations majeures sur des tables de plusieurs centaines de gigaoctets pendant les heures ouvrées sans verrouillage bloquant ni interruption de service.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 13,
-      "title": {
-        "en": "Unified GraphQL Federated Gateway",
-        "pt": "Gateway Federado GraphQL Unificado",
-        "fr": "Passerelle GraphQL Fédérée Unifiée"
-      },
-      "excerpt": {
-        "en": "Schema-governed API federation layer consolidating catalog, pricing, loyalty, and review microservices for web and mobile storefronts.",
-        "pt": "Camada de federação de APIs governada por schema consolidando microsserviços de catálogo, preços, fidelidade e avaliações para web e mobile.",
-        "fr": "Couche de fédération d'API gouvernée par schéma consolidant les microservices catalogue, tarification, fidélité et avis clients pour le web et le mobile."
-      },
+      "slug": "unified-graphql-federated-gateway",
+      "title": "projects.posts.unified-graphql-federated-gateway.title",
+      "excerpt": "projects.posts.unified-graphql-federated-gateway.excerpt",
+      "content": "projects.posts.unified-graphql-federated-gateway.content",
+      "readTime": "projects.posts.unified-graphql-federated-gateway.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "15/05/2026",
       "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -541,37 +294,17 @@
         ".NET",
         "Performance"
       ],
-      "slug": "unified-graphql-federated-gateway",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConsolidated 14 chatty REST endpoints into a single federated GraphQL gateway with persisted queries, DataLoader batching, and Redis response caching.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Mobile Payload Reduction</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nTrimmed mobile product-detail network payloads by 64% and eliminated N+1 downstream service calls.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConsolidação de 14 endpoints REST fragmentados em um único gateway GraphQL federado com persisted queries, agrupamento via DataLoader e cache de respostas em Redis.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Redução de Payload no Mobile</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRedução de 64% no volume de dados trafegados nas páginas de produto mobile e eliminação de chamadas N+1 entre serviços.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConsolidation de 14 endpoints REST bavards en une passerelle GraphQL fédérée unique avec requêtes persistées, regroupement DataLoader et cache Redis.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Réduction des Payloads Mobiles</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRéduction de 64 % de la taille des réponses réseau sur les fiches produits mobiles et élimination des appels N+1 en aval.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 14,
-      "title": {
-        "en": "Enterprise SSO & OAuth2 Identity Hub",
-        "pt": "Hub Corporativo de Identidade SSO & OAuth2",
-        "fr": "Hub d'Identité d'Entreprise SSO & OAuth2"
-      },
-      "excerpt": {
-        "en": "Centralized OpenID Connect authentication portal supporting SAML enterprise federation, MFA enforcement, and secure HttpOnly token rotation.",
-        "pt": "Portal centralizado de autenticação OpenID Connect suportando federação corporativa SAML, aplicação de MFA e rotação segura de tokens HttpOnly.",
-        "fr": "Portail d'authentification centralisé OpenID Connect prenant en charge la fédération SAML, l'application du MFA et la rotation sécurisée de jetons HttpOnly."
-      },
+      "slug": "enterprise-sso-oauth2-identity-hub",
+      "title": "projects.posts.enterprise-sso-oauth2-identity-hub.title",
+      "excerpt": "projects.posts.enterprise-sso-oauth2-identity-hub.excerpt",
+      "content": "projects.posts.enterprise-sso-oauth2-identity-hub.content",
+      "readTime": "projects.posts.enterprise-sso-oauth2-identity-hub.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "02/05/2026",
       "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -580,37 +313,17 @@
         "React",
         "Architecture"
       ],
-      "slug": "enterprise-sso-oauth2-identity-hub",
-      "readTime": {
-        "en": "7 min case study",
-        "pt": "7 min de estudo de caso",
-        "fr": "7 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngineered a Backend-for-Frontend (BFF) authentication gateway centralizing SSO login, step-up MFA challenges, and fine-grained RBAC permissions across internal and customer-facing apps.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Hardened Token Lifecycle</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRemoved all browser-accessible tokens in favor of encrypted, SameSite=Strict HttpOnly session cookies paired with strict CSP headers.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngenharia de um gateway de autenticação Backend-for-Frontend (BFF) centralizando login SSO, desafios de MFA adaptativos e permissões RBAC granulares entre aplicações internas e externas.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Ciclo de Vida de Tokens Blindado</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nRemoção total de tokens acessíveis via JavaScript no navegador em favor de cookies de sessão criptografados HttpOnly com SameSite=Strict combinados a cabeçalhos CSP rigorosos.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception d'une passerelle d'authentification Backend-for-Frontend (BFF) centralisant l'authentification unique SSO, les défis MFA et les permissions RBAC fines sur les applications internes et clients.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Cycle de Vie des Jetons Durci</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nSuppression complète des jetons accessibles au navigateur au profit de cookies de session chiffrés HttpOnly SameSite=Strict associés à des en-têtes CSP stricts.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 15,
-      "title": {
-        "en": "Kubernetes Multi-Cluster Preview Environments",
-        "pt": "Ambientes Efêmeros de Preview Multi-Cluster em Kubernetes",
-        "fr": "Environnements de Prévisualisation Éphémères Multi-Clusters Kubernetes"
-      },
-      "excerpt": {
-        "en": "Ephemeral full-stack pull-request environments spun up automatically via GitHub Actions, Docker multi-stage builds, and Helm charts.",
-        "pt": "Ambientes full-stack efêmeros por pull request provisionados automaticamente via GitHub Actions, builds Docker multi-estágio e charts Helm.",
-        "fr": "Environnements full-stack éphémères par pull request provisionnés automatiquement via GitHub Actions, builds Docker multi-étapes et charts Helm."
-      },
+      "slug": "kubernetes-ephemeral-preview-environments",
+      "title": "projects.posts.kubernetes-ephemeral-preview-environments.title",
+      "excerpt": "projects.posts.kubernetes-ephemeral-preview-environments.excerpt",
+      "content": "projects.posts.kubernetes-ephemeral-preview-environments.content",
+      "readTime": "projects.posts.kubernetes-ephemeral-preview-environments.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "18/04/2026",
       "image": "https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -619,37 +332,17 @@
         "CI/CD",
         "Full-Stack"
       ],
-      "slug": "kubernetes-ephemeral-preview-environments",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAutomated on-demand Kubernetes preview namespaces for every open pull request, provisioning isolated React, .NET, and seeded database containers in under 90 seconds.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Faster QA &amp; Stakeholder Sign-Off</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nProduct managers and QA engineers validate features via dedicated HTTPS preview URLs before code ever merges to main, tearing down idle namespaces automatically on PR merge.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAutomação de namespaces de preview sob demanda no Kubernetes para cada pull request aberto, provisionando contêineres isolados em React, .NET e banco populado em menos de 90 segundos.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Homologação Mais Rápida com QA &amp; Produto</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nGerentes de produto e engenheiros de QA validam funcionalidades por URLs HTTPS dedicadas antes do merge na branch principal, encerrando namespaces ociosos automaticamente após o merge.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAutomatisation d'espaces de prévisualisation Kubernetes à la demande pour chaque pull request ouverte, déployant des conteneurs isolés React, .NET et base de données pré-remplie en moins de 90 secondes.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Validation QA &amp; Métier Accélérée</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLes équipes produit et QA valident les fonctionnalités sur des URL HTTPS dédiées avant toute fusion sur main, avec suppression automatique des environnements à la clôture de la PR.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 16,
-      "title": {
-        "en": "Legacy PHP 8.3 High-Throughput Billing Engine",
-        "pt": "Motor de Faturamento de Alta Vazão Modernizado para PHP 8.3",
-        "fr": "Moteur de Facturation Haut Débit Modernisé vers PHP 8.3"
-      },
-      "excerpt": {
-        "en": "Modernization of a mission-critical recurring subscription and invoicing engine from PHP 7.1 to strictly typed PHP 8.3 with Rector and JIT.",
-        "pt": "Modernização de um motor crítico de assinaturas recorrentes e faturamento do PHP 7.1 para PHP 8.3 fortemente tipado com Rector e compilação JIT.",
-        "fr": "Modernisation d'un moteur critique d'abonnements récurrents et de facturation de PHP 7.1 vers PHP 8.3 strictement typé avec Rector et compilation JIT."
-      },
+      "slug": "php83-high-throughput-billing-engine",
+      "title": "projects.posts.php83-high-throughput-billing-engine.title",
+      "excerpt": "projects.posts.php83-high-throughput-billing-engine.excerpt",
+      "content": "projects.posts.php83-high-throughput-billing-engine.content",
+      "readTime": "projects.posts.php83-high-throughput-billing-engine.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "04/04/2026",
       "image": "https://images.unsplash.com/photo-1599507593499-a3f7f7d9a2cc?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -658,37 +351,17 @@
         "FinTech",
         "Full-Stack"
       ],
-      "slug": "php83-high-throughput-billing-engine",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nUpgraded and refactored a high-volume subscription billing core processing hundreds of thousands of monthly recurring invoices to modern <strong>PHP 8.3</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Automated AST Modernization</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLeveraged custom Rector rules and PHPStan Level 8 static analysis to enforce strict value objects for currency math, reducing worker CPU utilization by 41%.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nAtualização e refatoração de um núcleo de faturamento recorrente processando centenas de milhares de faturas mensais para <strong>PHP 8.3</strong> moderno.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Modernização Automatizada por AST</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nUso de regras customizadas no Rector e análise estática PHPStan Nível 8 para impor Value Objects estritos em cálculos monetários, reduzindo o uso de CPU dos workers em 41%.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nMise à niveau et refactorisation d'un cœur de facturation par abonnement traitant des centaines de milliers de factures mensuelles vers <strong>PHP 8.3</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Modernisation AST Automatisée</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nExploitation de règles Rector personnalisées et d'une analyse statique PHPStan niveau 8 pour imposer des Value Objects stricts sur les calculs monétaires, réduisant l'utilisation CPU des workers de 41 %.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 17,
-      "title": {
-        "en": "Healthcare Patient Telemedicine & Scheduling Portal",
-        "pt": "Portal de Telemedicina & Agendamento Médico para Pacientes",
-        "fr": "Portail Patient de Télémédecine & Prise de Rendez-Vous"
-      },
-      "excerpt": {
-        "en": "WCAG-compliant patient booking, video consultation waiting room, and digital prescription dashboard engineered with React and TypeScript.",
-        "pt": "Agendamento de consultas em conformidade com WCAG, sala de espera de vídeo-consulta e painel de prescrições digitais desenvolvidos com React e TypeScript.",
-        "fr": "Prise de rendez-vous conforme WCAG, salle d'attente de téléconsultation vidéo et tableau de bord d'ordonnances numériques conçus avec React et TypeScript."
-      },
+      "slug": "healthcare-telemedicine-scheduling-portal",
+      "title": "projects.posts.healthcare-telemedicine-scheduling-portal.title",
+      "excerpt": "projects.posts.healthcare-telemedicine-scheduling-portal.excerpt",
+      "content": "projects.posts.healthcare-telemedicine-scheduling-portal.content",
+      "readTime": "projects.posts.healthcare-telemedicine-scheduling-portal.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "21/03/2026",
       "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -697,37 +370,17 @@
         "Accessibility",
         "UX"
       ],
-      "slug": "healthcare-telemedicine-scheduling-portal",
-      "readTime": {
-        "en": "5 min case study",
-        "pt": "5 min de estudo de caso",
-        "fr": "5 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nBuilt an accessible telemedicine portal enabling patients to book specialist appointments, run pre-call WebRTC diagnostics, and access encrypted medical summaries.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Inclusive UX by Design</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nDesigned with full screen-reader support, high-contrast typography, and resilient low-bandwidth video fallback modes.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConstrução de um portal acessível de telemedicina permitindo aos pacientes agendar consultas com especialistas, executar diagnósticos prévios WebRTC e acessar resumos médicos criptografados.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. UX Inclusiva desde a Concepção</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nProjetado com suporte completo a leitores de tela, tipografia de alto contraste e modos resilientes de fallback de vídeo para conexões de baixa banda.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nRéalisation d'un portail de télémédecine accessible permettant aux patients de réserver des consultations spécialisées, tester leur équipement WebRTC et consulter leurs comptes rendus médicaux chiffrés.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. UX Inclusive dès la Conception</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nConçu avec une compatibilité complète lecteurs d'écran, une typographie à fort contraste et des modes de repli vidéo adaptés aux faibles débits.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 18,
-      "title": {
-        "en": "Distributed Frontend Observability & RUM Dashboard",
-        "pt": "Painel Distribuído de Observabilidade Front-End & RUM",
-        "fr": "Tableau de Bord Distribué d'Observabilité Front-End & RUM"
-      },
-      "excerpt": {
-        "en": "Real-User Monitoring analytics platform correlating browser Core Web Vitals, JS error stack traces, and backend OpenTelemetry trace IDs.",
-        "pt": "Plataforma analítica de Real-User Monitoring correlacionando Core Web Vitals do navegador, stack traces de erros JS e trace IDs OpenTelemetry do back-end.",
-        "fr": "Plateforme analytique de Real-User Monitoring corrélant les Core Web Vitals navigateur, les traces d'erreurs JS et les identifiants OpenTelemetry back-end."
-      },
+      "slug": "distributed-frontend-observability-rum",
+      "title": "projects.posts.distributed-frontend-observability-rum.title",
+      "excerpt": "projects.posts.distributed-frontend-observability-rum.excerpt",
+      "content": "projects.posts.distributed-frontend-observability-rum.content",
+      "readTime": "projects.posts.distributed-frontend-observability-rum.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "07/03/2026",
       "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -736,37 +389,17 @@
         "TypeScript",
         "Architecture"
       ],
-      "slug": "distributed-frontend-observability-rum",
-      "readTime": {
-        "en": "7 min case study",
-        "pt": "7 min de estudo de caso",
-        "fr": "7 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngineered a lightweight (<3KB gzipped) browser telemetry SDK and interactive React visualization portal linking client-side INP/LCP regressions directly to backend OpenTelemetry spans.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. End-to-End Trace Correlation</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nPropagating W3C <code>traceparent</code> headers from React fetch interceptors into .NET API logs shortened mean-time-to-resolution (MTTR) for production incidents by 55%.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nEngenharia de um SDK leve de telemetria no navegador (&lt;3KB gzipped) e portal interativo de visualização em React conectando regressões de INP/LCP diretamente aos spans OpenTelemetry do back-end.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Correlação de Traces Ponta a Ponta</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA propagação de cabeçalhos W3C <code>traceparent</code> dos interceptadores de requisição no React até os logs das APIs .NET reduziu o tempo médio de resolução (MTTR) de incidentes em 55%.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nConception d'un SDK léger de télémétrie navigateur (&lt;3 Ko gzippé) et d'un portail React interactif reliant directement les régressions client INP/LCP aux spans OpenTelemetry du back-end.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Corrélation de Traces de Bout en Bout</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLa propagation des en-têtes W3C <code>traceparent</code> depuis les intercepteurs React vers les journaux d'API .NET a réduit le temps moyen de résolution (MTTR) en production de 55 %.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 19,
-      "title": {
-        "en": "Automated Playwright E2E Visual Regression Matrix",
-        "pt": "Matriz Automatizada de Regressão Visual E2E com Playwright",
-        "fr": "Matrice Automatisée de Régression Visuelle E2E avec Playwright"
-      },
-      "excerpt": {
-        "en": "Cross-browser end-to-end and pixel-diff testing harness running 450+ critical checkout and dashboard journeys in under 3 minutes via sharded runners.",
-        "pt": "Suíte de testes ponta a ponta multi-navegador e comparação de pixels executando mais de 450 jornadas críticas em menos de 3 minutos com runners paralelizados.",
-        "fr": "Harnais de tests bout-en-bout multi-navigateurs et de comparaison pixel exécutant plus de 450 parcours critiques en moins de 3 minutes via des runners parallélisés."
-      },
+      "slug": "automated-playwright-visual-regression-matrix",
+      "title": "projects.posts.automated-playwright-visual-regression-matrix.title",
+      "excerpt": "projects.posts.automated-playwright-visual-regression-matrix.excerpt",
+      "content": "projects.posts.automated-playwright-visual-regression-matrix.content",
+      "readTime": "projects.posts.automated-playwright-visual-regression-matrix.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "20/02/2026",
       "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -775,37 +408,17 @@
         "CI/CD",
         "Performance"
       ],
-      "slug": "automated-playwright-visual-regression-matrix",
-      "readTime": {
-        "en": "5 min case study",
-        "pt": "5 min de estudo de caso",
-        "fr": "5 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArchitected a deterministic Playwright E2E testing framework with network HAR mocking, containerized Linux font rendering consistency, and 8-way GitHub Actions sharding.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Zero-Flake CI Confidence</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEliminated flaky timing assertions and caught subtle CSS layout regressions automatically before staging deployment.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArquitetura de um framework determinístico de testes E2E com Playwright utilizando mocks de rede HAR, consistência de fontes containerizada em Linux e particionamento em 8 vias no GitHub Actions.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Confiança no CI sem Testes Instáveis</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nEliminação de falhas intermitentes de temporização e captura automática de regressões sutis de layout CSS antes da implantação em homologação.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nArchitecture d'un framework déterministe de tests E2E Playwright avec simulation réseau HAR, rendu de polices Linux conteneurisé et parallélisation sur 8 nœuds GitHub Actions.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Confiance CI Zéro Instabilité</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nÉlimination des assertions temporelles instables et détection automatique des régressions subtiles de mise en page CSS avant le déploiement en préproduction.\n</p>"
-      }
+      "popular": false
     },
     {
       "id": 20,
-      "title": {
-        "en": "High-Speed Monorepo Build Migration to Vite",
-        "pt": "Migração de Monorepo de Alta Velocidade para Vite",
-        "fr": "Migration Haute Vitesse d'un Monorepo vers Vite"
-      },
-      "excerpt": {
-        "en": "Consolidated 6 legacy Create-React-App and Webpack workspaces into a unified pnpm + Vite + TypeScript monorepo with instant HMR.",
-        "pt": "Consolidação de 6 workspaces legados em Create-React-App e Webpack em um monorepo unificado com pnpm + Vite + TypeScript e HMR instantâneo.",
-        "fr": "Consolidation de 6 espaces Create-React-App et Webpack historiques au sein d'un monorepo unifié pnpm + Vite + TypeScript avec HMR instantané."
-      },
+      "slug": "high-speed-monorepo-migration-vite",
+      "title": "projects.posts.high-speed-monorepo-migration-vite.title",
+      "excerpt": "projects.posts.high-speed-monorepo-migration-vite.excerpt",
+      "content": "projects.posts.high-speed-monorepo-migration-vite.content",
+      "readTime": "projects.posts.high-speed-monorepo-migration-vite.readTime",
+      "category": "projects.badge",
+      "author": "general.name",
       "date": "05/02/2026",
       "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
       "tags": [
@@ -814,24 +427,7 @@
         "Performance",
         "Full-Stack"
       ],
-      "slug": "high-speed-monorepo-migration-vite",
-      "readTime": {
-        "en": "6 min case study",
-        "pt": "6 min de estudo de caso",
-        "fr": "6 min d'étude de cas"
-      },
-      "popular": false,
-      "category": {
-        "en": "Projects",
-        "pt": "Projetos",
-        "fr": "Projets"
-      },
-      "author": "Luã Braga",
-      "content": {
-        "en": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nSpearheaded the developer tooling migration of a 350k-LOC frontend codebase from legacy Webpack 4 build scripts to a modern <strong>Vite + TypeScript</strong> monorepo.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Developer Experience Transformation</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLocal dev server startup dropped from 48 seconds to 650 milliseconds, and production CI bundle builds accelerated by 72% with optimal code-splitting chunks.\n</p>",
-        "pt": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nLiderança na migração de ferramentas de uma base front-end de 350 mil linhas de código de scripts legados em Webpack 4 para um monorepo moderno em <strong>Vite + TypeScript</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Transformação da Experiência de Desenvolvimento</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nA inicialização do servidor local caiu de 48 segundos para 650 milissegundos, e os builds de produção no CI ficaram 72% mais rápidos com divisão otimizada de pacotes.\n</p>",
-        "fr": "<p class=\"lead text-lg text-slate-300 mb-6 leading-relaxed\">\nPilotage de la migration d'outillage d'une base de code front-end de 350 000 lignes depuis Webpack 4 vers un monorepo moderne <strong>Vite + TypeScript</strong>.\n</p>\n\n<h2 class=\"text-2xl font-bold text-white mt-8 mb-4\">1. Transformation de l'Expérience Développeur</h2>\n<p class=\"text-slate-300 mb-4 leading-relaxed\">\nLe démarrage du serveur local est passé de 48 secondes à 650 millisecondes, et les builds de production CI ont été accélérés de 72 % grâce à un découpage optimal des bundles.\n</p>"
-      }
+      "popular": false
     }
   ]
 }

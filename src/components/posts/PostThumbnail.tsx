@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
-import type { IArticleThumbnailProps } from "@/interfaces";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
+import type { IPostThumbnailProps } from "@/interfaces";
 
 const ICON_SIZES = {
   sm: { box: "w-8 h-8 rounded-lg", icon: "w-4 h-4" },
@@ -8,7 +8,7 @@ const ICON_SIZES = {
   lg: { box: "w-14 h-14 rounded-2xl", icon: "w-6 h-6" },
 } as const;
 
-export const ArticleThumbnail: React.FC<IArticleThumbnailProps> = ({
+export const PostThumbnail: React.FC<IPostThumbnailProps> = ({
   src,
   alt,
   className = "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",

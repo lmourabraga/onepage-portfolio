@@ -11,7 +11,7 @@
 
 Welcome to **Onepage Portfolio — React**, created and open-sourced by **Luã Braga** ([lmourabraga.com](https://lmourabraga.com))!
 
-I built and shared this project with the developer community so anyone can explore the architecture, customize it effortlessly, or use it as a launchpad for their own personal portfolio and technical blog. Every personal detail, navigation section, icon, social link, and multi-language translation (`EN`, `PT`, `FR`) lives in clean, modular JSON configuration files — meaning you can make the entire page your own without digging through component internals.
+I built and shared this project with the developer community so anyone can explore the architecture, customize it effortlessly, or use it as a launchpad for their own personal portfolio and technical blog. Structural settings, icons, toggles, and links live in modular JSON files, while **all translatable strings (`EN`, `PT`, `FR`) live in a single centralized file (`src/data/translations.ts`)** — meaning you can tailor or translate the entire portfolio without digging through components.
 
 If you find this project helpful, leaving a ⭐ on GitHub or sharing your feedback is always appreciated!
 
@@ -21,86 +21,150 @@ If you find this project helpful, leaving a ⭐ on GitHub or sharing your feedba
 
 - **⚡ Front-end Core:** React 19, Vite 8, TypeScript
 - **🎨 Styling & Icons:** Tailwind CSS v4 & `react-icons` (centralized dynamic icon resolver for UI, tech, and social/brand icons)
-- **🌐 Internationalization (i18n):** Built-in multi-language engine (`EN`, `PT`, `FR`) supporting localized UI copy, category badges, form placeholders, and full JSON post/section translations
-- **🔍 Dynamic SEO:** Runtime `<title>`, `<meta name="description">`, Open Graph (`og:title`, `og:description`), `<html lang>`, and canonical URL synchronization powered directly by `src/data/general.json`
+- **🧱 Component Abstractions:** Reusable `OnepageSection` layout shell (`title` & `subtitle` boolean toggles) + unified `PostsSection` engine (`"load-more"` grid & `"carousel"` modes)
+- **🌐 Centralized Internationalization (`translations.ts`):** Single source of truth for all text and localized URLs (`EN`, `PT`, `FR`), referenced via clean dot-path keys across all JSON configuration files
+- **🔍 Dynamic SEO:** Runtime `<title>`, `<meta name="description">`, Open Graph (`og:title`, `og:description`), `<html lang>`, and canonical URL synchronization powered dynamically by `general.json` + `translations.ts`
 - **🐳 Containerization:** Multi-stage Docker build & production-ready Nginx config
 
 ---
 
 ## 📂 Project Structure
 
+Components, pages, data files, interfaces, and utilities are organized into isolated, domain-focused directories for effortless navigation:
+
 ```text
 src/
-├── components/                # Reusable UI & section components
-│   ├── ArticlesSection.tsx    # Home page articles carousel with localized category badges
-│   ├── ArticlesSidebar.tsx    # Sticky category-aware search, popular posts & tag cloud sidebar
-│   ├── ArticleThumbnail.tsx   # Post/project cover image with graceful fallback icon
-│   ├── Breadcrumb.tsx         # Localized navigation breadcrumb trail
-│   ├── CompactTagList.tsx     # Width-aware responsive #tag row with +N overflow counter
-│   ├── ContactSection.tsx     # Contact info, social profiles & localized message form
-│   ├── CosmicBackground.tsx   # Interactive animated particle & nebula canvas background
-│   ├── DynamicIcon.tsx        # Centralized react-icons resolver mapped by JSON string keys
-│   ├── ErrorBoundary.tsx      # React error boundary with diagnostic recovery screen
-│   ├── ExperienceTimeline.tsx # Career timeline with localized roles, dates & locations
-│   ├── Footer.tsx             # Footer brand & localized GitHub clone link
-│   ├── Hero.tsx               # About section with localized bio & configurable CTA buttons
-│   ├── Navbar.tsx             # Sticky header brand, active section spy, language switcher & socials
-│   ├── ProjectsGrid.tsx       # Configurable multi-row projects grid with smooth Load More expansion
-│   └── SkillsMatrix.tsx       # Technical skills grouped by localized category cards & icons
-├── data/                      # Modular JSON data files, typed selectors & UI translations
-│   ├── general.json           # Author metadata, languages (true/false), sections (true/false) & socials
-│   ├── header.json            # Header brand icon/name/badge & navbar UI icons
-│   ├── footer.json            # Footer brand icon/name & GitHub clone link/icons
-│   ├── about.json             # About (Hero) avatar, localized summary & styled CTA buttons
-│   ├── experience.json        # Career timeline icons, localized work history, education & certifications
-│   ├── skills.json            # Localized skill category titles, icons & technical items
-│   ├── projects.json          # Projects grid config & multi-language project case studies
-│   ├── articles.json          # Articles section config & multi-language technical blog posts
-│   ├── contact.json           # Contact section icons & social profiles toggle
-│   ├── translations.ts        # Multi-language UI labels, badges & placeholders (EN, PT, FR)
-│   └── index.ts               # Typed exports, localization resolvers & helper selectors
-├── interfaces/                # Strict TypeScript contracts (ICommon, IProfile, IArticle, IComponents)
-├── pages/                     # Route views (HomePage, AllArticlesPage, PostPage, SearchResultsPage, ErrorPage)
-├── utils/                     # Helper utilities (seo.ts, scroll.ts, tags.ts)
+├── components/                # Isolated UI & domain component folders
+│   ├── common/                # Global layout, navigation & shared primitives
+│   │   ├── Breadcrumb.tsx         # Localized navigation breadcrumb trail
+│   │   ├── CosmicBackground.tsx   # Interactive animated particle & nebula canvas
+│   │   ├── DynamicIcon.tsx        # Centralized react-icons resolver mapped by JSON keys
+│   │   ├── ErrorBoundary.tsx      # React error boundary with diagnostic recovery screen
+│   │   ├── Footer.tsx             # Footer brand & GitHub clone link
+│   │   ├── Navbar.tsx             # Sticky header brand, active section spy, language & socials
+│   │   └── index.ts               # Common components barrel export
+│   ├── posts/                 # Shared post UI components (used by Projects & Articles)
+│   │   ├── CompactTagList.tsx     # Width-aware responsive #tag row with +N overflow counter
+│   │   ├── PostCard.tsx           # Reusable post card supporting compact & featured variants
+│   │   ├── PostsSidebar.tsx       # Sticky category-aware search, popular posts & tag cloud
+│   │   ├── PostThumbnail.tsx      # Post cover image with graceful fallback icon
+│   │   └── index.ts               # Post components barrel export
+│   ├── sections/              # Homepage wrapper & individual section content components
+│   │   ├── OnepageSection.tsx     # Reusable section shell (boolean title & subtitle + content)
+│   │   ├── AboutSection.tsx       # Hero / About avatar, localized bio & configurable CTAs
+│   │   ├── ExperienceSection.tsx  # Career timeline with localized roles, dates & locations
+│   │   ├── SkillsSection.tsx      # Technical skills grouped by localized category cards
+│   │   ├── PostsSection.tsx       # Unified posts listing ("load-more" grid | "carousel")
+│   │   ├── ContactSection.tsx     # Contact info, social profiles & localized message form
+│   │   └── index.ts               # Section components barrel export
+│   └── index.ts               # Root components barrel export
+├── data/                      # Modular JSON config files, resolvers & centralized translations
+│   ├── general.json               # Active languages, sections, sectionOrder, socials & general keys
+│   ├── header.json                # Header brand keys/icon/showBadge & navbar UI icons
+│   ├── footer.json                # Footer brand & cloneLink keys/icons
+│   ├── about.json                 # Avatar URL, summary key & styled CTA button configs
+│   ├── experience.json            # Timeline icons & career/education/certification item keys
+│   ├── skills.json                # Skill category keys, icons & technical items
+│   ├── projects.json              # Projects grid config, icons & project post keys
+│   ├── articles.json              # Articles config, icons & blog post keys
+│   ├── contact.json               # Contact section icons & social profiles toggle
+│   ├── translations.ts            # Single source of truth for ALL localized strings (EN, PT, FR)
+│   └── index.ts                   # Typed exports, dot-path translation resolver & post helpers
+├── interfaces/                # Strict TypeScript contracts
+│   ├── ICommon.ts                 # Language, SectionId, PostCategory, PostListingType & SEO types
+│   ├── IProfile.ts                # JSON configuration interfaces (General, Header, Footer, etc.)
+│   ├── IPost.ts                   # Unified raw & localized post, comment & share interfaces
+│   ├── IComponents.ts             # Component & page prop contracts
+│   └── index.ts                   # Interfaces barrel export
+├── pages/                     # Top-level route views
+│   ├── HomePage.tsx               # Composes active sections via OnepageSection wrappers
+│   ├── AllPostsPage.tsx           # Paginated archive view shared by Projects & Articles
+│   ├── PostPage.tsx               # Single post view with comments, tags & social sharing
+│   ├── SearchResultsPage.tsx      # Query & #tag search view shared by Projects & Articles
+│   ├── ErrorPage.tsx              # Graceful fallback & diagnostic view
+│   └── index.ts                   # Pages barrel export
+├── utils/                     # Pure helper utilities
+│   ├── scroll.ts                  # Sticky-header-aware smooth section scrolling
+│   ├── seo.ts                     # Dynamic document title, Open Graph & canonical updater
+│   └── tags.ts                    # Tag truncation & overflow helpers
 ├── App.tsx                    # Root hash router, language state & layout shell
-├── index.css                  # Tailwind CSS v4 theme tokens & custom animations
+├── index.css                  # Global Tailwind CSS styles & custom animations
 └── main.tsx                   # Application entry point
 ```
 
 ---
 
-## ⚙️ Managing Front-End Data & Configuration
+## 🧩 Component Abstractions (`OnepageSection` & `PostsSection`)
 
-Data is organized by responsibility inside **`src/data/`**, so you only need to edit the specific file for the section you want to customize:
+To keep the codebase DRY, readable, and easy to extend, all homepage sections follow two core abstractions:
+
+### 1. `OnepageSection` Wrapper (`src/components/sections/OnepageSection.tsx`)
+
+Every section on `HomePage` follows the same structural pattern (**Title + Subtitle + Content**), except **About**, which goes straight into its hero content without a section heading. `OnepageSection` encapsulates section spacing, container alignment, and optional localized headings via boolean `title` and `subtitle` props:
+
+```tsx
+{/* About hides title & subtitle */}
+<OnepageSection id="about" lang={lang} title={false} subtitle={false}>
+  <AboutSection lang={lang} />
+</OnepageSection>
+
+{/* Experience, Skills, Projects, Articles & Contact enable title & subtitle */}
+<OnepageSection id="experience" lang={lang} title subtitle>
+  <ExperienceSection lang={lang} />
+</OnepageSection>
+```
+
+### 2. Unified `PostsSection` (`src/components/sections/PostsSection.tsx`)
+
+While the UI presents **Projects** and **Articles** as two distinct content sections, under the hood both are **Posts** sharing `PostsSection`, `PostCard`, `PostsSidebar`, `PostThumbnail`, `AllPostsPage`, `PostPage`, and `SearchResultsPage`. You select how a post collection renders on the homepage via the `listingType` prop:
+
+| `listingType` | Behavior | Default Usage |
+| :--- | :--- | :--- |
+| `"load-more"` | Multi-column responsive grid (`initialRows`, `cardsPerRow`, `rowsPerLoad`) with smooth height-animated **Load More** expansion. | `category="projects"` |
+| `"carousel"` | Horizontal multi-slide carousel with desktop/mobile navigation arrows, slide dots, and a **View All** archive button. | `category="articles"` |
+
+```tsx
+<PostsSection lang={lang} category="projects" listingType="load-more" ... />
+<PostsSection lang={lang} category="articles" listingType="carousel" ... />
+```
+
+---
+
+## ⚙️ Managing Data & Centralized Translations
+
+Configuration is cleanly separated between **structure/layout (`src/data/*.json`)** and **all localized strings (`src/data/translations.ts`)**:
+
+- **`src/data/translations.ts`** holds every string in the application across `en`, `pt`, and `fr` — including brand names, localized links (`href` / `url`), city badges, bio summary, experience history, skill card titles, project case studies, technical articles, form placeholders, and UI labels.
+- **`src/data/*.json`** files store structural configuration (booleans, icons, dates, images, tags, grid numbers) and reference strings from `translations.ts` using dot-path keys (for example, `"about.summary"` or `"footer.cloneLink.label"`), resolved automatically via `resolveLocalizedText()`.
 
 | File | Purpose |
 | :--- | :--- |
-| `src/data/general.json` | Author `name`, localized `title` & `location`, `email`, `website`, active `languages`, active `sections`, `sectionOrder`, and global `socialProfiles`. Also drives dynamic SEO titles! |
-| `src/data/header.json` | Header brand (`name`, `icon`, `href`, `badgeText`, `showBadge`), navbar icons, and `showSocialProfiles`. |
-| `src/data/footer.json` | Footer brand (`name`, `icon`, `href`) and `"You can clone this page..."` link & icons (`cloneLink`). |
-| `src/data/about.json` | Avatar URL, localized bio `summary`, and `buttons` (`href`, `icon`, `alignIcon`, `highlightedIcon`, `buttonType`, `enabled`). |
-| `src/data/experience.json` | Timeline `periodIcon` & `locationIcon`, localized work `items` (`role`, `company`, `period`, `location`, `description`), `education`, and `certifications`. |
-| `src/data/skills.json` | Localized skill `categories` (`Front-end`, `Back-end & Architecture`, `Infra`), category `icon`, `itemIcon`, and skill `items`. |
-| `src/data/projects.json` | Grid layout config (`initialRows`, `cardsPerRow`, `rowsPerLoad`), icons, `sharePlatforms`, and multi-language project `items`. |
-| `src/data/articles.json` | Carousel/list icons (`dateIcon`, `readIcon`, `viewAllIcon`), `sharePlatforms`, and multi-language blog post `items`. |
+| `src/data/translations.ts` | **Single source of truth** for all localized text & URLs across `en`, `pt`, and `fr`. |
+| `src/data/general.json` | Active `languages`, active `sections`, `sectionOrder`, `socialProfiles`, and author metadata keys (`general.*`). |
+| `src/data/header.json` | Header brand keys (`header.brand.name`, `header.brand.href`, `header.brand.badgeText`), icons, and toggles. |
+| `src/data/footer.json` | Footer brand keys (`footer.brand.*`) and `cloneLink` config (`footer.cloneLink.url`, `footer.cloneLink.label`, icons). |
+| `src/data/about.json` | Avatar URL, `about.summary` key, and CTA `buttons` (`label`, `href`, `icon`, `alignIcon`, `highlightedIcon`, `buttonType`). |
+| `src/data/experience.json` | Timeline icons and item keys (`experience.items.<id>.*`, `experience.education.<id>.*`, `experience.certifications.<id>.*`). |
+| `src/data/skills.json` | Skill category title keys (`skills.categories.<id>`), category `icon`, `itemIcon`, and technical `items`. |
+| `src/data/projects.json` | Grid layout config (`initialRows`, `cardsPerRow`, `rowsPerLoad`), icons, `sharePlatforms`, and project keys (`projects.posts.<slug>.*`). |
+| `src/data/articles.json` | Carousel/list icons (`dateIcon`, `readIcon`, `viewAllIcon`), `sharePlatforms`, and article keys (`articles.posts.<slug>.*`). |
 | `src/data/contact.json` | Contact card icons (`emailIcon`, `locationIcon`, `submitIcon`, `successIcon`) and `showSocialProfiles`. |
-| `src/data/translations.ts` | Localized UI headings, buttons, badges, breadcrumbs, form placeholders, and footer copy for `en`, `pt`, and `fr`. |
 
 ---
 
 ### 🌍 1. General Settings: Languages, Sections & Social Profiles (`src/data/general.json`)
 
-#### Activating / Deactivating Languages
-Toggle any supported language (`en`, `pt`, `fr`) using `true` or `false`:
+#### Setting the Default Language & Toggling Languages
+
+Choose which language loads first via `defaultLanguage`, and toggle any available language (`en`, `pt`, `fr`) using `true` or `false` in `src/data/general.json`:
 
 ```json
 {
-  "name": "Luã Braga",
-  "title": {
-    "en": "Software Engineer",
-    "pt": "Engenheiro de Software",
-    "fr": "Ingénieur Logiciel"
-  },
+  "name": "general.name",
+  "title": "general.title",
+  "email": "general.email",
+  "location": "general.location",
+  "website": "general.website",
   "defaultLanguage": "en",
   "languages": {
     "en": true,
@@ -110,12 +174,33 @@ Toggle any supported language (`en`, `pt`, `fr`) using `true` or `false`:
 }
 ```
 
-- Setting a language to `false` removes it from both desktop and mobile language selectors.
-- If `defaultLanguage` is disabled, the app automatically falls back to the first enabled language.
-- If only **one** language is enabled, the language switcher in the header hides automatically.
-- Browser `<title>` and Open Graph tags automatically pull `name` and localized `title` from `general.json` — zero hardcoded strings in `seo.ts`!
+- **Default Language (`defaultLanguage`):** Set `"defaultLanguage"` to any enabled language code (for example, `"pt"` or `"fr"`) so visitors see that language first when opening the page. If the configured `defaultLanguage` is disabled, the app automatically falls back to the first enabled language in `"languages"`.
+- **Enabling / Disabling Languages (`languages`):** Setting a language to `false` removes it from both desktop and mobile language selectors. If only **one** language is set to `true`, the language switcher in the header hides automatically.
+- **Dynamic SEO:** Browser `<title>`, `<html lang>`, and Open Graph tags automatically resolve `general.name` and `general.title` for the active language from `translations.ts`.
+
+#### Adding a New Language (e.g. Spanish `es`)
+
+Because TypeScript types (`Language = keyof typeof translations`) and dropdown labels are inferred automatically, adding a brand-new language requires **zero component or interface changes** — only two quick steps:
+
+1. **Add the translation dictionary in `src/data/translations.ts`:**  
+   Duplicate an existing language block (such as `"en"`) as a new top-level key (e.g. `"es": { ... }`) inside `translations` and translate its values.
+2. **Enable it in `src/data/general.json`:**  
+   Add the new code to `"languages"` (and optionally set it as `"defaultLanguage"`):
+   ```json
+   {
+     "defaultLanguage": "es",
+     "languages": {
+       "en": true,
+       "pt": true,
+       "fr": true,
+       "es": true
+     }
+   }
+   ```
+   The `ES` option will appear automatically in the desktop and mobile language switchers!
 
 #### Activating / Deactivating Menu Items & Page Sections
+
 Control which sections render in **both** the `Navbar` and `HomePage` via `sections`, and reorder them anytime via `sectionOrder`:
 
 ```json
@@ -143,6 +228,7 @@ Control which sections render in **both** the `Navbar` and `HomePage` via `secti
 - **`false`**: Hides both the section and its menu item (if `"articles"` or `"projects"` is `false`, its sub-routes are disabled; if `"experience"` or `"contact"` is `false`, any About CTA button pointing to `#experience` or `#contact` hides automatically).
 
 #### Social Profiles
+
 Configure all social links and icons in one place inside `src/data/general.json`:
 
 ```json
@@ -150,7 +236,7 @@ Configure all social links and icons in one place inside `src/data/general.json`
   "socialProfiles": [
     {
       "id": "github",
-      "name": "GitHub",
+      "name": "general.social.github",
       "url": "https://github.com/lmourabraga",
       "icon": "Github",
       "enabled": true,
@@ -159,7 +245,7 @@ Configure all social links and icons in one place inside `src/data/general.json`
     },
     {
       "id": "instagram",
-      "name": "Instagram",
+      "name": "general.social.instagram",
       "url": "https://instagram.com/yourhandle",
       "icon": "Instagram",
       "enabled": false,
@@ -175,13 +261,14 @@ Configure all social links and icons in one place inside `src/data/general.json`
 ### 🧭 2. Header & Footer Configuration (`src/data/header.json` & `src/data/footer.json`)
 
 **`src/data/header.json`:**
+
 ```json
 {
   "brand": {
-    "name": "Luã Braga",
+    "name": "header.brand.name",
     "icon": "Code2",
-    "href": "#",
-    "badgeText": "Porto, PT",
+    "href": "header.brand.href",
+    "badgeText": "header.brand.badgeText",
     "showBadge": true
   },
   "languageIcon": "Globe",
@@ -191,24 +278,28 @@ Configure all social links and icons in one place inside `src/data/general.json`
 }
 ```
 
+- Because `name`, `href`, and `badgeText` point to `translations.ts`, each language can define its own brand title, localized destination URL (e.g. `"https://mylink.com/en"`, `"https://mylink.com/pt"`, `"https://mylink.com/fr"`, or `"#"`), and localized city badge (e.g. `"Lisbon, PT"`, `"Lisboa, PT"`, `"Lisbonne, PT"`).
+
 **`src/data/footer.json`:**
+
 ```json
 {
   "brand": {
-    "name": "Luã Braga",
+    "name": "footer.brand.name",
     "icon": "Code2",
-    "href": "#"
+    "href": "footer.brand.href"
   },
   "cloneLink": {
     "enabled": true,
-    "url": "https://github.com/lmourabraga/onepage-portfolio",
+    "url": "footer.cloneLink.url",
     "icon": "Github",
-    "externalIcon": "ExternalLink"
+    "externalIcon": "ExternalLink",
+    "label": "footer.cloneLink.label"
   }
 }
 ```
 
-- `cloneLink` renders the localized `"You can clone this page on my GitHub"` callout in the footer (`translations[lang].footer.cloneMsg`), or accepts a custom `label` (`string` or `{ "en": "...", "pt": "...", "fr": "..." }`).
+- `footer.json` keeps only clean translation keys (`footer.brand.name`, `footer.brand.href`, `footer.cloneLink.url`, `footer.cloneLink.label`), while all localized strings live inside `src/data/translations.ts`.
 
 ---
 
@@ -217,16 +308,12 @@ Configure all social links and icons in one place inside `src/data/general.json`
 ```json
 {
   "avatarUrl": "https://avatars.githubusercontent.com/u/6719938?v=4",
-  "summary": {
-    "en": "Versatile Software Engineer...",
-    "pt": "Engenheiro de Software versátil...",
-    "fr": "Ingénieur Logiciel polyvalent..."
-  },
+  "summary": "about.summary",
   "buttons": [
     {
       "id": "explore-career",
-      "labelKey": "exploreCareer",
-      "href": "#experience",
+      "label": "about.buttons.exploreCareer.label",
+      "href": "about.buttons.exploreCareer.href",
       "icon": "Download",
       "alignIcon": "left",
       "highlightedIcon": true,
@@ -235,8 +322,8 @@ Configure all social links and icons in one place inside `src/data/general.json`
     },
     {
       "id": "get-in-touch",
-      "labelKey": "getInTouch",
-      "href": "#contact",
+      "label": "about.buttons.getInTouch.label",
+      "href": "about.buttons.getInTouch.href",
       "icon": "ArrowRight",
       "alignIcon": "right",
       "highlightedIcon": false,
@@ -249,12 +336,13 @@ Configure all social links and icons in one place inside `src/data/general.json`
 
 | Key | Values | Description |
 | :--- | :--- | :--- |
-| `href` | `string` | Section hash (e.g. `"#experience"`) or external URL (`https://...`). |
+| `summary` | `string` | Translation key in `translations.ts` (`"about.summary"`). |
+| `label` | `string` | Translation key for the button label (e.g. `"about.buttons.exploreCareer.label"`). |
+| `href` | `string` | Translation key in `translations.ts` resolving to a section hash (`"#experience"`) or localized external/PDF URL (`"https://..."`). |
 | `icon` | `string` | Any supported icon key from `DynamicIcon` (e.g. `"Download"`, `"ArrowRight"`). |
 | `alignIcon` | `"left"` \| `"right"` | Places the icon to the left or right of the button label. |
 | `highlightedIcon` | `true` \| `false` | `true` renders a brand-green icon (`text-brand-400`); `false` renders a white icon (`text-white`). |
 | `buttonType` | `"solid"` \| `"transparent"` \| `"secondary"` | `"solid"` uses the green filled style; `"transparent"` uses a bordered glass style; `"secondary"` uses a dark slate surface. |
-| `labelKey` / `label` | `string` \| `object` | Use `labelKey` (`"exploreCareer"` or `"getInTouch"`) for built-in translations, or `label` (`"Custom"` or `{ "en": "...", "pt": "...", "fr": "..." }`). |
 | `enabled` | `boolean` | Set to `false` to hide an individual button. |
 | `download` | `boolean` | Optional; triggers file download when linking to a CV/PDF. |
 
@@ -262,24 +350,22 @@ Configure all social links and icons in one place inside `src/data/general.json`
 
 ### 💼 4. Experience, Skills, Projects, Articles & Contact (`src/data/*.json`)
 
-- **🌐 Flexible Multi-Language Fields (`ILocalizedText`):** Across `about.json`, `experience.json`, `skills.json`, `projects.json`, and `articles.json`, text fields accept **either** a plain `string` (used for all languages, e.g. `"company": "Americanas S.A."`) **or** a language map `{ "en": "...", "pt": "...", "fr": "..." }`.
-- **📈 Experience (`src/data/experience.json`):** Supports localized `role` (job position), optional localized `company`, `period` (including `"Present"` / `"Atual"` / `"Présent"`), `location` (e.g. `"Lisbon - Portugal"` / `"Lisboa - Portugal"` / `"Lisbonne - Portugal"`), and `description`.
-- **🧩 Skills (`src/data/skills.json`):** Each card in `categories` defines a localized `category` title (`{ "en": "Infra", "pt": "Infraestrutura", "fr": "Infrastructure" }`), header `icon`, badge `itemIcon`, and `items` array.
-- **🚀 Projects (`src/data/projects.json`):** Configurable grid (`initialRows`, `cardsPerRow`, `rowsPerLoad`) with smooth height-animated **Load More** reveal, localized category badges (`Projects` / `Projetos` / `Projets`), and full multi-language case study posts (`#/project/<slug>`, `#all-projects`, `#/search?category=projects&...`).
-- **📝 Articles (`src/data/articles.json`):** Responsive homepage carousel with localized category badges (`Articles` / `Artigos` / `Articles`), full multi-language technical posts, comments, social sharing, and archive/search routes (`#/post/<slug>`, `#all-articles`, `#/search`).
-- **🏷️ Responsive Card Tags (`CompactTagList`):** Both **Projects** and **Articles** cards measure available width in real time to display only the `#tag` pills that fit cleanly on a single row, followed by a `+N` overflow badge.
-- **✉️ Contact (`src/data/contact.json` & `translations.ts`):** Configurable icons, social profile links, and fully localized form labels, placeholders, and confirmation messages dynamically personalized with `general.json`'s `name`.
+- **📈 Experience (`src/data/experience.json`):** Each item references `experience.items.<id>.role`, `company`, `period`, `location`, and `description` inside `translations.ts`.
+- **🧩 Skills (`src/data/skills.json`):** Each card references `skills.categories.<id>` inside `translations.ts` for its localized card heading alongside its `icon`, `itemIcon`, and technical `items`.
+- **🚀 Projects (`src/data/projects.json`) & 📝 Articles (`src/data/articles.json`):** Post items keep structural metadata (`id`, `slug`, `date`, `image`, `tags`, `popular`) in JSON while sourcing `title`, `excerpt`, `readTime`, `category`, `author`, and HTML `content` from `projects.posts.<slug>.*` and `articles.posts.<slug>.*` in `translations.ts`.
+- **🏷️ Responsive Card Tags (`CompactTagList`):** Post cards measure available width in real time to display only the `#tag` pills that fit cleanly on a single row, followed by a `+N` overflow badge.
+- **✉️ Contact (`src/data/contact.json` & `translations.ts`):** Configurable icons and social toggles in `contact.json`, with all labels, placeholders, and confirmation copy managed in `translations.ts`.
 
 ---
 
 ### 🎨 5. Supported Icon Keys (`react-icons`)
 
-Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` via `react-icons`:
+Icons are resolved case-insensitively in `src/components/common/DynamicIcon.tsx` via `react-icons`:
 
 - **UI & Tech Icons:** `Code`, `Code2`, `Terminal`, `Layout`, `LayoutGrid`, `LayoutTemplate`, `LayoutDashboard`, `Server`, `Cloud`, `Database`, `Cpu`, `Download`, `ArrowRight`, `ArrowLeft`, `ArrowUp`, `ArrowDown`, `ArrowUpRight`, `ExternalLink`, `Link`, `Mail`, `Phone`, `MapPin`, `Globe`, `Menu`, `X`, `Check`, `CheckCircle2`, `Calendar`, `Clock`, `Send`, `Search`, `SearchX`, `TrendingUp`, `Tag`, `Rss`, `ChevronLeft`, `ChevronRight`, `ChevronUp`, `ChevronDown`, `BookOpen`, `User`, `Share2`, `Copy`, `MessageSquare`, `AlertTriangle`, `Home`, `RotateCcw`, `Briefcase`, `Sparkles`, `FileText`, `Folder`, `FolderGit2`.
 - **Social & Brand Icons:** `Github`, `Gitlab`, `Linkedin`, `Facebook`, `Instagram`, `WhatsApp`, `XTwitter`, `Twitter`, `Youtube`, `Discord`, `Telegram`, `Medium`, `Dev`, `StackOverflow`, `Dribbble`, `Behance`, `Twitch`, `Tiktok`, `Threads`, `Bluesky`.
 
-> 💡 **Tip — Adding more icons:** Import any icon from `react-icons/*` into `src/components/DynamicIcon.tsx` and register its lowercase key inside `RAW_ICON_MAP`.
+> 💡 **Tip — Adding more icons:** Import any icon from `react-icons/*` into `src/components/common/DynamicIcon.tsx` and register its lowercase key inside `RAW_ICON_MAP`.
 
 ---
 
@@ -288,22 +374,26 @@ Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` via `r
 ### Local Development
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/lmourabraga/onepage-portfolio.git
    cd onepage-portfolio
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 3. **Start the development server:**
+
    ```bash
    npm run dev
    ```
 
 4. **Lint and build for production:**
+
    ```bash
    npm run lint
    npm run build
@@ -316,6 +406,7 @@ Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` via `r
 ## 🐳 Running with Docker
 
 1. **Build and start the container with Docker Compose:**
+
    ```bash
    docker compose up --build
    ```
@@ -329,14 +420,12 @@ Icons are resolved case-insensitively in `src/components/DynamicIcon.tsx` via `r
 We track releases here so new features, improvements, and fixes are easy to follow over time:
 
 ### `v1.0` (`1.0.0`) — Initial Release 🎉
-- Modular JSON-driven single-page portfolio & blog architecture (`src/data/*.json`).
-- Full **English (`EN`)**, **Portuguese (`PT`)**, and **French (`FR`)** localization across UI copy, About summary, Experience timeline, Skill category cards, Project case studies, Technical articles, category badges, Contact form placeholders, and Footer clone banner.
-- Dynamic SEO metadata (`<title>`, Open Graph, `<html lang>`, canonical URLs) driven automatically by `general.json`.
-- Configurable section visibility, custom section ordering, and animated multi-row Projects grid with smooth **Load More** expansion.
-- Dedicated single-post, archive, tag filter, and search views shared across both **Projects** and **Articles**, with interactive local comments and social sharing.
-- Interactive `CosmicBackground` canvas, responsive `CompactTagList` overflow calculation, and Docker + Nginx production setup.
 
-*(Future versions, new features, and fixes will be listed above as the project evolves.)*
+- Modular JSON-driven single-page portfolio & blog architecture (`src/data/*.json`) paired with centralized multi-language strings in `src/data/translations.ts` (`EN`, `PT`, `FR`).
+- Isolated component architecture (`common/`, `posts/`, `sections/`) featuring `OnepageSection` (boolean `title` & `subtitle` toggles) and a unified `PostsSection` supporting both `"load-more"` grid and `"carousel"` modes.
+- Dynamic SEO metadata (`<title>`, Open Graph, `<html lang>`, canonical URLs) driven automatically by `general.json` and `translations.ts`.
+- Dedicated `AllPostsPage`, `PostPage`, and `SearchResultsPage` views shared across both **Projects** and **Articles**, with interactive local comments and social sharing.
+- Interactive `CosmicBackground` canvas, responsive `CompactTagList` overflow calculation, and Docker + Nginx production setup.
 
 ---
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { DynamicIcon } from "@/components/DynamicIcon";
+import { DynamicIcon } from "@/components/common/DynamicIcon";
 import { isSectionEnabled } from "@/data";
 import { translations } from "@/data/translations";
 import type { IErrorPageProps } from "@/interfaces";
@@ -12,12 +12,12 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
   error,
   errorInfo,
   onBackToHome,
-  onBackToArticles,
+  onBackToPosts,
   onTryAgain,
 }) => {
   const tError = translations[lang]?.error || translations.en.error;
   const [showDetails, setShowDetails] = useState(false);
-  const showBackToList = Boolean(onBackToArticles) || isSectionEnabled("articles");
+  const showBackToList = Boolean(onBackToPosts) || isSectionEnabled("articles");
 
   const handleReload = () => {
     if (onTryAgain) {
@@ -36,9 +36,9 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
     }
   };
 
-  const handleGoArticles = () => {
-    if (onBackToArticles) {
-      onBackToArticles();
+  const handleGoPosts = () => {
+    if (onBackToPosts) {
+      onBackToPosts();
     } else {
       window.location.hash = "#all-articles";
     }
@@ -81,11 +81,11 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
           {showBackToList && (
             <button
               type="button"
-              onClick={handleGoArticles}
+              onClick={handleGoPosts}
               className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer shadow-lg font-medium text-sm"
             >
               <DynamicIcon name="BookOpen" className="w-4 h-4 text-brand-400" />
-              <span>{backToListLabel || tError.backToArticles}</span>
+              <span>{backToListLabel || tError.backToPosts}</span>
             </button>
           )}
 
