@@ -328,7 +328,7 @@ Configure all social links and icons in one place inside `src/data/general.json`
       "id": "explore-career",
       "label": "about.buttons.exploreCareer.label",
       "href": "about.buttons.exploreCareer.href",
-      "icon": "Download",
+      "icon": "ArrowDown",
       "alignIcon": "left",
       "highlightedIcon": true,
       "buttonType": "transparent",
@@ -353,7 +353,7 @@ Configure all social links and icons in one place inside `src/data/general.json`
 | `summary` | `string` | Translation key in `translations.ts` (`"about.summary"`). |
 | `label` | `string` | Translation key for the button label (e.g. `"about.buttons.exploreCareer.label"`). |
 | `href` | `string` | Translation key in `translations.ts` resolving to a section hash (`"#experience"`) or localized external/PDF URL (`"https://..."`). |
-| `icon` | `string` | Any supported icon key from `DynamicIcon` (e.g. `"Download"`, `"ArrowRight"`). |
+| `icon` | `string` | Any supported icon key from `DynamicIcon` (e.g. `"ArrowDown"`, `"ArrowRight"`). |
 | `alignIcon` | `"left"` \| `"right"` | Places the icon to the left or right of the button label. |
 | `highlightedIcon` | `true` \| `false` | `true` renders a brand-green icon (`text-brand-400`); `false` renders a white icon (`text-white`). |
 | `buttonType` | `"solid"` \| `"transparent"` \| `"secondary"` | `"solid"` uses the green filled style; `"transparent"` uses a bordered glass style; `"secondary"` uses a dark slate surface. |

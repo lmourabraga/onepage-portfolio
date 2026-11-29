@@ -6,7 +6,7 @@
       "id": "explore-career",
       "label": "about.buttons.exploreCareer.label",
       "href": "about.buttons.exploreCareer.href",
-      "icon": "Download",
+      "icon": "ArrowDown",
       "alignIcon": "left",
       "highlightedIcon": true,
       "buttonType": "transparent",
