@@ -31,8 +31,7 @@ export const translations = {
         "label": "You can clone this page on my GitHub",
         "url": "https://github.com/lmourabraga/onepage-portfolio"
       },
-      "rights": "All rights reserved.",
-      "builtWith": "Built with React, Vite, TypeScript & Tailwind CSS"
+      "rights": "All rights reserved."
     },
     "common": {
       "home": "Home",
@@ -546,8 +545,7 @@ export const translations = {
         "label": "Você pode clonar esta página no meu GitHub",
         "url": "https://github.com/lmourabraga/onepage-portfolio"
       },
-      "rights": "Todos os direitos reservados.",
-      "builtWith": "Construído com React, Vite, TypeScript & Tailwind CSS"
+      "rights": "Todos os direitos reservados."
     },
     "common": {
       "home": "Início",
@@ -1061,8 +1059,7 @@ export const translations = {
         "label": "Vous pouvez cloner cette page sur mon GitHub",
         "url": "https://github.com/lmourabraga/onepage-portfolio"
       },
-      "rights": "Tous droits réservés.",
-      "builtWith": "Construit avec React, Vite, TypeScript & Tailwind CSS"
+      "rights": "Tous droits réservés."
     },
     "common": {
       "home": "Accueil",

@@ -1,12 +1,14 @@
 import React from "react";
 import { DynamicIcon } from "@/components/common/DynamicIcon";
 import { generalData, footerData, resolveLocalizedText } from "@/data";
+import { translations } from "@/data/translations";
 import type { IFooterProps } from "@/interfaces";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const isExternalHref = (url: string): boolean => /^https?:\/\//i.test(url);
 
 export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
+  const t = translations[lang].footer;
   const brandHref = resolveLocalizedText(footerData.brand?.href, lang) || "#";
   const brandName =
     resolveLocalizedText(footerData.brand?.name, lang) ||
@@ -49,7 +51,7 @@ export const Footer: React.FC<IFooterProps> = ({ lang, onNavigateHome }) => {
             <span>{brandName}</span>
           </a>
           <span className="text-xs text-slate-400 font-normal">
-            © {CURRENT_YEAR}
+            © {CURRENT_YEAR} {t.rights}
           </span>
         </div>
 
