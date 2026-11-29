@@ -5,6 +5,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-Tested-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+![Storybook](https://img.shields.io/badge/Storybook-10-ff4785?style=flat-square&logo=storybook&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?style=flat-square&logo=docker&logoColor=white)
 
 ## 👋 Welcome!
@@ -24,6 +26,7 @@ If you find this project helpful, leaving a ⭐ on GitHub or sharing your feedba
 - **🧱 Component Abstractions:** Reusable `OnepageSection` layout shell (`title` & `subtitle` boolean toggles) + unified `PostsSection` engine (`"load-more"` grid & `"carousel"` modes)
 - **🌐 Centralized Internationalization (`translations.ts`):** Single source of truth for all text and localized URLs (`EN`, `PT`, `FR`), referenced via clean dot-path keys across all JSON configuration files
 - **🔍 Dynamic SEO:** Runtime `<title>`, `<meta name="description">`, Open Graph (`og:title`, `og:description`), `<html lang>`, and canonical URL synchronization powered dynamically by `general.json` + `translations.ts`
+- **🧪 Testing & Component Docs:** Unit & component test suites powered by **Vitest + React Testing Library**, alongside interactive UI documentation powered by **Storybook (`@storybook/react-vite`)**
 - **🐳 Containerization:** Multi-stage Docker build & production-ready Nginx config
 
 ---
@@ -34,6 +37,10 @@ Components, pages, data files, interfaces, and utilities are organized into isol
 
 ```text
 src/
+├── __tests__/                 # Vitest + React Testing Library unit & component suites
+│   ├── common-components.test.tsx # Tests for Navbar, Footer, Breadcrumb, DynamicIcon & ErrorBoundary
+│   ├── data-and-utils.test.ts     # Tests for translation resolvers, post localization, tags & SEO
+│   └── sections-and-posts.test.tsx# Tests for OnepageSection, PostsSection modes & section contents
 ├── components/                # Isolated UI & domain component folders
 │   ├── common/                # Global layout, navigation & shared primitives
 │   │   ├── Breadcrumb.tsx         # Localized navigation breadcrumb trail
@@ -83,6 +90,8 @@ src/
 │   ├── SearchResultsPage.tsx      # Query & #tag search view shared by Projects & Articles
 │   ├── ErrorPage.tsx              # Graceful fallback & diagnostic view
 │   └── index.ts                   # Pages barrel export
+├── stories/                   # Interactive Storybook component documentation (*.stories.tsx)
+├── test/                      # Vitest jsdom environment & Testing Library setup
 ├── utils/                     # Pure helper utilities
 │   ├── scroll.ts                  # Sticky-header-aware smooth section scrolling
 │   ├── seo.ts                     # Dynamic document title, Open Graph & canonical updater
@@ -392,14 +401,43 @@ Icons are resolved case-insensitively in `src/components/common/DynamicIcon.tsx`
    npm run dev
    ```
 
-4. **Lint and build for production:**
+4. **Run unit tests, lint, and build for production:**
 
    ```bash
+   npm test
    npm run lint
    npm run build
    ```
 
 5. Open `http://localhost:5173` in your browser.
+
+---
+
+## 🧪 Unit Testing & 📚 Storybook Documentation
+
+### Running Unit & Component Tests (`Vitest`)
+
+Tests are written with **Vitest** and **React Testing Library** inside `src/__tests__/`, covering translation dot-path resolvers, multi-language post localization, SEO metadata updates, tag overflow logic, common layout components, `OnepageSection` boolean toggles, and `PostsSection` (`"load-more"` & `"carousel"` modes):
+
+```bash
+# Run the full test suite once (CI / pre-commit)
+npm test
+
+# Run Vitest in interactive watch mode
+npm run test:watch
+```
+
+### Exploring Components in `Storybook`
+
+Every reusable component across `common/`, `posts/`, and `sections/` is documented with interactive controls (`lang`, `listingType`, `OnepageSection` boolean props, icon gallery, card variants, etc.) inside `src/stories/`:
+
+```bash
+# Start the interactive Storybook workshop on http://localhost:6006
+npm run storybook
+
+# Build a static Storybook documentation site (outputs to storybook-static/)
+npm run build-storybook
+```
 
 ---
 
@@ -425,6 +463,7 @@ We track releases here so new features, improvements, and fixes are easy to foll
 - Isolated component architecture (`common/`, `posts/`, `sections/`) featuring `OnepageSection` (boolean `title` & `subtitle` toggles) and a unified `PostsSection` supporting both `"load-more"` grid and `"carousel"` modes.
 - Dynamic SEO metadata (`<title>`, Open Graph, `<html lang>`, canonical URLs) driven automatically by `general.json` and `translations.ts`.
 - Dedicated `AllPostsPage`, `PostPage`, and `SearchResultsPage` views shared across both **Projects** and **Articles**, with interactive local comments and social sharing.
+- Automated unit & component test suites with **Vitest + React Testing Library** and interactive component documentation powered by **Storybook**.
 - Interactive `CosmicBackground` canvas, responsive `CompactTagList` overflow calculation, and Docker + Nginx production setup.
 
 ---
