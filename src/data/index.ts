@@ -8,6 +8,7 @@ import rawProjects from "@/data/projects.json";
 import rawArticles from "@/data/articles.json";
 import rawContact from "@/data/contact.json";
 import { translations } from "@/data/translations";
+import { decodeHtmlEntities } from "@/utils/text";
 import type {
   IAboutData,
   IContactData,
@@ -189,20 +190,25 @@ export const localizePostItem = (
   defaultCategory: PostCategory = "articles",
 ): IPostItem => ({
   ...item,
-  title: resolveLocalizedText(item.title, lang),
-  excerpt: resolveLocalizedText(item.excerpt, lang),
+  title: decodeHtmlEntities(resolveLocalizedText(item.title, lang)),
+  excerpt: decodeHtmlEntities(resolveLocalizedText(item.excerpt, lang)),
   content: item.content ? resolveLocalizedText(item.content, lang) : undefined,
   readTime: item.readTime
-    ? resolveLocalizedText(item.readTime, lang)
+    ? decodeHtmlEntities(resolveLocalizedText(item.readTime, lang))
     : undefined,
-  category: resolveCategoryLabel(item.category, lang, defaultCategory),
-  author: item.author ? resolveLocalizedText(item.author, lang) : undefined,
+  category: decodeHtmlEntities(
+    resolveCategoryLabel(item.category, lang, defaultCategory),
+  ),
+  author: item.author
+    ? decodeHtmlEntities(resolveLocalizedText(item.author, lang))
+    : undefined,
+  tags: item.tags?.map((tag) => decodeHtmlEntities(tag)),
   link: item.link ? resolveLocalizedText(item.link, lang) : undefined,
   subtitle: item.subtitle
-    ? resolveLocalizedText(item.subtitle, lang)
+    ? decodeHtmlEntities(resolveLocalizedText(item.subtitle, lang))
     : undefined,
   description: item.description
-    ? resolveLocalizedText(item.description, lang)
+    ? decodeHtmlEntities(resolveLocalizedText(item.description, lang))
     : undefined,
 });
 

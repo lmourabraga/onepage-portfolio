@@ -47,7 +47,7 @@ src/
 │   ├── posts/                     # CompactTagList, PostCard, PostsSidebar, PostThumbnail
 │   ├── sections/                  # OnepageSection, AboutSection, ExperienceSection, SkillsSection, PostsSection, ContactSection
 │   ├── data/                      # resolvers.test.ts (dot-path translations & post localization)
-│   └── utils/                     # scroll.test.ts, seo.test.ts, tags.test.ts
+│   └── utils/                     # scroll.test.ts, seo.test.ts, tags.test.ts, text.test.ts
 ├── components/                # Isolated UI & domain component folders
 │   ├── common/                # Global layout, navigation & shared primitives
 │   │   ├── Breadcrumb.tsx         # Localized navigation breadcrumb trail
@@ -105,7 +105,8 @@ src/
 ├── utils/                     # Pure helper utilities
 │   ├── scroll.ts                  # Sticky-header-aware smooth section scrolling
 │   ├── seo.ts                     # Dynamic document title, Open Graph & canonical updater
-│   └── tags.ts                    # Tag truncation & overflow helpers
+│   ├── tags.ts                    # Tag truncation & overflow helpers
+│   └── text.ts                    # HTML entity decoder for clean plain-text post rendering
 ├── App.tsx                    # Root hash router, language state & layout shell
 ├── index.css                  # Global Tailwind CSS styles & custom animations
 └── main.tsx                   # Application entry point

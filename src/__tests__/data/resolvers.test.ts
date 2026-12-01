@@ -7,6 +7,7 @@ import {
   getLanguageLabel,
   getLocalizedPostsByCategory,
   isSectionEnabled,
+  localizePostItem,
   resolveLocalizedText,
 } from "@/data";
 import { translations } from "@/data/translations";
@@ -76,5 +77,29 @@ describe("Data & Translation Resolvers", () => {
         expect(article.author).toBe(translations[lang].general.name);
       }
     }
+  });
+
+  it("decodes HTML entities in plain-text post fields while preserving HTML content", () => {
+    const localized = localizePostItem(
+      {
+        id: 99,
+        slug: "react-portfolio-github-pages",
+        title: "Free React Developer Portfolio &#038; Blog on GitHub Pages",
+        excerpt: "Deploy React &#038; Tailwind &amp; Vite in minutes&#8230;",
+        content: "<p>Click &amp; Collect</p>",
+        date: "01/12/2026",
+        category: "React &amp; CMS",
+        tags: ["React &#038; Vite", "CI&amp;CD"],
+      },
+      "en",
+    );
+
+    expect(localized.title).toBe(
+      "Free React Developer Portfolio & Blog on GitHub Pages",
+    );
+    expect(localized.excerpt).toBe("Deploy React & Tailwind & Vite in minutes…");
+    expect(localized.category).toBe("React & CMS");
+    expect(localized.tags).toEqual(["React & Vite", "CI&CD"]);
+    expect(localized.content).toBe("<p>Click &amp; Collect</p>");
   });
 });
