@@ -395,8 +395,8 @@ Icons are resolved case-insensitively in `src/components/common/DynamicIcon.tsx`
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/lmourabraga/portfolio.git
-   cd portfolio
+   git clone https://github.com/lmourabraga/onepage-portfolio.git
+   cd onepage-portfolio
    ```
 
 2. **Install dependencies:**
@@ -465,7 +465,7 @@ npm run build-storybook
 
 ## 🌐 Deploying to GitHub Pages
 
-This repository is pre-configured out of the box for **free GitHub Pages hosting** — whether you deploy under a repository subpath (`https://YOUR_USERNAME.github.io/portfolio/`), a root user site (`https://YOUR_USERNAME.github.io/`), or a custom domain (`vite.config.ts` uses `base: process.env.VITE_BASE_PATH || './'`).
+This repository is pre-configured out of the box for **free GitHub Pages hosting** — whether you deploy under a repository subpath (`https://YOUR_USERNAME.github.io/onepage-portfolio/`), a root user site (`https://YOUR_USERNAME.github.io/`), or a custom domain (`vite.config.ts` uses `base: process.env.VITE_BASE_PATH || './'`).
 
 ### Option A: Automatic CI/CD with GitHub Actions (Recommended)
 
@@ -498,7 +498,7 @@ We track releases here so new features, improvements, and fixes are easy to foll
 
 ### `v1.1` (`1.1.0`) — GitHub Pages & Open-Source Template Readiness 🌐
 
-- Pre-configured Vite (`base: process.env.VITE_BASE_PATH || './'`) and subpath-safe fallback navigation so forks work out of the box on GitHub Pages subpaths (`/portfolio/`), root user sites (`username.github.io`), and custom domains.
+- Pre-configured Vite (`base: process.env.VITE_BASE_PATH || './'`) and subpath-safe fallback navigation so forks work out of the box on GitHub Pages subpaths (`/onepage-portfolio/`), root user sites (`username.github.io`), and custom domains.
 - Added automated GitHub Actions Pages deployment workflow (`.github/workflows/deploy.yml`) and pre-installed `gh-pages` (`npm run deploy`) for one-command CLI publishing.
 - Updated repository clone links and added step-by-step GitHub Pages deployment instructions to `README.md`.
 
