@@ -29,7 +29,7 @@ export const translations = {
       },
       "cloneLink": {
         "label": "You can clone this page on my GitHub",
-        "url": "https://github.com/lmourabraga/onepage-portfolio"
+        "url": "https://github.com/lmourabraga/portfolio"
       },
       "rights": "All rights reserved."
     },
@@ -543,7 +543,7 @@ export const translations = {
       },
       "cloneLink": {
         "label": "Você pode clonar esta página no meu GitHub",
-        "url": "https://github.com/lmourabraga/onepage-portfolio"
+        "url": "https://github.com/lmourabraga/portfolio"
       },
       "rights": "Todos os direitos reservados."
     },
@@ -1057,7 +1057,7 @@ export const translations = {
       },
       "cloneLink": {
         "label": "Vous pouvez cloner cette page sur mon GitHub",
-        "url": "https://github.com/lmourabraga/onepage-portfolio"
+        "url": "https://github.com/lmourabraga/portfolio"
       },
       "rights": "Tous droits réservés."
     },

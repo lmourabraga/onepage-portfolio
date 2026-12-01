@@ -1,12 +1,13 @@
 # 🚀 Onepage Portfolio — React
 
-![Version](https://img.shields.io/badge/version-1.0.0-22c55e?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-22c55e?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-Tested-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 ![Storybook](https://img.shields.io/badge/Storybook-10-ff4785?style=flat-square&logo=storybook&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Ready-222222?style=flat-square&logo=githubpages&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?style=flat-square&logo=docker&logoColor=white)
 
 ## 👋 Welcome!
@@ -28,6 +29,7 @@ If you find this project helpful, leaving a ⭐ on GitHub or sharing your feedba
 - **🔍 Dynamic SEO:** Runtime `<title>`, `<meta name="description">`, Open Graph (`og:title`, `og:description`), `<html lang>`, and canonical URL synchronization powered dynamically by `general.json` + `translations.ts`
 - **🧪 Testing & Component Docs:** Unit & component test suites powered by **Vitest + React Testing Library**, alongside interactive UI documentation powered by **Storybook (`@storybook/react-vite`)**
 - **🐳 Containerization:** Multi-stage Docker build & production-ready Nginx config
+- **🌐 Static Deployment:** Zero-config GitHub Pages support via automated GitHub Actions CI/CD (`.github/workflows/deploy.yml`) and `gh-pages` CLI scripts
 
 ---
 
@@ -36,6 +38,9 @@ If you find this project helpful, leaving a ⭐ on GitHub or sharing your feedba
 Components, pages, data files, interfaces, and utilities are organized into isolated, domain-focused directories for effortless navigation:
 
 ```text
+.github/
+└── workflows/
+    └── deploy.yml             # Automated GitHub Pages CI/CD build & deployment workflow
 src/
 ├── __tests__/                 # Isolated 1-to-1 Vitest unit & component test suites
 │   ├── common/                    # Breadcrumb, CosmicBackground, DynamicIcon, ErrorBoundary, Footer, Navbar
@@ -390,8 +395,8 @@ Icons are resolved case-insensitively in `src/components/common/DynamicIcon.tsx`
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/lmourabraga/onepage-portfolio.git
-   cd onepage-portfolio
+   git clone https://github.com/lmourabraga/portfolio.git
+   cd portfolio
    ```
 
 2. **Install dependencies:**
@@ -458,9 +463,44 @@ npm run build-storybook
 
 ---
 
+## 🌐 Deploying to GitHub Pages
+
+This repository is pre-configured out of the box for **free GitHub Pages hosting** — whether you deploy under a repository subpath (`https://YOUR_USERNAME.github.io/portfolio/`), a root user site (`https://YOUR_USERNAME.github.io/`), or a custom domain (`vite.config.ts` uses `base: process.env.VITE_BASE_PATH || './'`).
+
+### Option A: Automatic CI/CD with GitHub Actions (Recommended)
+
+A ready-to-use workflow is included at `.github/workflows/deploy.yml`:
+
+1. On GitHub, open **Settings → Pages** in your forked repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push your commits to `main` (or trigger **Deploy to GitHub Pages** manually from the **Actions** tab). GitHub will automatically build and publish your site!
+
+### Option B: One-Command CLI Deploy (`gh-pages`)
+
+`gh-pages` is already installed and wired up in `package.json`:
+
+1. Run the deploy script from your terminal:
+
+   ```bash
+   npm run deploy
+   ```
+
+   *(This runs `predeploy` → `npm run build` and pushes `dist/` to the `gh-pages` branch.)*
+
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**, select **`gh-pages`** with **`/ (root)`**, and click **Save**.
+
+---
+
 ## 🏷️ Version Control & Changelog
 
 We track releases here so new features, improvements, and fixes are easy to follow over time:
+
+### `v1.1` (`1.1.0`) — GitHub Pages & Open-Source Template Readiness 🌐
+
+- Pre-configured Vite (`base: process.env.VITE_BASE_PATH || './'`) and subpath-safe fallback navigation so forks work out of the box on GitHub Pages subpaths (`/portfolio/`), root user sites (`username.github.io`), and custom domains.
+- Added automated GitHub Actions Pages deployment workflow (`.github/workflows/deploy.yml`) and pre-installed `gh-pages` (`npm run deploy`) for one-command CLI publishing.
+- Updated repository clone links and added step-by-step GitHub Pages deployment instructions to `README.md`.
 
 ### `v1.0` (`1.0.0`) — Initial Release 🎉
 

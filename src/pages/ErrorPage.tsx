@@ -32,7 +32,7 @@ export const ErrorPage: React.FC<IErrorPageProps> = ({
       onBackToHome();
     } else {
       window.location.hash = "";
-      window.location.href = "/";
+      window.location.href = import.meta.env.BASE_URL || "./";
     }
   };
 
