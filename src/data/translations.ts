@@ -307,7 +307,7 @@ export const translations = {
     },
     "articles": {
       "title": "Articles & Insights",
-      "subtitle": "Technical writings on software engineering, front-end architecture, and scalable systems. Managed directly via WordPress.",
+      "subtitle": "Technical writings on software engineering, front-end architecture, and scalable systems.",
       "badge": "Articles",
       "read": "Read Article",
       "loadMore": "Load More",
@@ -821,7 +821,7 @@ export const translations = {
     },
     "articles": {
       "title": "Artigos & Insights",
-      "subtitle": "Artigos técnicos sobre engenharia de software, arquitetura front-end e sistemas escaláveis. Gerenciados via WordPress.",
+      "subtitle": "Artigos técnicos sobre engenharia de software, arquitetura front-end e sistemas escaláveis.",
       "badge": "Artigos",
       "read": "Ler Artigo",
       "loadMore": "Carregar Mais",
@@ -1335,7 +1335,7 @@ export const translations = {
     },
     "articles": {
       "title": "Articles & Analyses",
-      "subtitle": "Écrits techniques sur l'ingénierie logicielle, l'architecture front-end et les systèmes évolutifs. Gérés via WordPress.",
+      "subtitle": "Écrits techniques sur l'ingénierie logicielle, l'architecture front-end et les systèmes évolutifs.",
       "badge": "Articles",
       "read": "Lire l'Article",
       "loadMore": "Charger Plus",
